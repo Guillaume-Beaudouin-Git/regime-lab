@@ -18,6 +18,9 @@ fichier ne garde que ce que le dépôt ne dit pas de lui-même.
   session principale (« Fait au mieux »), qui a tranché ainsi parce que l'historique de ce dépôt public a été
   nettoyé de ses signatures le 29/10 : les trailers « Co-Authored-By: Claude » en ont été retirés et `origin/main`
   a été force-poussé (voir la fin d'`AVANCEMENT.md` pour réaligner un clone).
+  Il reste 35 commits publiés (du 08/09 au 21/09) qui portent une ligne `Claude-Session` : la réécriture du 29/10
+  n'a retiré que les `Co-Authored-By`. Guillaume a écrit le 28/11 « On supprime tout les "Claude-Session" » ; pour
+  l'historique déjà publié, la réécriture est une décision à part, qu'il n'a pas encore prise.
 
 ## Deux sessions en parallèle
 
@@ -79,6 +82,15 @@ citer.
   volatilité : au-delà de son *niveau*, +0,91 point (t −2,28 ; −1,98 avec un retard d'un an). Ne cite ni le
   93,2 % ni le +3,93 comme un avantage sur les règles simples.
 - AHL niveau B est indécidable, ce qui n'est pas un échec.
+- `states_offline.parquet` est la version **avec recul** (chaque bloc de six mois réétiqueté en le connaissant en
+  entier), pas une version « avec latence ». L'étude de barrière et une sensibilité de T1 l'ont utilisée sous ce
+  mauvais nom : leurs résultats valent a fortiori, leur intitulé est faux. La série utilisable en temps réel est
+  `states.parquet`.
+- Un écart sous son MDE ne « aide » pas et le centile du placebo ne mesure pas le hasard : il compare les dates de
+  l'état à des dates tirées au hasard. Le momentum coupé en stress vaut +0,166 pour un MDE de 0,395 (t 1,05).
+- 54 essais (couplages, bascules refuge sur neuf stratégies, budget de risque) ont été pré-enregistrés dans le dépôt
+  privé voisin : dis-le chaque fois que tu écris « critère écrit avant la lecture » à leur sujet. Le registre
+  d'essais est un minorant : dix scripts et les deux chantiers n'y écrivent pas.
 - L'arbre AHL ne contient qu'un négatif résolu : A1, sur la jambe de sensibilité (63,5), Δ −0,068 point pour un
   seuil de 2,12. Ne dis pas « A1 réfuté » sans la jambe. C1 est mort sur les coûts et nul par KX, deux verdicts
   fixés avant sa lecture (−0,825 de Sharpe net sous un seuil de 0,865) : cela ne dit pas que « l'effet est absent ».
@@ -121,10 +133,11 @@ Pour une étude qui teste un usage en trading (dimensionnement, interrupteur), e
 
 ## Les sept pièges qui se sont produits ici
 
-1. Un chiffre publié sans code commité, six fois ; la cinquième, les scripts des mesures qui ont fondé les cinq
+1. Un chiffre publié sans code commité, sept fois ; la cinquième, les scripts des mesures qui ont fondé les cinq
    plans vivaient dans un dossier temporaire. Relance le code avant d'écrire un nombre, et n'écris pas une mesure qui
    compte dans un dossier temporaire. La sixième : la porte C0 d'AHL (+0,067), dont le script n'a jamais été
-   retrouvé et dont le chiffre ne se reconstruit pas.
+   retrouvé et dont le chiffre ne se reconstruit pas. La septième : les deux lignes « cible de volatilité » de la
+   réplication de Shu (0,61 et 0,62), qu'aucun script ne produit, et dont la première est dans le dossier remis.
 2. La troncature déguisée en signal, deux fois.
 3. Un NaN qui se lit comme un verdict : tout script de décision refuse de rendre un verdict sur une lecture non finie.
 4. Comparer des niveaux de prix à des rendements : `trend_universe*.parquet` stocke des prix.

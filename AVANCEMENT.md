@@ -360,6 +360,39 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
   donne la correspondance, et les documents non verrouillés citent désormais les
   identifiants d'aujourd'hui.
 
+### Le 28 novembre, suite : deux lectures adverses de tout le dépôt
+
+Deux agents indépendants ont cherché la faute de méthode, l'un dans l'étude principale,
+l'autre dans les études secondaires et dans ce que les documents affirment. Chaque
+constat a été vérifié contre le code, les sorties commitées ou le registre avant d'être
+écrit. Détail : `docs/RESULTS_AUDIT_BASELINES.md` et les lignes du 28/11 de
+`docs/PROTOCOL_FREEZE.md`.
+
+- **Ce qui tient.** Aucune fuite dans la production des états. Tous les chiffres de tête
+  se reproduisent. Tout pré-enregistrement qui vit dans ce dépôt précède sa première
+  ligne d'essai, aucun verrou n'a été modifié après sa date, et les comptes d'essais des
+  documents sont ceux du registre.
+- **Ce qui est réduit.** Les deux résultats « positifs » de l'étude principale dépendent
+  de leur adversaire (§0, encadré du 28/11) : au-delà du *niveau* de la volatilité l'état
+  ajoute +0,91 point de R² et non +3,93, et des règles d'une ligne atteignent 89 à 93 %
+  contre le NBER.
+- **Ce que les documents affirmaient à tort**, corrigé ou déclaré : 54 essais
+  pré-enregistrés seulement dans le dépôt privé ; un registre d'essais incomplet (le
+  véhicule de tendance, les contrôles T, la barrière, la réplication de Shu et les deux
+  chantiers n'y écrivent pas) ; des états « avec recul » pris pour des états « avec
+  latence » dans l'étude de barrière ; des écarts sous-puissants racontés comme des
+  effets ; deux lignes de la réplication de Shu sans code (0,61 et 0,62) ; H2 testé sur
+  un taux à 3 mois là où son pré-enregistrement nomme le taux à 2 ans ; les chiffres du
+  chantier retournement calculés sur un calendrier où 332 jours fériés répètent le
+  rendement de la veille (3,64 et −0,18 deviennent 3,55 et −0,21).
+- **Défauts déclarés et non corrigés**, parce que les corriger change les variables
+  stockées et donc tous les résultats : la croissance de la production industrielle est
+  calculée à travers les changements de base de l'indice ; les rendements Ken French sont
+  reportés sur les 27 dernières séances ; la référence de drawdown de
+  `run_evaluation.py` est aveugle sur sa première année.
+- **Non touché** : les textes du dossier et des deux présentations, qui portent
+  plusieurs de ces phrases et le 0,61. C'est une décision de Guillaume.
+
 ### Le 24 septembre : les cinq pistes du conseiller, lancées en parallèle
 
 Guillaume a dit « lance tout ». Cinq études, chacune pré-enregistrée (celle du budget de
