@@ -1,0 +1,159 @@
+{
+  "F1_perturbation": {
+    "2009-01-05": {
+      "n_before": 1173,
+      "d_prices_before": 0.0,
+      "d_raw_weights": 0.0,
+      "d_multiplier": 0.0,
+      "d_m3_net": 0.0,
+      "d_regime_mult": 0.0,
+      "d_regime_net": 0.0,
+      "d_at_T_m3": 0.02039427155419165
+    },
+    "2015-06-15": {
+      "n_before": 2853,
+      "d_prices_before": 0.0,
+      "d_raw_weights": 0.0,
+      "d_multiplier": 0.0,
+      "d_m3_net": 0.0,
+      "d_regime_mult": 0.0,
+      "d_regime_net": 0.0,
+      "d_at_T_m3": 0.04601204343595659
+    },
+    "2021-03-01": {
+      "n_before": 4343,
+      "d_prices_before": 0.0,
+      "d_raw_weights": 0.0,
+      "d_multiplier": 0.0,
+      "d_m3_net": 0.0,
+      "d_regime_mult": 0.0,
+      "d_regime_net": 0.0,
+      "d_at_T_m3": 0.012953934100688779
+    },
+    "2026-06-01": {
+      "n_before": 5711,
+      "d_prices_before": 0.0,
+      "d_raw_weights": 0.0,
+      "d_multiplier": 0.0,
+      "d_m3_net": 0.0,
+      "d_regime_mult": 0.0,
+      "d_regime_net": 0.0,
+      "d_at_T_m3": 0.041110451514025405
+    }
+  },
+  "F1b_single_session": {
+    "n_before": 5783,
+    "d_m3_net": 0.0,
+    "d_regime_mult": 0.0,
+    "d_pinned_net": 0.0
+  },
+  "F2_multiplier_lag": {
+    "d_vs_unlagged": 0.7450073740911203,
+    "d_vs_lagged1": 0.0,
+    "corr_mult_abs_same_day_return": -0.08496365622711476,
+    "corr_mult_abs_prev_day_return": -0.12235015657460074,
+    "corr_mult_abs_next_day_return": -0.08220401981229475,
+    "corr_next_mult_abs_same_day": -0.12235015657460074
+  },
+  "F3_signal_lag": {
+    "d_raw_vs_lag0": 6.0,
+    "d_raw_vs_lag1": 0.0,
+    "d_raw_vs_lag2": 6.0,
+    "shift_ladder": {
+      "two sessions early (FORBIDDEN)": 0.6300479701831444,
+      "same session (FORBIDDEN)": 0.5738144407045686,
+      "as built, lagged one": 0.40291447433947214,
+      "one extra session": 0.3451553145648258,
+      "two extra": 0.3110145004415038
+    }
+  },
+  "F4_states": {
+    "n_common": 6377,
+    "n_disagree": 37,
+    "share_disagree": 0.0058021013015524545,
+    "disagreement_runs": {
+      "n": 10,
+      "max_len": 6,
+      "median_len": 3.5
+    },
+    "sharpe_offline_states": 0.41803433264263523,
+    "sharpe_online_states": 0.41195166531746824,
+    "sharpe_m3_same_dates": 0.40418929566171075,
+    "hindsight_worth_in_sharpe": 0.0060826673251669905,
+    "gap_offline": 0.013845036980924486,
+    "gap_online": 0.007762369655757495
+  },
+  "F5_conditional_sigma": {
+    "d_ratio_vs_explicit_backward_loop": 3.3306690738754696e-15,
+    "corr_ratio_abs_same_day": 0.0378846178720515,
+    "corr_ratio_abs_prev_day": 0.04856613015058835
+  },
+  "F6_m1": {
+    "d_panel_m1_vs_realign_of_stored": 0.0,
+    "shifted_columns": [
+      "EURUSD=X",
+      "GBPUSD=X",
+      "AUDUSD=X",
+      "CHF=X",
+      "JPY=X",
+      "NOK=X",
+      "NZDUSD=X",
+      "SEK=X"
+    ],
+    "d_untouched_columns": 0.0,
+    "freshness_ladder": {
+      "stored, unrepaired (shift 0)": {
+        "sharpe": 0.41141924695716636,
+        "n": 5785
+      },
+      "M1 as committed (shift -1)": {
+        "sharpe": 0.40291447433947214,
+        "n": 5785
+      },
+      "M1 plus ONE MORE session (shift -2)": {
+        "sharpe": 0.44814798858091937,
+        "n": 5785
+      },
+      "M1 plus TWO more (shift -3)": {
+        "sharpe": 0.4063903960911145,
+        "n": 5785
+      }
+    },
+    "nan_tail_per_shifted_column": {
+      "EURUSD=X": 1,
+      "GBPUSD=X": 1,
+      "AUDUSD=X": 1,
+      "CHF=X": 1,
+      "JPY=X": 1,
+      "NOK=X": 1,
+      "NZDUSD=X": 1,
+      "SEK=X": 1
+    },
+    "held_last_session": 46,
+    "held_median": 46
+  },
+  "F7_placebo_fidelity": {
+    "real_arm_sharpe": 0.40291447433947214,
+    "placebo_pipeline_at_k0": 0.40078252122357755,
+    "pipeline_offset": -0.0021319531158945915,
+    "percentile_as_reported": 0.885,
+    "percentile_like_for_like": 0.8825,
+    "regime": {
+      "real": 0.41803433264263523,
+      "pipeline_k0": 0.38081263998030074,
+      "offset": -0.037221692662334493,
+      "percentile_as_reported": 0.8175,
+      "percentile_like_for_like": 0.1975
+    },
+    "rotation_draws": {
+      "min_k": 34,
+      "n_under_21": 0,
+      "n_under_5": 0
+    }
+  },
+  "F8_destructive": {
+    "forward_looking_multiplier_sharpe": 0.3772246396229447,
+    "committed_sharpe": 0.40291447433947214,
+    "what_a_leak_would_be_worth": -0.025689834716527415
+  }
+}

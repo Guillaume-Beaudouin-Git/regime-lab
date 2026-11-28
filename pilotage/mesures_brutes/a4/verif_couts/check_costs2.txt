@@ -1,0 +1,68 @@
+==============================================================================
+CONTROL 2 — ALL_CASH, 'whole gross financed', dividends, first session
+==============================================================================
+
+------------------------------------------------------------------------------
+C9. The ALL_CASH column is only half literal
+------------------------------------------------------------------------------
+   §6's literal reading puts all 46 instruments on a non-futures vehicle.
+   The published ALL_CASH column prices all 46 at 7.5 bp but still finances
+   only 8 of them: the other 38 stay 'excess by construction', i.e. futures.
+        ALL_CASH_as_published  ALL_CASH_all46_financed  headline_all46_financed
+arm                                                                            
+M3                     0.1412                   0.0075                   0.2689
+pinned                 0.0932                  -0.0021                   0.1766
+
+------------------------------------------------------------------------------
+C10. What the script calls `funding=gross`, against what DECLARED says it is
+------------------------------------------------------------------------------
+   DECLARED: "The literal alternative - every unit of gross must be financed,
+   D1's 0.145 - is reported alongside as `funding=gross`".
+   vehicle.funding_charge(mode='gross') charges weights[the 8].abs(), i.e. the
+   gross of EIGHT instruments, never the gross of the book.
+   M3       published funding=gross +0.3288   whole book gross financed -0.0690
+            mean |exposure| of the 8 0.898   mean |exposure| of the book 3.202
+   pinned   published funding=gross +0.2071   whole book gross financed -0.1111
+            mean |exposure| of the 8 0.279   mean |exposure| of the book 1.000
+
+------------------------------------------------------------------------------
+C11. The equity sleeve: price indices, so dividends are missing
+------------------------------------------------------------------------------
+   S&P 500 total return minus price return, measured in this repo's own cache
+   (shu_sp500_tr.parquet vs shu_sp500.parquet), 5,580 sessions:
+     dividend yield  +1.89 %/yr   vs 3-month cash 1.77 %/yr
+   equity price indices in the book: 13
+   M3       mean SIGNED equity exposure +0.4118, mean |exposure| 0.6772 (21.1% of gross)
+            an index future's excess return adds (q - r): at the S&P's own 1.89% yield that is -0.169 %/yr
+   pinned   mean SIGNED equity exposure +0.1003, mean |exposure| 0.2041 (20.4% of gross)
+            an index future's excess return adds (q - r): at the S&P's own 1.89% yield that is -0.057 %/yr
+   The sign is OPPOSITE to the ETF omission: the equity sleeve is understated,
+   the bond-ETF sleeve overstated. Neither is modelled; they do not cancel by
+   construction, and only the S&P's own yield is measurable inside this repo.
+
+------------------------------------------------------------------------------
+C12. The first session of every arm establishes its position free of charge
+------------------------------------------------------------------------------
+   M3       gross on the first session    43.77   uncharged entry cost 0.6697%  (+0.0292 %/yr over the sample)
+   pinned   gross on the first session     1.00   uncharged entry cost 0.0153%  (+0.0007 %/yr over the sample)
+   weights.diff().fillna(0.0) in charge_by_instrument zeroes the first row.
+   It lands on 2004-07-07, the session whose gross is 43.8x.
+
+------------------------------------------------------------------------------
+C13. The §8(k) reserve, re-measured with the three ETFs financed
+------------------------------------------------------------------------------
+   §3-faithful construction, 6,039 sessions from 2003-07-17
+     as published (8 financed)      +0.5048   -> misses 0.50 by +0.0048
+     with TLT, IEF, SHY financed    +0.4634   -> misses 0.50 by -0.0366
+     annual net excess              5.349% -> 4.908%
+     HAC(6) t                       +2.239 -> +2.057
+     maxDD                          -29.52%
+     conservative column            +0.3633 -> +0.3219
+     pinned                         +0.3069 -> +0.2757
+     K3 gap                         +0.1980 -> +0.1877
+
+------------------------------------------------------------------------------
+C14. K4, re-measured with the three ETFs financed, on its own dates
+------------------------------------------------------------------------------
+   as published (8)                 regime +0.4180  M3 same dates +0.4042  gap +0.0138  n=5,535
+   with TLT/IEF/SHY financed (11)   regime +0.3799  M3 same dates +0.3657  gap +0.0143  n=5,535

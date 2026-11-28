@@ -43,6 +43,10 @@ packages = ["regime_lab"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+# pilotage/mesures_brutes/ holds the measurement scripts of the research plans exactly
+# as they ran in September 2026, paths apart. They are a record, not maintained code:
+# reformatting them to pass the linter would change what was run.
+extend-exclude = ["pilotage/mesures_brutes"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]

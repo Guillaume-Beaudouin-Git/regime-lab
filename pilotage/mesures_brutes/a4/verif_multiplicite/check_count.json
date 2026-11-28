@@ -1,0 +1,56 @@
+{
+  "calls": {
+    "sharpe": 156,
+    "hac_t": 12,
+    "mde": 6
+  },
+  "placebo_sharpes": 800,
+  "constructions": [
+    "pinned",
+    "M3",
+    "M3 M1-sensitivity",
+    "M3 stored panel",
+    "M3 + regime (blend)",
+    "M3 + regime (replacement)",
+    "M3 + regime (online states)",
+    "M3 + regime (truncated, defective)",
+    "sec.9(k) signal on the whole panel",
+    "sec.9(k) first 21 sessions dropped",
+    "P1 constant-multiplier reference",
+    "P3 matched control for M3",
+    "P3 matched control for the regime arm",
+    "lag integrity: same-session",
+    "lag integrity: one extra session",
+    "pinned x3 (scale-invariance probe)"
+  ],
+  "vsr_pools": {
+    "trials.parquet + 4 own (what K5 uses)": {
+      "n": 61,
+      "sd": 0.04709352397092407,
+      "sr0": 0.1168489827630036,
+      "excess": 0.2860510172369964,
+      "verdict": "PASS"
+    },
+    "prespec \u00a71 D2, 8 net Sharpes of this book": {
+      "n": 8,
+      "sd": 0.16105760948005085,
+      "sr0": 0.399617956931919,
+      "excess": 0.0032820430680809975,
+      "verdict": "PASS"
+    },
+    "prespec \u00a71 D1+D2, 13 Sharpes of this book": {
+      "n": 13,
+      "sd": 0.15606117308155076,
+      "sr0": 0.3872207425938023,
+      "excess": 0.01567925740619769,
+      "verdict": "PASS"
+    },
+    "the 16 constructions this run built": {
+      "n": 15,
+      "sd": 0.08262156336996865,
+      "sr0": 0.20500155477917698,
+      "excess": 0.197898445220823,
+      "verdict": "PASS"
+    }
+  }
+}

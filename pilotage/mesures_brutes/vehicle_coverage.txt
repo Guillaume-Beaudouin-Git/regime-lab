@@ -1,0 +1,73 @@
+==============================================================================
+M2  VEHICLE COVERAGE, AND WHAT SUBSTITUTING WOULD COST
+==============================================================================
+
+   universe        46 instruments, 2000-07-17 to 2026-09-10
+   locked sample   2003-07-17 to 2026-09-10, 23.2 years
+
+==============================================================================
+1.  COVERAGE — what a back-adjusted series exists for
+
+   stored     vehicle  from         to            years
+   EURUSD=X   6E       2012-06-01   2026-06-12     14.0
+   GBPUSD=X   6B       2012-06-01   2026-06-12     14.0
+   AUDUSD=X   6A       2012-06-01   2026-06-12     14.0
+   ^GSPC      ES       2012-06-01   2026-06-12     14.0
+   ^NDX       NQ       2012-06-01   2026-06-12     14.0
+   ^RUT       RTY      2017-07-10   2026-06-12      8.9
+   CL=F       CL       2012-06-01   2026-06-12     14.0
+   GC=F       GC       2012-06-01   2026-06-12     14.0
+   SI=F       SI       2012-06-01   2026-06-12     14.0
+   IEF        ZN       2012-06-01   2026-06-12     14.0
+
+   10 of 46 instruments are substitutable, 36 are not.
+   Common window of the substitutable set: 2017-07-10 to 2026-06-12, 8.9 years.
+
+==============================================================================
+2.  THE POWER CONSEQUENCE — the study's own gate is 0.70
+
+   sample                               years   smallest resolvable SR  verdict
+   stored series, locked sample          23.2                    0.639  gate decidable
+   substituted, common window             8.9                    1.253  GATE NOT DECIDABLE
+   substituted, RTY window                8.9                    1.253  GATE NOT DECIDABLE
+
+   Substituting where possible costs 14.2 years, and takes the smallest resolvable
+   Sharpe above the gate the study is trying to clear. The headline
+   hypothesis would stop being decidable.
+
+==============================================================================
+3.  ALIGNMENT BY FAMILY — bounding M1 by measurement
+
+   stored     vehicle    corr(t,t)   corr(t+1,t)   ratio  reading
+   -- fx
+   EURUSD=X   6E            0.0574        0.8902  15.52x  LATE by one session
+   GBPUSD=X   6B            0.1068        0.8950   8.38x  LATE by one session
+   AUDUSD=X   6A            0.0636        0.8765  13.78x  LATE by one session
+   -- equity index
+   ^GSPC      ES            0.9717       -0.1231   0.13x  aligned
+   ^NDX       NQ            0.9755       -0.1115   0.11x  aligned
+   ^RUT       RTY           0.9766       -0.1025   0.10x  aligned
+   -- commodity
+   CL=F       CL            0.9671       -0.0237   0.02x  aligned
+   GC=F       GC            0.9842       -0.0431   0.04x  aligned
+   SI=F       SI            0.9901       -0.0663   0.07x  aligned
+   -- fixed income
+   IEF        ZN            0.9256       -0.0235   0.03x  aligned
+
+   The one-session lag is a property of the `=X` spot endpoint and of
+   nothing else measured here. M1's scope is the FX series, and the
+   commodity, index and fixed-income series are already on the right day.
+
+==============================================================================
+4.  THE DEFECT M2 WOULD REPAIR, sized where it is measurable
+
+   stored     vs raw  vs back-adj  the stored series is      drift gap  12-1 sign flips
+   CL=F       0.9252       0.9671  already back-adjusted       -0.61%            8.6%
+   GC=F       1.0000       0.9842  the RAW front month         -1.02%            7.5%
+   SI=F       1.0000       0.9901  the RAW front month         +0.18%            5.6%
+
+   Ten further commodities carry the same defect with no back-adjusted
+   series to measure it against, so its size there is unknown rather
+   than zero.
+
+==============================================================================

@@ -1,0 +1,563 @@
+{
+  "declared": {
+    "sample": [
+      "2003-07-17",
+      "2026-09-10"
+    ],
+    "panel_headline": "trend_universe_m1",
+    "panel_m1_sensitivity": "trend_universe_m1_verified",
+    "panel_stored": "trend_universe",
+    "funding_exposure": "signed",
+    "funding_rate_date": "available_at",
+    "cost_decision_column": "headline",
+    "cost_columns": [
+      "headline",
+      "conservative",
+      "stress"
+    ],
+    "cost_all_cash": true,
+    "wf_min_train_years": 10,
+    "wf_folds": 5,
+    "wf_sign_flip_reference": "full-sample sign of the same arm",
+    "mde_decision": 0.246,
+    "mde_reported": {
+      "126": 0.246,
+      "63": 0.264,
+      "21": 0.273
+    },
+    "bootstrap_blocks": [
+      21,
+      63,
+      126
+    ],
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 0,
+    "placebo_draws": 400,
+    "placebo_seed": 20260921,
+    "regime_family": "A' sparse jump",
+    "regime_source": "data/cache/states_offline.parquet",
+    "regime_min_history": 504,
+    "regime_min_bucket": 63,
+    "regime_headline": "blend: sigma_63 x (sigma_state / sigma_pooled), both past-only, lagged 1",
+    "regime_sensitivity": "replacement: sigma = sigma_state, past-only, lagged 1",
+    "regime_hindsight_declared_against": true,
+    "trials_existing_distinct": 83
+  },
+  "k6_frozen": {
+    "reading": "the MULTIPLIER, the quantity \u00a75's named source caps",
+    "binding_rate_multiplier": 0.0,
+    "binding_rate_gross": 0.5224,
+    "vol_under_gross_cap": 0.0914,
+    "vol_under_multiplier_cap": 0.109,
+    "gross_median": 3.08,
+    "gross_p95": 5.3,
+    "gross_max": 43.8,
+    "gross_max_date": "2004-07-07",
+    "turnover_pinned_per_year": 15.36,
+    "turnover_m3_per_year": 58.92
+  },
+  "sample_meta": {
+    "start": "2004-07-07",
+    "end": "2026-09-10",
+    "n_sessions": 5785,
+    "min_instruments": 30,
+    "median_instruments": 46,
+    "sessions_below_30": 0,
+    "years": 22.956349206349206
+  },
+  "arms": {
+    "pinned": {
+      "headline": 0.23876483679131763,
+      "conservative": 0.13877725978362382,
+      "stress": -0.09169263959498333,
+      "all_cash": 0.060091317021541066,
+      "arm": "pinned",
+      "n": 5785,
+      "start": "2004-07-07",
+      "end": "2026-09-10",
+      "sharpe": 0.23876483679131763,
+      "ann_return": 0.009871780236780443,
+      "ann_vol": 0.04134520128442723,
+      "max_dd": -0.15978235640339777,
+      "hac_t": 1.0055530668686916,
+      "turnover": 15.358020736733915,
+      "mean_gross": 1.0,
+      "median_gross": 1.0,
+      "gross_sharpe": 0.41743374310918513,
+      "funding_gross_sharpe": 0.16785348024316665
+    },
+    "M3": {
+      "headline": 0.3588428236301691,
+      "conservative": 0.21468672271156905,
+      "stress": -0.11759493878381276,
+      "all_cash": 0.0972012055480048,
+      "arm": "M3",
+      "n": 5785,
+      "start": "2004-07-07",
+      "end": "2026-09-10",
+      "sharpe": 0.3588428236301691,
+      "ann_return": 0.03911365375400881,
+      "ann_vol": 0.10899940357820882,
+      "max_dd": -0.2962292908806766,
+      "hac_t": 1.5369785893415744,
+      "turnover": 58.920671631639834,
+      "mean_gross": 3.202197820085394,
+      "median_gross": 3.080160432132505,
+      "gross_sharpe": 0.6118056327534941,
+      "funding_gross_sharpe": 0.2804803601151572
+    },
+    "M3 M1-sensitivity": {
+      "headline": 0.38798157815394485,
+      "conservative": 0.2390006602260639,
+      "stress": -0.10392751758759365,
+      "all_cash": 0.12073212983073818,
+      "arm": "M3 M1-sensitivity",
+      "n": 5785,
+      "start": "2004-07-07",
+      "end": "2026-09-10",
+      "sharpe": 0.38798157815394485,
+      "ann_return": 0.042161833488227315,
+      "ann_vol": 0.10866967882557091,
+      "max_dd": -0.306094649050348,
+      "hac_t": 1.6450422932948656,
+      "turnover": 60.259008783784594,
+      "mean_gross": 3.2887973272712716,
+      "median_gross": 3.2308683481764717,
+      "gross_sharpe": 0.6464975148379938,
+      "funding_gross_sharpe": 0.30452823272327606
+    },
+    "M3 stored panel": {
+      "headline": 0.36994979712913717,
+      "conservative": 0.22195871668840478,
+      "stress": -0.11851197107908859,
+      "all_cash": 0.10538369350132047,
+      "arm": "M3 stored panel",
+      "n": 5785,
+      "start": "2004-07-07",
+      "end": "2026-09-10",
+      "sharpe": 0.36994979712913717,
+      "ann_return": 0.04011925427066982,
+      "ann_vol": 0.10844513115563496,
+      "max_dd": -0.3130773247884072,
+      "hac_t": 1.5859307021658657,
+      "turnover": 59.605514633280976,
+      "mean_gross": 3.254037555053537,
+      "median_gross": 3.176058540386467,
+      "gross_sharpe": 0.6245211111104495,
+      "funding_gross_sharpe": 0.28640336266692656
+    },
+    "M3 + regime": {
+      "headline": 0.3785866791986171,
+      "conservative": 0.2273646292256096,
+      "stress": -0.11949338851050023,
+      "all_cash": 0.11597187782348481,
+      "arm": "M3 + regime",
+      "n": 5535,
+      "start": "2005-06-22",
+      "end": "2026-09-10",
+      "sharpe": 0.3785866791986171,
+      "ann_return": 0.04055769359659296,
+      "ann_vol": 0.10712921458949502,
+      "max_dd": -0.29491377023292276,
+      "hac_t": 1.6173170385396576,
+      "turnover": 59.08521070269136,
+      "mean_gross": 3.193263318483787,
+      "median_gross": 3.044110927676301,
+      "gross_sharpe": 0.63476610514564,
+      "funding_gross_sharpe": 0.29459007685755256
+    },
+    "M3 + regime (replacement)": {
+      "headline": 0.31699637511003587,
+      "conservative": 0.1971036377160876,
+      "stress": -0.07851935089153965,
+      "all_cash": 0.1062057940800495,
+      "arm": "M3 + regime (replacement)",
+      "n": 5535,
+      "start": "2005-06-22",
+      "end": "2026-09-10",
+      "sharpe": 0.31699637511003587,
+      "ann_return": 0.03658154074031982,
+      "ann_vol": 0.11540050174902358,
+      "max_dd": -0.3524054561001617,
+      "hac_t": 1.3369077652940706,
+      "turnover": 50.86013571229592,
+      "mean_gross": 3.2232592161574165,
+      "median_gross": 3.1996144357602434,
+      "gross_sharpe": 0.5406935154339997,
+      "funding_gross_sharpe": 0.23681139062679923
+    },
+    "M3 + regime (online states)": {
+      "headline": 0.37253086351973475,
+      "conservative": 0.2214188049774041,
+      "stress": -0.12518815496090338,
+      "all_cash": 0.10998550658070957,
+      "arm": "M3 + regime (online states)",
+      "n": 5535,
+      "start": "2005-06-22",
+      "end": "2026-09-10",
+      "sharpe": 0.37253086351973475,
+      "ann_return": 0.03987724576020828,
+      "ann_vol": 0.10704413960078718,
+      "max_dd": -0.29875641882195847,
+      "hac_t": 1.5913236640095212,
+      "turnover": 59.012534529795566,
+      "mean_gross": 3.1908350498119797,
+      "median_gross": 3.0500133713570508,
+      "gross_sharpe": 0.6284591367754709,
+      "funding_gross_sharpe": 0.2887411970224025
+    },
+    "M3 + regime (truncated, defective)": {
+      "headline": 0.41849207900859003,
+      "conservative": 0.2589788612261113,
+      "stress": -0.10676496370681439,
+      "all_cash": 0.14222576077302765,
+      "arm": "M3 + regime (truncated, defective)",
+      "n": 5032,
+      "start": "2005-06-22",
+      "end": "2026-09-10",
+      "sharpe": 0.41849207900859003,
+      "ann_return": 0.04568920714790126,
+      "ann_vol": 0.10917579911222988,
+      "max_dd": -0.2828195224984643,
+      "hac_t": 1.72911788473876,
+      "turnover": 63.40355916697606,
+      "mean_gross": 3.382522982516997,
+      "median_gross": 3.1914000904937705,
+      "gross_sharpe": 0.6871060357281995,
+      "funding_gross_sharpe": 0.32828497424504643
+    }
+  },
+  "headline_sharpe_net_excess": 0.3588428236301691,
+  "K1": {
+    "sharpe": 0.3588428236301691,
+    "threshold": 0.5,
+    "verdict": "KILL",
+    "ci95_block126": [
+      -0.04800369334452592,
+      0.7222705067238687
+    ],
+    "hac_t": 1.5369785893415744,
+    "sign_stable_headline_to_conservative": true
+  },
+  "K2": {
+    "folds": [
+      {
+        "fold": 0,
+        "eval_start": "2014-07-07",
+        "eval_end": "2016-12-12",
+        "n": 636,
+        "sharpe": 0.06829335758206584,
+        "pinned_sharpe": 0.14233401835482612,
+        "sign_flip": false
+      },
+      {
+        "fold": 1,
+        "eval_start": "2016-12-12",
+        "eval_end": "2019-05-21",
+        "n": 636,
+        "sharpe": -0.1773314476968673,
+        "pinned_sharpe": -0.4075121850348652,
+        "sign_flip": true
+      },
+      {
+        "fold": 2,
+        "eval_start": "2019-05-21",
+        "eval_end": "2021-10-26",
+        "n": 635,
+        "sharpe": 0.22781817896201273,
+        "pinned_sharpe": 0.06732838992042703,
+        "sign_flip": false
+      },
+      {
+        "fold": 3,
+        "eval_start": "2021-10-26",
+        "eval_end": "2024-04-03",
+        "n": 636,
+        "sharpe": 0.7025708830206582,
+        "pinned_sharpe": 0.23079961153510084,
+        "sign_flip": false
+      },
+      {
+        "fold": 4,
+        "eval_start": "2024-04-03",
+        "eval_end": "2026-09-10",
+        "n": 634,
+        "sharpe": 0.42521525026948714,
+        "pinned_sharpe": 0.49770912570552706,
+        "sign_flip": false
+      }
+    ],
+    "positive": 4,
+    "sign_flips": 1,
+    "verdict": "PASS",
+    "equal_blocks": [
+      {
+        "block": 0,
+        "start": "2004-07-07",
+        "end": "2008-12-13",
+        "sharpe": 0.799315313847643
+      },
+      {
+        "block": 1,
+        "start": "2008-12-13",
+        "end": "2013-05-21",
+        "sharpe": 0.16643735718475344
+      },
+      {
+        "block": 2,
+        "start": "2013-05-21",
+        "end": "2017-10-27",
+        "sharpe": 0.26287959518695975
+      },
+      {
+        "block": 3,
+        "start": "2017-10-27",
+        "end": "2022-04-04",
+        "sharpe": -0.016690336707260774
+      },
+      {
+        "block": 4,
+        "start": "2022-04-04",
+        "end": "2026-09-10",
+        "sharpe": 0.5453344274260339
+      }
+    ],
+    "equal_blocks_positive": 4
+  },
+  "K3": {
+    "sharpe_m3": 0.3588428236301691,
+    "sharpe_pinned": 0.23876483679131763,
+    "gap": 0.12007798683885149,
+    "gap_conservative": 0.07590946292794523,
+    "hac_t_difference": 1.6653392669644191,
+    "mde_locked": 0.246,
+    "mde_recomputed": {
+      "21": {
+        "se": 0.11891672551623038,
+        "mde": 0.33315534039266825
+      },
+      "63": {
+        "se": 0.1106156719925793,
+        "mde": 0.3098992315460428
+      },
+      "126": {
+        "se": 0.10516747505456296,
+        "mde": 0.2946356435391279
+      }
+    },
+    "n": 5785,
+    "verdict": "UNDERPOWERED, and H-a REFUTED by \u00a78's own rule \u2014 the gap is below the MDE and below this pairing's own resolution"
+  },
+  "K4": {
+    "sharpe_regime": 0.3785866791986171,
+    "sharpe_m3_same_dates": 0.36415956419980755,
+    "gap": 0.014427114998809554,
+    "gap_conservative": 0.012676288700797705,
+    "hac_t_difference": 0.9699428359350799,
+    "mde_locked": 0.246,
+    "mde_recomputed": {
+      "21": {
+        "se": 0.01858497681123256,
+        "mde": 0.05206739631332143
+      },
+      "63": {
+        "se": 0.017132171973314753,
+        "mde": 0.047997239754607894
+      },
+      "126": {
+        "se": 0.015144449760151932,
+        "mde": 0.042428466584496144
+      }
+    },
+    "n": 5535,
+    "verdict": "UNDERPOWERED, and H-b REFUTED by \u00a78's own rule \u2014 the gap is below the MDE and below this pairing's own resolution",
+    "sensitivity_replacement": 0.31699637511003587,
+    "sensitivity_online_states": 0.37253086351973475
+  },
+  "K5": {
+    "decision": {
+      "n_trials": 87,
+      "sharpe_var_ann": 0.00230296454011205,
+      "sharpe_ann": 0.3588428236301691,
+      "sr0_ann": 0.1190713758560372,
+      "deflated_excess_ann": 0.2397714477741319,
+      "dsr_probability": 0.8732618952150912,
+      "skew": -0.49153027029698076,
+      "kurtosis": 7.057053560132583,
+      "t_obs": 5785
+    },
+    "verdict": "PASS",
+    "conservative": {
+      "n_trials": 91,
+      "sharpe_var_ann": 0.00230296454011205,
+      "sharpe_ann": 0.3588428236301691,
+      "sr0_ann": 0.11984063672545024,
+      "deflated_excess_ann": 0.23900218690471886,
+      "dsr_probability": 0.8724988140342136,
+      "skew": -0.49153027029698076,
+      "kurtosis": 7.057053560132583,
+      "t_obs": 5785
+    },
+    "existing_distinct": 83,
+    "own_configs": {
+      "pinned": 0.23876483679131763,
+      "M3": 0.3588428236301691,
+      "M3 + regime (blend)": 0.3785866791986171,
+      "M3 + regime (replacement)": 0.31699637511003587
+    }
+  },
+  "K6": {
+    "reading": "the MULTIPLIER, the quantity \u00a75's named source caps",
+    "binding_rate_multiplier": 0.0,
+    "binding_rate_gross": 0.5224,
+    "vol_under_gross_cap": 0.0914,
+    "vol_under_multiplier_cap": 0.109,
+    "gross_median": 3.08,
+    "gross_p95": 5.3,
+    "gross_max": 43.8,
+    "gross_max_date": "2004-07-07",
+    "turnover_pinned_per_year": 15.36,
+    "turnover_m3_per_year": 58.92,
+    "verdict": "PASS"
+  },
+  "placebos": {
+    "P1": {
+      "P1_M3": {
+        "mean": 0.23091272498880677,
+        "sd": 0.11926507621795919,
+        "p95": 0.41205154782770403,
+        "real": 0.3588428236301691,
+        "percentile": 0.8625,
+        "unconditional_reference": 0.29533818202563733
+      },
+      "P1_regime": {
+        "mean": 0.35920911679090795,
+        "sd": 0.019548552478503307,
+        "p95": 0.3895596592413463,
+        "real": 0.3785866791986171,
+        "percentile": 0.8425,
+        "unconditional_reference": 0.36415956419980755
+      }
+    },
+    "P3": {
+      "M3 vs constant exposure": {
+        "mean_gross_arm": 3.202197820085394,
+        "mean_gross_control": 1.0,
+        "scale": 3.202197820085394,
+        "arm_sharpe": 0.3588428236301691,
+        "matched_sharpe": 0.23876483679131758,
+        "gap": 0.12007798683885154
+      },
+      "regime vs M3 rescaled": {
+        "mean_gross_arm": 3.193263318483787,
+        "mean_gross_control": 3.1377283627286876,
+        "scale": 1.0176990960768841,
+        "arm_sharpe": 0.3785866791986171,
+        "matched_sharpe": 0.3641595641998076,
+        "gap": 0.014427114998809498
+      },
+      "scale_invariance_residual": 8.326672684688674e-17,
+      "P3_percentile_M3": 0.8625,
+      "P3_percentile_regime": 0.8425
+    }
+  },
+  "self_audit": {
+    "reproduction": {
+      "turnover_pinned": {
+        "here": 15.358020736733915,
+        "frozen": 15.36
+      },
+      "turnover_m3": {
+        "here": 58.920671631639834,
+        "frozen": 58.92
+      },
+      "realised_vol_m3": {
+        "here": 0.10897277739596227,
+        "frozen": 0.109
+      },
+      "gross_median_m3": {
+        "here": 3.080160432132505,
+        "frozen": 3.08
+      }
+    },
+    "lag_integrity": {
+      "same session (FORBIDDEN)": 0.5267283104260436,
+      "as built, lagged 1": 0.3588428236301691,
+      "one extra session": 0.3015100019251315
+    },
+    "charges": {
+      "gross_ann": 0.06667015902764235,
+      "cost_drag_ann": 0.015693831174599406,
+      "cost_share_of_gross": 0.23539513634717044,
+      "funding_ann": 0.011862674099034137,
+      "net_excess_ann": 0.03911365375400881,
+      "mean_cash_exposure": 0.455523623098046,
+      "mean_cash_rate_ann": 0.017721936041486606
+    },
+    "p1_unbiasedness": {
+      "placebo_mean": 0.23091272498880677,
+      "pinned": 0.23876483679131763,
+      "constant_multiplier": 0.29533818202563733,
+      "gap_vs_pinned": -0.007852111802510858,
+      "gap_vs_constant_multiplier": -0.06442545703683056,
+      "t_of_gap": -10.803742231982783
+    },
+    "k4_mechanism": {
+      "vol_state0": 1.638978995840901,
+      "vol_state1": 1.516137510185807,
+      "ratio": 1.0810226544952637,
+      "share_state0": 0.12628726287262873,
+      "sessions_state0": 699
+    },
+    "m1_panels": {
+      "stored": 0.36994979712913717,
+      "m1_headline": 0.3588428236301691,
+      "m1_sensitivity": 0.38798157815394485
+    },
+    "own_defect_mechanism_inversion": {
+      "truncated_vol_state0": 1.374743803851777,
+      "truncated_vol_state1": 1.5165100977318395,
+      "truncated_ratio": 0.9065180679692838,
+      "full_ratio": 1.0810226544952637
+    },
+    "own_defect": {
+      "description": "per-bucket min_periods=504 dropped every turbulent session before 2020-04-20",
+      "defective_sessions": 5032,
+      "defective_turbulent": 199,
+      "defective_arm_sharpe": 0.41849207900859003,
+      "defective_m3_same_dates": 0.42310730319282774,
+      "defective_gap": -0.0046152241842377095,
+      "repaired_sessions": 5535,
+      "repaired_turbulent": 699,
+      "repaired_gap": 0.014427114998809554
+    },
+    "sample_slicing": {
+      "s3_faithful_conservative": 0.31924585660697735,
+      "s3_faithful_maxdd": -0.2962292908806835,
+      "s3_faithful_pinned": 0.2734453170880827,
+      "s3_faithful_k3_gap": 0.18730425147608576,
+      "s3_faithful_folds_positive": 4,
+      "k1_threshold_crossed": true,
+      "headline_sessions": 5785,
+      "headline_sharpe": 0.3588428236301691,
+      "headline_max_gross": 43.76969972716481,
+      "built_on_full_panel_sessions": 6039,
+      "built_on_full_panel_sharpe": 0.46074956856416843,
+      "built_on_full_panel_start": "2003-07-17",
+      "built_on_full_panel_max_gross": 7.95908790080898,
+      "headline_drop_first_21_sharpe": 0.44602322414536094
+    }
+  },
+  "gates": {
+    "research_pass": false,
+    "propfirm_pass": false
+  },
+  "verdicts": {
+    "K1": "KILL",
+    "K2": "PASS",
+    "K3": "UNDERPOWERED, and H-a REFUTED by \u00a78's own rule \u2014 the gap is below the MDE and below this pairing's own resolution",
+    "K4": "UNDERPOWERED, and H-b REFUTED by \u00a78's own rule \u2014 the gap is below the MDE and below this pairing's own resolution",
+    "K5": "PASS",
+    "K6": "PASS"
+  }
+}

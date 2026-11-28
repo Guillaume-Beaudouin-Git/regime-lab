@@ -1,0 +1,22 @@
+==============================================================================
+CONTROL 3 - the round-trip convention, and the two corrections together
+==============================================================================
+
+regime_lab/strategies/costs.py, the source §5 names: 'a book gated from one
+to zero and back pays two crossings' -> |dw| x bps, so one real round trip
+costs 2 x the declared round-trip figure. vehicle.charge_by_instrument keeps
+that convention. Reading §6's bp as a true round trip halves the charge.
+
+committed (sliced first)  n=5,785  2004-07-07..2026-09-10
+   as published                      +0.4029   K1 (>0.50): KILL
+   half cost (strict round trip)     +0.4751   K1 (>0.50): KILL
+   TLT/IEF/SHY financed              +0.3614   K1 (>0.50): KILL
+   half cost AND financed            +0.4336   K1 (>0.50): KILL
+   zero cost, financed               +0.5057   K1 (>0.50): PASS
+
+§3-faithful (whole panel)  n=6,039  2003-07-17..2026-09-10
+   as published                      +0.5048   K1 (>0.50): PASS
+   half cost (strict round trip)     +0.5756   K1 (>0.50): PASS
+   TLT/IEF/SHY financed              +0.4634   K1 (>0.50): KILL
+   half cost AND financed            +0.5341   K1 (>0.50): PASS
+   zero cost, financed               +0.6049   K1 (>0.50): PASS

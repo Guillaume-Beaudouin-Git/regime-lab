@@ -1,0 +1,20 @@
+==============================================================================
+AHL DAY 1, STEP 4 — THE C0 GATE (unconditional 5-day reversal)
+==============================================================================
+
+   period          sessions  gross Sharpe       t   reading
+   full sample        6,039         0.130    0.63   positive
+   2016-2026          2,788         0.067    0.22   positive
+   2003-2015          3,251         0.187    0.67   positive
+
+   THE GATE, as PLAN.md writes it: 2016-2026 gross Sharpe must exceed 0.
+   measured: +0.067
+
+   => level C stays open
+
+   Context that decides how much this is worth: reversal-lab measured the
+   CRSP short-term reversal premium at -0.18 Sharpe since 2020, a mechanical
+   kill. A positive reading here on futures and ETFs would be a different
+   vehicle, not a contradiction; a negative one closes the branch twice over.
+
+==============================================================================

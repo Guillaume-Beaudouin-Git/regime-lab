@@ -1,0 +1,47 @@
+==============================================================================
+AHL DAY 1, STEP 3 — THE MDE OF THE PANEL STATISTIC, UNDER THE NULL
+==============================================================================
+
+   sample        2004-09-30 to 2026-09-10, 5,724 usable sessions of 6,039
+   panel         46 instruments
+   speeds        slow 252-21, fast 63-5
+   state         Kaufman ER63, book median, expanding-median split
+   criterion     MDE above 4.5 points => the panel question
+                 is undecidable and level A is not posable
+
+   The observed statistic is deliberately NOT printed. Reading it is level A,
+   and level A is a trial. This is the instrument check that comes first.
+
+==============================================================================
+1.  SAMPLING ERROR OF THE STATISTIC — stationary bootstrap on dates
+
+    mean block    se(delta)    MDE, points   reading
+            21      0.00454           1.27   decidable
+            63      0.00464           1.30   decidable
+           126      0.00474           1.33   decidable
+
+==============================================================================
+2.  THE NULL PROPER — the regime label rotated against the dates
+
+   Preserves the run structure of the state exactly and destroys only its
+   alignment with the returns. This is the programme's P1 placebo.
+
+         draws   sd under null    MDE, points   reading
+           400         0.00454           1.27   decidable
+
+   null mean -0.022 points — it should sit on zero;
+   a null centred away from zero would mean the statistic is biased by its
+   own construction rather than by the state.
+
+==============================================================================
+3.  THE DECISION
+
+   the widest of the four readings decides: 1.33 points
+   the criterion, written before the number:  4.5 points
+   PLAN.md §c declared an expectation of 2 to 4 points.
+
+   => THE PANEL QUESTION IS DECIDABLE. Level A is posable, and the
+      smallest difference-in-differences this sample can resolve is the
+      number above. Level A becomes a trial and goes to the register.
+
+==============================================================================

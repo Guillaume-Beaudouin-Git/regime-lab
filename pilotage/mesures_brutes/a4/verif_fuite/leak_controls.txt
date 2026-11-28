@@ -1,0 +1,110 @@
+==============================================================================
+LEAKAGE CONTROLS — independent re-measurement
+==============================================================================
+
+  panel (6039, 46), active 5,785 sessions 2004-07-07..2026-09-10
+  M3 net excess Sharpe reproduced: +0.4029
+
+==============================================================================
+F1  PERTURBATION FROM T — nothing before T may move, at the bit
+
+  T=2009-01-05  before=1,173  raw_w 0.000e+00  mult 0.000e+00  M3 net 0.000e+00  regime mult 0.000e+00  regime net 0.000e+00
+           control: the shock DOES move the return at T itself by 2.039e-02
+  T=2015-06-15  before=2,853  raw_w 0.000e+00  mult 0.000e+00  M3 net 0.000e+00  regime mult 0.000e+00  regime net 0.000e+00
+           control: the shock DOES move the return at T itself by 4.601e-02
+  T=2021-03-01  before=4,343  raw_w 0.000e+00  mult 0.000e+00  M3 net 0.000e+00  regime mult 0.000e+00  regime net 0.000e+00
+           control: the shock DOES move the return at T itself by 1.295e-02
+  T=2026-06-01  before=5,711  raw_w 0.000e+00  mult 0.000e+00  M3 net 0.000e+00  regime mult 0.000e+00  regime net 0.000e+00
+           control: the shock DOES move the return at T itself by 4.111e-02
+
+  F1b  a shock on ONE session only (2026-09-09), everything before it checked:
+       M3 net 0.000e+00   pinned net 0.000e+00   regime mult 0.000e+00   over 5,783 sessions
+
+==============================================================================
+F2  THE PORTFOLIO MULTIPLIER — reconstructed by hand
+
+  multiplier vs hand-built with NO lag      max|diff| 7.450e-01
+  multiplier vs hand-built lagged one day   max|diff| 0.000e+00  <- must be 0
+  corr(mult_t, |r_t|)   -0.0850
+  corr(mult_t, |r_t-1|) -0.1224  <- the estimator's own last input
+  corr(mult_t, |r_t+1|) -0.0822
+  corr(mult_t+1, |r_t|) -0.1224  <- the multiplier that HAS seen r_t; it must track |r_t| more closely than mult_t
+
+==============================================================================
+F3  SIGNAL LAG — applied exactly once
+
+  raw weights vs sign*scale, no lag   6.000e+00
+  raw weights vs sign*scale, lag 1    0.000e+00  <- must be 0
+  raw weights vs sign*scale, lag 2    6.000e+00
+    two sessions early (FORBIDDEN)   +0.630
+    same session (FORBIDDEN)         +0.574
+    as built, lagged one             +0.403
+    one extra session                +0.345
+    two extra                        +0.311
+  A causal chain must decay monotonically as the exposure path is delayed and
+  gain when advanced. A flat or inverted ladder would mean the lag is cosmetic.
+
+==============================================================================
+F4  THE STATE SERIES — states_offline vs states
+
+  sessions where the two series disagree: 37 of 6,377 (0.58%)
+  disagreement runs: 10, median 4 sessions, longest 6 sessions
+  base.py: offline = model.predict_offline(train.tail(252) + block), the block
+  running to the NEXT REFIT. The hindsight horizon is the block, not 0-13 days.
+
+  K4 arm on HINDSIGHT states (headline) +0.4180   gap +0.0138
+  K4 arm on ONLINE   states (causal)    +0.4120   gap +0.0078
+  what the hindsight is worth            +0.0061 of Sharpe
+  The headline arm uses the LEAKY series. For a refutation that is a fortiori
+  and the direction confirms it: the leak helps, and the arm still fails.
+
+==============================================================================
+F5  STATE-CONDITIONAL SIGMA — past only?
+
+  regime ratio vs an explicit strictly-backward loop  max|diff| 3.331e-15  <- must be 0
+  (the loop at t uses u[0..t] and s[0..t] only, then one shift; if the pandas
+   expanding version matched a forward-looking loop it would differ here.)
+  corr(ratio_t, |r_t|) +0.0379   corr(ratio_t, |r_t-1|) +0.0486
+
+==============================================================================
+F6  M1 — the shift(-1), and what reads the prices afterwards
+
+  the committed headline panel vs realign_fx(stored, 'all')  max|diff| 0.000e+00
+  columns actually moved: 8 -> ['EURUSD=X', 'GBPUSD=X', 'AUDUSD=X', 'CHF=X', 'JPY=X', 'NOK=X', 'NZDUSD=X', 'SEK=X']
+  the other 38 columns, M1 panel vs stored: 0.000e+00
+    stored, unrepaired (shift 0)       SR +0.4114   n 5,785
+    M1 as committed (shift -1)         SR +0.4029   n 5,785
+    M1 plus ONE MORE session (shift -2) SR +0.4481   n 5,785
+    M1 plus TWO more (shift -3)        SR +0.4064   n 5,785
+  If M1's direction were wrong, one more session of the same shift would keep
+  buying Sharpe. Read the slope, not the level.
+  last session NaN on each shifted column: {1}
+  instruments held on the last session 46 vs median 46 — the shift's NaN tail costs exposure, it does not add it
+
+==============================================================================
+F7  PLACEBO FIDELITY — the pipeline at zero rotation
+
+  real arm, evaluation pipeline            +0.40291
+  SAME arm through the PLACEBO pipeline    +0.40078
+  offset introduced by the pipeline        -0.00213
+  percentile as reported (real vs draws)   88.5%
+  percentile like-for-like (k0 vs draws)   88.2%
+  The placebo charges the opening position (np.diff(..., prepend=0.0)); the real
+  arm does not (weights.diff() leaves the first row NaN -> 0). One session.
+
+  regime arm real +0.41803   pipeline at k0 +0.38081   offset -0.03722
+  percentile reported 81.8%   like-for-like 19.8%
+  rotation offsets: smallest |k| in the 400 draws 34, draws with |k| < 21: 0
+
+==============================================================================
+F8  DESTRUCTIVE CONTROL — a multiplier built on FUTURE volatility
+
+  multiplier from the NEXT 63 sessions' volatility  +0.377
+  the committed, causal multiplier                  +0.403
+  what a 63-session leak of this kind is worth      -0.026
+  Scale reference: the headline sits far from what a leak of this shape buys,
+  which is the only way to say the absence of a leak means something.
+
+==============================================================================
+  written pilotage/mesures_brutes/a4/verif_fuite/leak_controls.json
+==============================================================================

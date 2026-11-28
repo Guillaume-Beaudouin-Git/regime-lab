@@ -1,0 +1,148 @@
+==============================================================================
+CONTROL — COSTS AND EXCESS RETURNS
+==============================================================================
+
+sample 2004-07-07 .. 2026-09-10, 5,785 sessions
+
+------------------------------------------------------------------------------
+C1. The decomposition gross -> cost -> funding -> net excess
+------------------------------------------------------------------------------
+          gross_ann     cost_ann     fund_ann      net_ann  cost_share_of_gross     turnover  SR_net_excess     SR_gross  SR_net_not_excess  mean_gross_expo
+arm                                                                                                                                                         
+M3           0.0667       0.0157       0.0071       0.0439               0.2354      58.9207         0.4029       0.6118             0.4675           3.2022
+pinned       0.0173       0.0041       0.0019       0.0112               0.2394      15.3580         0.2719       0.4174             0.3174           1.0000
+
+   Claimed by the report: gross 6.67%, cost 1.57%, funding 0.71%, net 4.39%/yr,
+   cost = 23.5% of gross, turnover 58.92 (M3) / 15.36 (pinned).
+
+   my recomputation vs the module's own: max |diff| 0.000e+00
+
+------------------------------------------------------------------------------
+C2. Is the return series of each instrument an EXCESS return?
+------------------------------------------------------------------------------
+   scripts/fetch_trend_universe.py downloads with auto_adjust=True, so every
+   ETF column is a TOTAL return series (coupons and dividends reinvested).
+   A total return contains the cash rate; an excess return does not.
+    ann_drift_%  ann_vol_% financed?    cost_class cost_bp
+TLT    4.063851  14.183003     False  fixed_income     1.0
+IEF    3.263873   6.595825     False  fixed_income     1.0
+SHY    1.868924   1.465073     False  fixed_income     1.0
+AGG    3.039505   5.083321      True  cash_vehicle     7.5
+TIP    3.414941   6.012337      True  cash_vehicle     7.5
+LQD    4.134308   8.256632      True  cash_vehicle     7.5
+HYG    5.183437  10.643492      True  cash_vehicle     7.5
+EMB    4.877136  10.516502      True  cash_vehicle     7.5
+BWX    0.918771   8.749015      True  cash_vehicle     7.5
+
+   mean 3-month cash rate over the sample: 1.77%/yr
+   SHY is a 1-3y Treasury ETF: a price-only series would drift near 0%/yr.
+
+------------------------------------------------------------------------------
+C3. The three total-return ETFs that are NEVER financed
+------------------------------------------------------------------------------
+
+   M3:
+     mean SIGNED exposure to TLT+IEF+SHY   +0.2560
+     mean ABS    exposure to TLT+IEF+SHY   0.4285   (13.4% of book gross)
+     share of sessions net long             82.4%
+     OMITTED funding charge                 +0.453 %/yr
+       TLT   mean signed w +0.0202   omitted charge +0.031 %/yr
+       IEF   mean signed w +0.0590   omitted charge +0.103 %/yr
+       SHY   mean signed w +0.1769   omitted charge +0.319 %/yr
+
+   pinned:
+     mean SIGNED exposure to TLT+IEF+SHY   +0.0824
+     mean ABS    exposure to TLT+IEF+SHY   0.1389   (13.9% of book gross)
+     share of sessions net long             82.4%
+     OMITTED funding charge                 +0.128 %/yr
+       TLT   mean signed w +0.0068   omitted charge +0.009 %/yr
+       IEF   mean signed w +0.0180   omitted charge +0.029 %/yr
+       SHY   mean signed w +0.0576   omitted charge +0.090 %/yr
+
+   Corrected net excess Sharpe if the three are financed like the other eight:
+        SR_as_published  SR_financing_11    delta_SR  ann_net_8_%  ann_net_11_%     hac_t_8    hac_t_11
+arm                                                                                                    
+M3               0.4029           0.3614     -0.0415       4.3923        3.9395      1.7250      1.5479
+pinned           0.2719           0.2411     -0.0308       1.1242        0.9967      1.1441      1.0151
+
+   K3 gap (M3 - pinned) as published : +0.1310
+   K3 gap with the three financed     : +0.1204
+
+------------------------------------------------------------------------------
+C4. The FX sleeve: spot returns carry no interest differential
+------------------------------------------------------------------------------
+   10 spot FX series: AUDUSD=X, CAD=X, CHF=X, EURUSD=X, GBPUSD=X, JPY=X, MXN=X, NOK=X, NZDUSD=X, SEK=X
+   mean ABS exposure   0.8303   (25.9% of book gross)
+   share of book turnover 32.9%
+   A currency future's excess return = spot change + the forward points, i.e.
+   the two-currency rate differential. The panel holds spot only, so that term
+   is absent for all ten. Two of the eight financed instruments (NOK=X, SEK=X)
+   are charged the USD 3-month rate on a SPOT series that already excludes it.
+
+   NOK=X + SEK=X mean signed exposure +0.0019, charge -0.028 %/yr
+
+------------------------------------------------------------------------------
+C5. available_at vs period on the cash rate
+------------------------------------------------------------------------------
+   available_at - period: min 1 max 1 median 1.0, identical on 0 of 9177 rows
+   max |rate(available_at) - rate(period)| daily 3.214e-05
+   net excess Sharpe using available_at +0.4029, using period +0.4030, difference -0.00005
+
+------------------------------------------------------------------------------
+C6. Where the cost actually falls, per instrument and per class
+------------------------------------------------------------------------------
+
+   M3  (total turnover 58.92/yr, total cost 1.569 %/yr, implied mean rate 2.66 bp)
+               turnover  cost_%/yr  share_of_cost  share_of_turnover
+class                                                               
+cash_vehicle    14.3991     1.0799         0.6881             0.2444
+commodity        8.8473     0.1327         0.0846             0.1502
+currency        18.5365     0.1854         0.1181             0.3146
+equity_index    11.2993     0.1130         0.0720             0.1918
+fixed_income     5.8385     0.0584         0.0372             0.0991
+   top 6 instruments by cost:
+               class         bp   turnover  cost_%/yr
+Ticker                                               
+TIP     cash_vehicle     7.5000     2.5241     0.1893
+AGG     cash_vehicle     7.5000     2.4309     0.1823
+LQD     cash_vehicle     7.5000     2.1967     0.1648
+BWX     cash_vehicle     7.5000     1.9284     0.1446
+NOK=X   cash_vehicle     7.5000     1.6336     0.1225
+SEK=X   cash_vehicle     7.5000     1.4392     0.1079
+
+   pinned  (total turnover 15.36/yr, total cost 0.413 %/yr, implied mean rate 2.69 bp)
+               turnover  cost_%/yr  share_of_cost  share_of_turnover
+class                                                               
+cash_vehicle     3.8130     0.2860         0.6921             0.2483
+commodity        2.3547     0.0353         0.0855             0.1533
+currency         4.9237     0.0492         0.1192             0.3206
+equity_index     2.8888     0.0289         0.0699             0.1881
+fixed_income     1.3779     0.0138         0.0333             0.0897
+   top 6 instruments by cost:
+               class         bp   turnover  cost_%/yr
+Ticker                                               
+AGG     cash_vehicle     7.5000     0.6781     0.0509
+TIP     cash_vehicle     7.5000     0.6438     0.0483
+LQD     cash_vehicle     7.5000     0.5930     0.0445
+BWX     cash_vehicle     7.5000     0.5266     0.0395
+NOK=X   cash_vehicle     7.5000     0.4080     0.0306
+SEK=X   cash_vehicle     7.5000     0.3661     0.0275
+
+------------------------------------------------------------------------------
+C7. The three cost columns, ALL_CASH, and the sign
+------------------------------------------------------------------------------
+        headline  conservative    stress  ALL_CASH  sign_moves_head_to_cons
+arm                                                                        
+M3      0.402914      0.258741 -0.073611  0.141219                    False
+pinned  0.271870      0.171887 -0.058576  0.093217                    False
+
+   K3 gap (M3 - pinned) by column, identical dates:
+     headline       +0.4029 - +0.2719 = +0.1310
+     conservative   +0.2587 - +0.1719 = +0.0869
+     stress         -0.0736 - -0.0586 = -0.0150
+
+------------------------------------------------------------------------------
+C8. Same-sample check on every pair the report compares
+------------------------------------------------------------------------------
+   M3 and pinned share the index exactly: True, n=5,785
+   M3 net and pinned net non-null counts: 5785 and 5785

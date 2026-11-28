@@ -1,0 +1,105 @@
+{
+  "level": {
+    "m3": 0.40291447433947214,
+    "pinned": 0.2718695548972609,
+    "gap": 0.13104491944221125,
+    "gross_m3_mean": 3.202197820085394,
+    "gross_m3_median": 3.080160432132505,
+    "gross_m3_max": 43.76969972716481,
+    "gross_m3_max_date": "2004-07-07",
+    "gross_pinned_mean": 1.0,
+    "gross_pinned_sd": 2.725702582309983e-16,
+    "gross_raw_mean": 42.2201460137046
+  },
+  "C5_constant_exposure": {
+    "pinned (gross=1) x k -> mean 3.20": {
+      "k": 3.202197820085394,
+      "sharpe": 0.27186955489726095,
+      "mean_gross": 3.202197820085394,
+      "median_gross": 3.202197820085394,
+      "sd_gross": 9.24592930683442e-16
+    },
+    "pinned (gross=1) x k -> median 3.08": {
+      "k": 3.080160432132505,
+      "sharpe": 0.2718695548972608,
+      "mean_gross": 3.080160432132506,
+      "median_gross": 3.080160432132505,
+      "sd_gross": 1.2504558686807319e-15
+    },
+    "raw weights x constant multiplier -> mean gross 3.20": {
+      "k": 0.0758452568839048,
+      "sharpe": 0.3345015853990627,
+      "mean_gross": 3.202197820085394,
+      "median_gross": 3.2074600124856794,
+      "sd_gross": 0.7594195623452509
+    },
+    "raw weights x constant multiplier -> median gross 3.08": {
+      "k": 0.07295475555988579,
+      "sharpe": 0.33450158539906266,
+      "mean_gross": 3.080160432132506,
+      "median_gross": 3.08522207970342,
+      "sd_gross": 0.7304776964906081
+    },
+    "raw x mean(multiplier) (script's r_const)": {
+      "k": 0.07550591721710473,
+      "sharpe": 0.3345015853990627,
+      "mean_gross": 3.187870849804854,
+      "median_gross": 3.193109498602162,
+      "sd_gross": 0.7560218392464663
+    }
+  },
+  "C5_decomposition": {
+    "pinned": 0.2718695548972609,
+    "raw_constant": 0.3345015853990627,
+    "m3": 0.40291447433947214,
+    "depinning": 0.06263203050180183,
+    "vol_targeting": 0.06841288894040942
+  },
+  "C5_scale_invariance_max_residual": 1.1102230246251565e-16,
+  "C1_k0_script": 0.40078252122357744,
+  "C1_k0_matched": 0.4029144743394721,
+  "C1_real_m3": 0.40291447433947214,
+  "C2": {
+    "unique_k": 388,
+    "mean": 0.2645868795589309,
+    "sd": 0.12151495102365589,
+    "p95": 0.44913028474738287,
+    "percentile": 0.885
+  },
+  "C3": {
+    "acf1": 0.8216302411004667,
+    "max_acf_deviation_lags1_20": 0.014811728425356219
+  },
+  "C4": {
+    "real_mean_gross": 3.202197820085394,
+    "draw_mean_gross_min": 3.0887087078764845,
+    "draw_mean_gross_max": 3.2569502846670995,
+    "draw_mean_gross_sd": 0.032419889651440534,
+    "share_within_1pct": 0.7025
+  },
+  "C6_M3_pct_sharpe": 0.885,
+  "C6_M3_pct_mean_ann": 0.72,
+  "C6_M3_pct_vol_ann": 0.0025,
+  "C7": {
+    "const_gross_sr": 0.5101478648922195,
+    "const_net_sr": 0.3345015853990627,
+    "placebo_gross_mean": 0.4447406121508146,
+    "placebo_net_mean": 0.2645868795589309,
+    "turnover_real": 58.920671631639834,
+    "turnover_placebo_mean": 62.8855511309834,
+    "turnover_const": 49.43810778380295
+  },
+  "C8_pct_consistent_cost": 0.885,
+  "C8_seed_1": 0.89,
+  "C8_seed_7": 0.89,
+  "C8_seed_12345": 0.8875,
+  "C8_4000_draws_pct": 0.89,
+  "C8_drop_first": {
+    "real": 0.38287876609775495,
+    "pct": 0.86
+  },
+  "C8_drop_63": {
+    "real": 0.45097644521776103,
+    "pct": 0.995
+  }
+}

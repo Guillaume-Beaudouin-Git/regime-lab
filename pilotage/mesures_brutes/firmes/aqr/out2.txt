@@ -1,0 +1,17 @@
+state                                  n   yrs   HL(d) bin tr/yr   +21d   +63d tilt turn/yr  rho vol  rho VS
+value spread, price-updated         9065  36.0   456.4      2.56   0.91   0.50         2.97   +0.106  +1.000
+NFCI level                          9209  36.6  1764.5      1.27   1.21   0.95         0.68   +0.639  +0.003
+NFCI 13w change                     9145  36.3   280.8      2.42   2.42   2.42         1.84   +0.323  -0.087
+BAA-AAA quality spread              9212  36.6   407.2      4.51   1.56   1.16         4.53   +0.514  +0.001
+xs_dispersion_szbm (z, on disk)     8949  35.5   214.9      5.34   3.01   1.70         5.75   +0.687  +0.371
+xs_dispersion_ind (z, on disk)      8949  35.5   254.1      4.14   2.71   1.58         5.65   +0.733  +0.260
+xs_avg_corr (z, on disk)            8909  35.4   235.6      3.11   1.92   1.44         5.04   +0.516  -0.270
+[placebo] vol_rv_63 (z, on disk)    8907  35.4   423.2      2.43   1.59   1.41         3.04   +1.000  +0.106
+
+VALUE SPREAD, extra detail
+  daily obs 9065  1990-08-01 -> 2026-07-31
+  June reformations inside the window: 37
+  sign changes of a +/-0.5 band tilt: 0.12/yr
+  sign changes of a +/-1.0 band tilt: 0.12/yr
+  share of sessions with |z| > 1 : 0.433
+  AR(1) half-life of the level   : 456 sessions (1.81 years)

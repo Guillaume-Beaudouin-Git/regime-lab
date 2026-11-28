@@ -1,0 +1,60 @@
+==============================================================================
+F10  IS THE K3 BASELINE THE PUBLISHED BOOK?
+==============================================================================
+
+  extensions.trend.book weights vs vehicle's `pinned_weights`  max|diff| 8.327e-17
+  extensions.trend.book returns vs `pinned_returns`            max|diff| 6.939e-18
+  (trend.book divides THEN shifts; vehicle shifts THEN divides. Equal only if
+   the gross used in the division is the gross of the same shifted row.)
+  net excess Sharpe, published book +0.2719   vs the K3 baseline +0.2719
+
+==============================================================================
+F11  THE CASH RATE — is it known when it is charged?
+
+    rate lagged 0 extra session(s)   net excess SR +0.40291
+    rate lagged 1 extra session(s)   net excess SR +0.40287
+    rate lagged 5 extra session(s)   net excess SR +0.40272
+  available_at is period + 1 on every one of the 9,177 rows, so the rate charged
+  on session t was published on t. Lagging it further changes nothing material.
+
+  mean SIGNED cash-vehicle exposure +0.456, mean GROSS 0.898
+  sessions where the signed charge is a CREDIT: 21.0%
+  funding charged, signed +0.705%/yr   gross +1.513%/yr
+  net excess SR, signed funding +0.4029   gross funding +0.3288
+
+==============================================================================
+F12  K5 — what V[SR] is actually estimated on
+
+  rows 805, distinct config_hash 83, distinct WITH a recorded Sharpe 57
+  -> N in the deflation is 83 + 4 = 87, but V[SR] is estimated on
+     57 + 4 = 61 Sharpes. 26 configurations enter the
+     count without entering the variance.
+  V[SR] as used  0.00225  on 59 Sharpes (min +0.272, max +0.566)
+    V[SR] as used  0.00225  SR0 +0.1176  deflated excess +0.2853  p 0.9127
+    V[SR] x1.5     0.00337  SR0 +0.1441  deflated excess +0.2588  p 0.8910
+    V[SR] x2       0.00449  SR0 +0.1664  deflated excess +0.2366  p 0.8699
+    V[SR] x3       0.00674  SR0 +0.2037  deflated excess +0.1992  p 0.8284
+  K5 only flips if V[SR] is roughly quadrupled; the missing configurations cannot
+  do that on their own. The criterion is not load-bearing for the conclusion either
+  way, since K1 already kills H.
+
+==============================================================================
+F13  THE COST AND FUNDING ARITHMETIC, RECOMPUTED
+
+  gross         6.667%/yr
+  cost drag     1.569%/yr  (23.54% of gross)
+  funding       0.705%/yr
+  net excess    4.392%/yr
+  ann vol      10.901%   (M3 targets 10%)
+  maxDD        -29.52%
+
+==============================================================================
+F14  THE M1 TAIL NaN — does it silently drop exposure?
+
+  instruments with a NON-ZERO weight on the last session   46
+  instruments actually CONTRIBUTING a return there          38
+  median over the sample                                    46
+  The eight shifted columns end one session early, so the last session of the
+  sample holds them at a weight that earns nothing. One session in 5,785.
+
+  written pilotage/mesures_brutes/a4/verif_fuite/residual_checks.json

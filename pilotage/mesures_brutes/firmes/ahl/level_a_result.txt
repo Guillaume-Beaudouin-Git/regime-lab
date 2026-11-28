@@ -1,0 +1,31 @@
+==============================================================================
+AHL LEVEL A — SPEED SELECTION ON A TREND/CHOP CHANGE POINT
+==============================================================================
+
+   sample      2007-08-23 to 2026-09-10, 4,969 usable sessions, 46 instruments
+   detector    BOCPD hazard 1/250, 244 changepoints, 12.81 a year
+   dwell       21 sessions minimum
+   state       trending on 47.5% of sessions, consolidating on 52.5%
+
+==============================================================================
+1.  THE INSTRUMENT — MDE under the null, no statistic read
+
+    mean block         se    MDE raw   MDE corrected
+            21    0.00505       1.42            1.91
+            63    0.00509       1.43            1.92
+           126    0.00562       1.57            2.12
+
+   rotation null, 400 draws: sd 0.00509, MDE corrected 1.92, centred at +0.027 points
+
+   decision threshold, tree-corrected: 2.12 points
+
+==============================================================================
+2.  A1 — THE TRIAL
+
+   delta observed          -0.068 points
+   decision threshold      2.119 points
+   stated direction        positive (F better in chop, S better in trend)
+
+   => WRONG SIGN => A1 refuted, proceed to level B
+
+==============================================================================

@@ -1,0 +1,30 @@
+{
+  "multiplier_forms": {
+    "max_abs_arm_minus_placebo_k0": 0.03906039989389267,
+    "max_abs_arm_minus_inverse": 2.7755575615628914e-17,
+    "corr_arm_placebo": 0.8164136794069455,
+    "corr_arm_inverse": 1.0,
+    "mean_arm": 0.07272108220662483,
+    "mean_placebo_k0": 0.07175188793013193
+  },
+  "share_ratio_above_one": 0.11942186088527552,
+  "cap_binding_regime_arm": 0.0,
+  "cap_binding_placebo_other": 0.0,
+  "corrected_regime_placebo": {
+    "mean": 0.403190974055941,
+    "sd": 0.01651596913333963,
+    "p95": 0.4318773845087109,
+    "real": 0.41803433264263523,
+    "percentile": 0.8025,
+    "reported_mean": 0.399037143983282,
+    "reported_percentile": 0.8175
+  },
+  "m3_same_dates": 0.40418929566171075,
+  "m3_placebo_rebuilt": {
+    "mean": 0.26466379331409157,
+    "sd": 0.12151830218326747,
+    "percentile": 0.885,
+    "reported_mean": 0.2645868795589309,
+    "reported_percentile": 0.885
+  }
+}

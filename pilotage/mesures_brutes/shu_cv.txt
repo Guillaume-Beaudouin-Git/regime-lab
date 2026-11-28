@@ -1,0 +1,30 @@
+==============================================================================
+REPLICATION  Shu, Yu & Mulvey (2024) — S&P 500
+==============================================================================
+
+   14,224 jours, 1970-04 a 2026-09
+   fenetre 3000 jours, reestimation tous les 6 mois
+   grille lambda (0.0, 5.0, 15.0, 35.0, 50.0, 70.0, 100.0, 150.0), validation 8 ans
+   delai 2 seances, cout 10 bp par sens
+
+   BUY & HOLD  CAGR  10.2%  vol 18.2%  Sharpe  0.48  MDD -55.3%
+   publie      CAGR  10.2%  vol 18.2%  Sharpe  0.48  MDD -55.2%
+
+   lambda    0.0  CAGR   4.4%  vol  9.2%  Sharpe  0.23  MDD -25.1%  expo 58.1%  rot 1448%
+   lambda    5.0  CAGR   5.1%  vol 10.8%  Sharpe  0.27  MDD -26.9%  expo 62.5%  rot 403%
+   lambda   15.0  CAGR   6.4%  vol 10.9%  Sharpe  0.39  MDD -26.9%  expo 60.4%  rot 268%
+   lambda   35.0  CAGR   9.0%  vol 12.0%  Sharpe  0.56  MDD -26.9%  expo 69.5%  rot 153%
+   lambda   50.0  CAGR   8.4%  vol 11.9%  Sharpe  0.52  MDD -26.9%  expo 68.7%  rot 109%
+   lambda   70.0  CAGR   9.0%  vol 12.5%  Sharpe  0.54  MDD -24.7%  expo 77.7%  rot  76%
+   lambda  100.0  CAGR   8.9%  vol 13.1%  Sharpe  0.52  MDD -32.6%  expo 78.8%  rot  71%
+   lambda  150.0  CAGR   8.7%  vol 13.6%  Sharpe  0.49  MDD -33.3%  expo 78.8%  rot  50%
+
+   VALIDATION CROISEE  CAGR   7.8%  vol 10.2%  Sharpe  0.54  MDD -25.0%  expo 63.6%  rot 762%
+   lambda retenus : 0 x44, 5 x6, 15 x3, 35 x6, 50 x11, 100 x8, 150 x12
+   publie          CAGR   8.6%  vol 13.0%  Sharpe  0.50  MDD -32.0%  expo 76.6%  rot 112%
+
+   publie JM   CAGR  11.2%  vol 13.1%  Sharpe  0.68  MDD -26.6%  expo 80.0%  rot  44%
+
+   courbes par lambda ecrites en cache
+
+==============================================================================
