@@ -1,0 +1,96 @@
+============================================================================================
+AUDIT OF THE HEADLINE CLAIMS — what the classifier is measured against
+============================================================================================
+
+   post hoc, not pre-registered; no strategy return read; no trial logged
+
+============================================================================================
+0.  THE PUBLISHED FIGURES, RECOMPUTED
+
+   forward volatility: +3.929 points, t -3.40   (published +3.93, t -3.4)   n 6,335
+   forward returns:    +0.030 point,  t 0.27   (published +0.03, t 0.27)
+
+============================================================================================
+1.  THE STATE'S INCREMENT ON FORWARD VOLATILITY, BY CONTROL
+
+   Points of R2 added by the state, then its HAC t at four lags, each control on
+   every session where it exists. The published lag is 21; the state's mean run is
+   456 sessions. Sidak over the five families asks for |t| >= 2.57. Last
+   column: the same increment on the 6,084 sessions common to all six.
+
+   control                                   n  R2 ctrl    state     t21     t63    t126    t252    common
+   rank of S&P 21d vol (published)       6,335    27.4%   +3.93p   -3.40   -2.43   -2.10   -2.13    +4.30p
+   the same rank, expanding (causal)     6,084    26.5%   +4.51p   -3.16   -2.21   -1.91   -1.99    +4.51p
+   level of S&P 21d vol                  6,335    42.7%   +0.91p   -2.28   -2.13   -2.03   -1.98    +0.74p
+   log of S&P 21d vol                    6,335    37.0%   +1.57p   -2.78   -2.17   -1.92   -1.88    +1.75p
+   the book's own HAR (1/5/21/63)        6,294    46.9%   +0.85p   -2.33   -1.94   -1.78   -1.77    +0.65p
+   the book's HAR and the VIX            6,294    53.2%   +0.02p   -0.32   -0.25   -0.23   -0.22    +0.04p
+
+============================================================================================
+2.  ONE-LINE RULES IN THE STATE'S PLACE (HAC lag 21)
+
+   regressor                                              beyond the rank    beyond the level
+   A' sparse jump (the classifier)                        +3.93p t -3.40      +0.91p t -2.28 
+   median split of 21d vol (the published placebo)        +0.00p t +0.21      +0.05p t -0.58 
+   126d vol below its expanding 80th percentile           +3.28p t -3.78      +0.56p t -1.92 
+   S&P within 10% of its 252d high                        +7.48p t -5.81      +2.39p t -4.12 
+   Baa-Aaa below its expanding 90th percentile            +2.94p t -2.74      +0.49p t -1.58 
+
+============================================================================================
+3.  ONE-LINE RULES AGAINST NBER, ON THE MODELS' OWN DAYS
+
+   2002-04-01 to 2026-09-08. The four credit rules are one family;
+   read them together.
+
+   label                                                      bal.acc  kappa  recall   spec  stress changes
+   A' sparse jump (the classifier)                              93.2%   0.53   96.3%  90.0%   15.9%      13
+   21d vol above its expanding median (published)               77.2%   0.14   99.5%  54.8%   48.9%     165
+   21d vol above its expanding 80th pct (published, 'best')     84.0%   0.34   85.3%  82.8%   21.8%     104
+   126d vol above its expanding 80th pct                        89.2%   0.38   95.6%  82.8%   22.5%      34
+   S&P more than 10% below its 252d high                        90.9%   0.44   95.9%  85.9%   19.7%      89
+   Baa-Aaa above its expanding 80th pct                         87.6%   0.31   97.5%  77.8%   27.3%      89
+   Baa-Aaa above its expanding 90th pct                         93.1%   0.56   94.9%  91.2%   14.7%      49
+   Baa-10y above its expanding 80th pct                         89.5%   0.35   98.6%  80.4%   25.0%      35
+   Baa-10y above its expanding 90th pct                         92.3%   0.54   94.0%  90.5%   15.2%      41
+
+   6,371 scored days, 435 of them in a recession
+
+============================================================================================
+4.  THE CLASSIFIER SINCE APRIL 2022
+
+   last change of state: 2021-04-05
+   sessions since 2022-04-01: 1,158; in stress: 0
+   increment before April 2022, rank of S&P 21d vol (published): +5.27 points, t -3.92
+   increment before April 2022, level of S&P 21d vol: +1.41 points, t -2.69
+
+============================================================================================
+5.  THE DRAWDOWN REFERENCE
+
+   run_evaluation.py builds it on the out-of-sample prices only, so the 252-session
+   high does not exist for the first 251 days and they all read 'no stress'.
+   those 251 days, as committed: 0 in stress; on the full history: 251
+   A' sparse jump against the drawdown reference, as committed: 72.4% balanced accuracy, kappa 0.45
+   A' sparse jump against the drawdown reference, on the full history: 79.3% balanced accuracy, kappa 0.63
+
+============================================================================================
+6.  THREE DEFECTS OF THE INPUTS, MEASURED
+
+   industrial production, first-release level: one-release moves beyond 8%
+   (2020 apart, these are changes of base year, not of production)
+      1990-03-16  141.80  ->  1990-04-17  108.80   -23.3%
+      1997-01-17  129.10  ->  1997-02-14  117.69   -8.8%
+      2002-11-15  139.29  ->  2002-12-17  110.80   -20.5%
+      2005-10-14  118.02  ->  2005-11-17  107.88   -8.6%
+      2010-06-16  103.54  ->  2010-07-15   92.54   -10.6%
+      2020-04-15  103.66  ->  2020-05-15   92.59   -10.7%
+   mac_indpro_yoy, 2002-12-17 to 2003-12-16: mean -19.8%
+   mac_indpro_yoy, 2005-11-17 to 2006-11-16: mean -5.6%
+   mac_indpro_yoy, 2010-07-15 to 2011-07-14: mean -5.7%
+
+   Ken French panels end 2026-07-31; states run to 2026-09-08: 27 sessions on carried-forward returns
+   xs_breadth_63 on 2026-07-31: +0.33; on 2026-09-08: -0.89
+
+   out-of-sample days 6,377; with an S&P return of exactly zero (US holidays): 230
+   changes of state that fall on such a day: {'A  jump': 0, "A' sparse jump": 1, 'B  filtered HMM': 0, 'C  gradient boost': 11, "C' HAR-RV": 10}
+
+============================================================================================

@@ -24,7 +24,7 @@ of these results mean anything.
 | · vol placebo | 34 d | 16× | 0.0% | — | — |
 
 The project's own pre-registered drawdown rule scores 91.1% / kappa 0.44 against
-NBER. The models are better, by two points of balanced accuracy and nine of
+NBER (90.9% on the 6,371 days the audit of 2026-11-28 scores, `RESULTS_AUDIT_BASELINES.md`). The models are better, by two points of balanced accuracy and nine of
 kappa — a real margin, and a smaller one than "the best stress detector of the
 five" suggested.
 
@@ -75,6 +75,16 @@ volatility beyond what a volatility quantile already knows; the one-line placebo
 adds nothing at all. About forward returns, everything — models and placebo
 alike — adds nothing.
 
+> **Added 2026-11-28, after an adversarial audit (`RESULTS_AUDIT_BASELINES.md`).** The
+> two sentences above hold for the control and the placebo that were chosen, and not much
+> beyond them. The control is the *rank* of volatility, which discards the size of 2008
+> and 2020: beyond the *level* of the same volatility A′ adds +0.91 point (t −2.28, and
+> −1.98 at a HAC lag of a year), and beyond the book's own HAR and the VIX, nothing. The
+> placebo is a median split of the variable already in the regression, so it could not
+> add anything; the project's own drawdown rule, in the state's place, adds +7.48 points
+> beyond the rank and +2.39 beyond the level, more than any model here. "The study's
+> strongest positive result" is a result about the rank.
+
 ## Layer 3 — timing rule against sizing rule, all eleven rows
 
 | family | rule | Sharpe | net | vol | maxDD | CEQ | turnover |
@@ -109,7 +119,9 @@ threshold measured in T2. **At the portfolio layer nothing here is decidable.**
    of 14 over 1937-2026, no better than a volatility rule (`RESULTS_LONGHIST.md`).
 2. **What it carries is variance, not mean** — and it carries variance *beyond a
    volatility quantile*, which the placebo does not. Two to four points of
-   incremental R² on forward volatility, t between −3.4 and −6.3.
+   incremental R² on forward volatility, t between −3.4 and −6.3. *Added 2026-11-28:*
+   beyond the level of volatility and not its rank, under one point with a t near −2;
+   see the note under the Layer 2 table and `RESULTS_AUDIT_BASELINES.md`.
 3. **It is a sizing signal, not a timing signal.** An on/off rule is a timing
    rule.
 4. **At the portfolio layer the question is underpowered** by a factor of two to

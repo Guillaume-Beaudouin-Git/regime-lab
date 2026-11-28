@@ -29,6 +29,18 @@ pour tests multiples ?
    volatilité future (t −3,40), contre +0,030 sur les rendements futurs (t 0,27). C'est
    donc un signal de **dimensionnement**, pas de **timing**. ⚠ **Le VIX le savait
    déjà** : au-delà du VIX, l'état n'ajoute que +0,20 point, non significatif.
+
+   ⚠ **Audit du 28/11 (`docs/RESULTS_AUDIT_BASELINES.md`) : ces deux résultats positifs
+   doivent beaucoup à l'adversaire qu'on leur a donné.** Aucune fuite n'a été trouvée et
+   tous les chiffres se reproduisent. Mais « la meilleure règle de volatilité d'une
+   ligne » (84,0 %) est la meilleure de deux règles sur 21 jours : une règle de drawdown
+   écrite avant tout modèle fait 90,9 %, une fenêtre de 126 jours 89,2 %, des règles
+   d'écart de crédit 87,6 à 93,1 %. Et le +3,93 est mesuré au-delà du *rang* de la
+   volatilité, qui efface l'ampleur des crises : au-delà de son *niveau*, l'état ajoute
+   +0,91 point (t −2,28 ; −1,98 avec un retard d'un an), et rien au-delà du HAR et du
+   VIX. Une règle de drawdown d'une ligne ajoute plus que le modèle. La conclusion du
+   projet en sort renforcée, pas renversée ; ses deux résultats « positifs » en sortent
+   réduits.
 3. **Aucun des sept dispositifs testés pour le monétiser ne bat une règle d'une ligne**
    (volatilité réalisée sous sa médiane). Les huit études des 23 et 24 septembre (§1)
    n'ont trouvé aucun usage utile non plus, et en expliquent la raison : le modèle entre

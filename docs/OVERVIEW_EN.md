@@ -62,8 +62,10 @@ than ICE BofA option-adjusted spreads: FRED serves ICE BofA series for the
 trailing two years only, which would leave the credit block empty before 2023.
 
 **Macro vintages.** With a free [FRED API key](https://fred.stlouisfed.org/docs/api/api_key.html)
-in `.env`, macro series are downloaded as full real-time histories and
-`available_at` is the true publication date. Without a key the loader falls back
+in `.env`, the monthly macro series (industrial production, payrolls, CPI,
+unemployment) are downloaded as full real-time histories and `available_at` is the true
+publication date. Weekly jobless claims and the NFCI are taken at their current vintage
+with a publication lag: the timing is right, the values are revised ones. Without a key the loader falls back
 to the current vintage plus a conservative publication lag: this removes the
 timing leak but not the revision leak, and every result on that path is
 provisional.

@@ -4,15 +4,20 @@
 
 > **English readers.** *regime-lab* asks whether a machine-learned market-regime model carries
 > tradable information beyond a plain volatility measure, under a point-in-time data contract
-> (FRED/ALFRED vintages, features standardised on past data only) and with the decision
-> criteria written down before the results. Five models (Sparse Jump Model, Jump Model, HMM,
-> gradient boosting, HAR-RV) are re-estimated 49 times walk-forward over 6,377 out-of-sample
-> days (April 2002 to September 2026). The classifier recognises NBER recessions (93.2 %
-> balanced accuracy, against 84.0 % for the best one-line volatility rule), but that
-> window holds two recessions only, and a
-> reduced version re-estimated over 1926-2026 recognises 6 of 14, no better than a volatility
-> rule. It predicts volatility, not returns; none of the trading uses tested beats a
-> one-line volatility filter. The negative result is the result.
+> (first-release ALFRED vintages for the monthly macro series, features standardised on past
+> data only) and with the decision criteria written down before the results. Five models
+> (Sparse Jump Model, Jump Model, HMM, gradient boosting, HAR-RV) are re-estimated 49 times
+> walk-forward over 6,377 out-of-sample days (April 2002 to September 2026). The classifier
+> recognises NBER recessions (93.2 % balanced accuracy, against 84.0 % for the best of two
+> 21-day volatility rules), but that window holds two recessions only, and a reduced version
+> re-estimated over 1926-2026 recognises 6 of 14, no better than a volatility rule. It
+> predicts volatility, not returns; none of the trading uses tested beats a one-line
+> volatility filter. The negative result is the result.
+> **An audit of 28 November 2026 narrows the two positive findings as well**: other one-line
+> rules (a drawdown, a longer volatility window, a credit spread) reach 89 to 93 % against
+> NBER, and beyond the *level* of volatility, where the published test used its rank, the
+> state adds 0.9 point of R², not 3.93
+> ([`docs/RESULTS_AUDIT_BASELINES.md`](docs/RESULTS_AUDIT_BASELINES.md)).
 > Full English description of the main study: [`docs/OVERVIEW_EN.md`](docs/OVERVIEW_EN.md);
 > results: [`docs/RESULTS_FINAL.md`](docs/RESULTS_FINAL.md). Code and comments are in English.
 
@@ -136,12 +141,18 @@ AVANCEMENT.md    l'état du projet, l'inventaire des données, ce qui reste
    meilleure règle de volatilité d'une ligne (`docs/artifacts/temoin_nber.txt`). ⚠ La
    période de test ne contient que **deux récessions** (2008-09 et 2020) ; réestimée sur
    1926-2026 (hors échantillon : 1937-2026), une version réduite n'en reconnaît que 6 sur 14,
-   pas mieux qu'une règle de volatilité (`docs/RESULTS_LONGHIST.md`).
+   pas mieux qu'une règle de volatilité (`docs/RESULTS_LONGHIST.md`). ⚠ « La meilleure
+   règle » est la meilleure de deux règles sur 21 jours : une règle de drawdown fixée avant
+   tout modèle fait 90,9 %, une fenêtre de volatilité de 126 jours 89,2 %, des règles
+   d'écart de crédit 87,6 à 93,1 % (audit du 28/11, `docs/RESULTS_AUDIT_BASELINES.md`).
 2. **Il prédit la volatilité, pas la direction.** Il ajoute +3,93 points de R² sur la
    volatilité future au-delà d'une règle de volatilité passée, et rien sur les
    rendements futurs (+0,03 point, t 0,27). ⚠ Dans un test séparé sur le S&P 500 (test P,
    `docs/RESULTS_CRISE.md`), l'état ajoute +4,48 points au-delà d'un rang de volatilité,
-   mais +0,20 seulement, non significatif, une fois le VIX ajouté.
+   mais +0,20 seulement, non significatif, une fois le VIX ajouté. ⚠ Le contrôle du test
+   publié est le *rang* de la volatilité, qui efface l'ampleur des crises : au-delà de son
+   *niveau*, l'état n'ajoute que +0,91 point (t −2,28, et −1,98 avec un retard d'un an), et
+   une règle de drawdown d'une ligne en ajoute davantage que lui (même audit).
 3. **Aucun usage de trading n'en tire un gain démontré** (décompte dans `AVANCEMENT.md` §0 et §1). Sur 62 usages et 13 stratégies,
    aucun n'est jugé utile, et une règle d'une ligne (« la volatilité récente est-elle sous sa
    médiane ? ») fait aussi bien. Le régime ne change que **13 fois en 24 ans**, entre en
@@ -175,6 +186,9 @@ points beyond a volatility rank but only +0.20 once the VIX is added), nothing o
 returns. The test period holds two recessions only, and a reduced version of the method
 re-estimated over 1926-2026 recognises 6 recessions of 14, no better than a volatility rule
 (`docs/RESULTS_LONGHIST.md`). No use of it as a trading filter beats a one-line volatility
-rule; the state changes only 13 times in 24 years.
+rule; the state changes only 13 times in 24 years. An audit of 28 November 2026
+(`docs/RESULTS_AUDIT_BASELINES.md`) shows that the two positive figures depend on their
+opponent: other one-line rules reach 89 to 93% against NBER, and beyond the level of
+volatility, not its rank, the state adds 0.9 point of R².
 Four derived hypotheses are falsified in `chantiers/`. The English description of the
 main study is in `docs/OVERVIEW_EN.md`.

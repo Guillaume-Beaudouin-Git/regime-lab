@@ -6,7 +6,9 @@ scripts/run_phase2.py. This writes them next to the other committed readings.
 
 Columns: date, then one column per family, 1 = calm, 0 = stress (states ordered by
 training volatility, filtered online, as in data/cache/states.parquet). Days run from
-2002-04-01, the first out-of-sample day; US holidays carry the previous state.
+2002-04-01, the first out-of-sample day. US holidays are in the index (about 230 of the
+6,377 days): the models run on them like on any other day, on forward-filled prices, and
+a state can change on one (docs/RESULTS_AUDIT_BASELINES.md).
 
 Usage: .venv/bin/python scripts/export_states.py
 Output: docs/artifacts/etats_hors_echantillon.csv

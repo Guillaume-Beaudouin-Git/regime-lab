@@ -11,9 +11,14 @@ Every observation in this project carries two dates that must never be confused:
     revision it is the timestamp of that revision.
 
 A feature may enter a model at time ``t`` only if ``available_at <= t``. Every
-observation is stored, including superseded revisions, so that a panel can be
-reconstructed exactly as it appeared on any past date. This is what makes
-``build_panel`` reproducible: it never sees a value that had not been published.
+observation that was downloaded is stored, including superseded revisions, so that a
+panel can be rebuilt as it appeared on a past date. This is what makes ``build_panel``
+reproducible: it never sees a value stamped later than ``t``.
+
+Two limits, so that the sentence above is not read as more than it is. The store holds
+real-time vintages for the monthly series fetched from ALFRED. Weekly jobless claims and
+the NFCI are fetched at their CURRENT vintage and stamped with a publication lag
+(``data/universe.py``, ``revised=True``): the timing is right, the values are today's.
 """
 
 from __future__ import annotations

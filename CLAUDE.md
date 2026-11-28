@@ -73,6 +73,11 @@ citer.
   pas mieux qu'une règle de volatilité (`docs/RESULTS_LONGHIST.md`). Ne cite pas le 93 % sans ces deux faits.
 - Le +3,93 points de R² sur la volatilité future est « au-delà d'une règle de volatilité passée », jamais « au-delà
   du VIX » : au-delà du VIX il n'ajoute que +0,20 point, t −1,34 (`docs/RESULTS_CRISE.md`, test P).
+- Depuis l'audit du 28/11 (`docs/RESULTS_AUDIT_BASELINES.md`) : le 84,0 % est la meilleure de deux règles de
+  volatilité sur 21 jours, pas « la meilleure règle d'une ligne » ; une règle de drawdown fixée avant tout modèle
+  fait 90,9 %, et des règles d'écart de crédit 87,6 à 93,1 %. Le +3,93 est mesuré au-delà du *rang* de la
+  volatilité : au-delà de son *niveau*, +0,91 point (t −2,28 ; −1,98 avec un retard d'un an). Ne cite ni le
+  93,2 % ni le +3,93 comme un avantage sur les règles simples.
 - AHL niveau B est indécidable, ce qui n'est pas un échec.
 - L'arbre AHL ne contient qu'un négatif résolu : A1, sur la jambe de sensibilité (63,5), Δ −0,068 point pour un
   seuil de 2,12. Ne dis pas « A1 réfuté » sans la jambe. C1 est mort sur les coûts et nul par KX, deux verdicts
