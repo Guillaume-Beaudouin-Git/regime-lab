@@ -9,21 +9,23 @@ before that date, and none of them is on `main` any more.** This table restores 
 - Column *before* is the identifier a document may cite; column *after* is the commit
   on `main` that carries the same tree, author date and message today. `git show <after>`
   shows it.
-- **Where the old identifiers still resolve, and where they do not** (checked on a
-  fresh clone, 2026-11-28). `main` was force-pushed, but the two tags, `charter-v2` and
-  `dossier-2026-09-25`, were not pushed again: on the hosting side they still point at
-  the commits of before the rewrite. A fresh clone therefore holds two histories, and
-  133 of the 141 identifiers of column *before* resolve in it, through the tags, as
-  commits that are not ancestors of `main`. The eight written after the tag of
-  2026-09-25 resolve nowhere. In a repository where the rewrite was run locally and
-  the tags were moved with it, none of the 141 resolves.
-- What this means for a third party. The original commits up to 2026-09-25, and the
-  original tag objects, are still there to be checked against, with the dates the
-  hosting side recorded for the tags. For `main` itself, the hosting side's push dates
-  are 2026-10-29 or later; author dates were preserved, so the order "criterion, then
-  reading" can still be read from `git log`. The SHA-256 of `docs/CHARTER.html` in
-  `docs/PROTOCOL_FREEZE.md` is a property of the file and is unaffected. If the tags
-  are ever moved to the rewritten commits, this table becomes the only bridge.
+- **Where the old identifiers resolve: nowhere, since 2026-11-28.** The rewrite of
+  29 October force-pushed `main` but not the two tags, `charter-v2` and
+  `dossier-2026-09-25`. For a month the hosting side therefore kept two histories: a
+  fresh clone made earlier on 2026-11-28 resolved 133 of the 141 identifiers of
+  column *before*, through the tags, as commits that were not ancestors of `main`, and
+  with them the commit messages the rewrite was meant to remove. On 2026-11-28 the two
+  tags were pushed again, onto the rewritten commits (`9523b4d` and `69bd343`), on the
+  author's written order. A fresh clone made afterwards resolves none of the 141.
+  **This table is now the only bridge to the identifiers cited in the locked
+  documents.**
+- What this means for a third party. Nothing on the hosting side dates a commit
+  earlier than 2026-10-29 any more, and nothing dates the tags earlier than
+  2026-11-28. Author dates were preserved by the rewrite, so the order "criterion, then
+  reading" can still be read from `git log`, but an author date is declared by the
+  author and not recorded by anyone else. The SHA-256 of `docs/CHARTER.html` in
+  `docs/PROTOCOL_FREEZE.md` is a property of the file: it shows that the charter is the
+  document that was hashed, and it does not date it.
 - The hand-off documents and the hand-written results files (72 citations in 15
   Markdown files) were updated to the identifiers of column *after* on 2026-11-28. What
   is a record is not edited, and its identifiers are read through this table: the

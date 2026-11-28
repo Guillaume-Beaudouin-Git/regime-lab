@@ -338,9 +338,12 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
   `pilotage/mesures_brutes/RELANCE.md`.
 - **Les identifiants de commit.** La réécriture d'historique du 29/10 avait changé tous
   les identifiants : les 212 citations du dépôt ne désignaient plus aucun commit de
-  `main`. Sur GitHub, les deux étiquettes n'ont pas été repoussées et pointent encore sur
-  l'ancien historique : 133 des 141 anciens identifiants y résolvent toujours, à côté de
-  `main`, et les anciens messages de commit y restent publics. `docs/COMMIT_MAP.md`
+  `main`. Sur GitHub, les deux étiquettes n'avaient pas été repoussées le 29/10 : pendant
+  un mois elles ont gardé public l'ancien historique, avec ses anciens messages de commit.
+  Elles ont été repoussées le 28/11 sur l'ordre écrit de Guillaume. Depuis, aucun ancien
+  identifiant ne résout plus nulle part, et plus rien, côté GitHub, ne date un commit
+  d'avant le 29/10 ni le cadrage (son empreinte SHA-256 prouve qu'il n'a pas changé, pas
+  sa date). `docs/COMMIT_MAP.md`
   donne la correspondance, et les documents non verrouillés citent désormais les
   identifiants d'aujourd'hui.
 
