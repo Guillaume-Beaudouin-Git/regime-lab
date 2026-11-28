@@ -19,12 +19,11 @@ Usage:
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
 import pandas as pd
 
-from regime_lab.config import CACHE
+from regime_lab.config import CACHE, legacy_hint, private_location
 from regime_lab.extensions.repair import (
     FX_ALIGNED,
     FX_LATE_INFERRED,
@@ -42,12 +41,15 @@ CONFIRMED_AGAINST = {"EURUSD=X": "6E", "GBPUSD=X": "6B", "AUDUSD=X": "6A"}
 CONTROLS = {"^GSPC": "ES", "CL=F": "CL", "IEF": "ZN"}
 
 
+#: The environment variable that names the folder of back-adjusted daily futures.
+FUTURES_VARIABLE = "REGIME_LAB_PRIVATE_DAILY"
+
+
 def futures_dir() -> Path | None:
-    configured = os.environ.get("SIMULATOR_PATH")
-    if not configured:
-        return None
-    path = Path(configured).expanduser() / "strategies" / "trend_futures" / "daily"
-    return path if path.exists() else None
+    """The back-adjusted daily futures of the private sibling repository, if configured.
+
+    Their folder is given by the environment (.env.example) and never named here."""
+    return private_location(FUTURES_VARIABLE)
 
 
 def same_session_correlation(series: pd.Series, reference: pd.Series) -> float:
@@ -70,9 +72,11 @@ def main() -> None:
     print(f"\n{RULE}\n1.  DOES THE REPAIR ACTUALLY REPAIR?\n")
     daily = futures_dir()
     if daily is None:
-        print("   SIMULATOR_PATH is unset, so the CME futures are unavailable and")
-        print("   this check is SKIPPED. The panels below are still written, but the")
-        print("   repair is then asserted rather than verified.")
+        print(f"   {FUTURES_VARIABLE} is unset, or does not name an existing folder, so the")
+        print("   CME futures are unavailable and this check is SKIPPED. The panels below")
+        print("   are still written, but the repair is then asserted rather than verified.")
+        if legacy_hint():
+            print(f"   {legacy_hint()}")
     else:
         print(f"   {'instrument':<11} {'stored':>9} {'repaired':>10}   reading")
         for column, future in CONFIRMED_AGAINST.items():

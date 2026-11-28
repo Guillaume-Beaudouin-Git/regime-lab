@@ -9,7 +9,8 @@ fifth independent arrival at the same conclusion.
 
 The script needs the audited propfirm simulator, which lives in a separate
 repository and is not a declared dependency of this package; it exits with an
-explanation rather than an `ImportError` if that checkout is absent. The French
+explanation rather than a `NameError` if it is not configured (two environment
+variables, described in `.env.example`; no path of that repository is written here). The French
 write-up, with the full parameter citations and the sensitivity tables, is
 `docs/NOTE_BARRIER_FR.md`.
 

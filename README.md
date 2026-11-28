@@ -91,8 +91,12 @@ La tendance crypto et sept des neuf stratégies du livre de la partie applicatio
 d'un dépôt privé et ne sont pas ici. Les pages de ce dépôt n'en donnent que l'agrégat et
 l'effet du filtre sur chacune. Les trois PDF du dossier et des présentations, laissés tels
 qu'ils ont été remis, montrent encore le Sharpe de ces stratégies
-([`docs/ERRATA.md`](docs/ERRATA.md), §7). Tout le reste se relance depuis ce dépôt, à une exception près : `scripts/run_barrier.py`
-demande un simulateur qui vit lui aussi dans ce dépôt privé.
+([`docs/ERRATA.md`](docs/ERRATA.md), §7). Tout le reste se relance depuis ce dépôt, à trois scripts près, qui lisent
+des entrées de ce dépôt privé : `scripts/run_barrier.py` (un simulateur de barrière),
+`scripts/audit_vehicle_coverage.py` et, pour une seule vérification,
+`scripts/apply_m1_realignment.py` (des futures quotidiens). Leurs emplacements se donnent par
+des variables d'environnement, que `.env.example` décrit ; aucun nom de dossier ni de module
+de ce dépôt privé n'est écrit ici.
 
 ## Relancer les calculs
 
@@ -103,7 +107,7 @@ git clone https://github.com/Guillaume-Beaudouin-Git/regime-lab.git
 cd regime-lab
 # facultatif : `git checkout dossier-2026-09-25` donne la version remise avec le dossier
 uv sync --all-packages --extra dev           # un seul environnement pour tout le dépôt
-.venv/bin/python -m pytest -q                # 5 minutes ; environ 880 tests au 28/11, dont 8 sautés sans données
+.venv/bin/python -m pytest -q                # 5 minutes ; environ 900 tests au 28/11, dont 8 sautés sans données
 ```
 
 Utilisez toujours `.venv/bin/python`, jamais le Python du système.

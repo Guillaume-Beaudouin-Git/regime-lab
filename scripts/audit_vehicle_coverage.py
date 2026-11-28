@@ -33,14 +33,13 @@ Usage:
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy import stats
 
-from regime_lab.config import CACHE
+from regime_lab.config import CACHE, require_private_location
 
 RULE = "=" * 78
 
@@ -65,15 +64,11 @@ FAMILY = {
 }
 
 
-def simulator_root() -> Path:
-    """The private sibling repository holding the back-adjusted daily futures."""
-    configured = os.environ.get("SIMULATOR_PATH")
-    if not configured:
-        raise SystemExit(
-            "audit_vehicle_coverage.py needs the back-adjusted futures set, which "
-            "lives in a private sibling repository. Set SIMULATOR_PATH in .env."
-        )
-    return Path(configured).expanduser() / "strategies" / "trend_futures" / "daily"
+def futures_dir() -> Path:
+    """The back-adjusted daily futures of the private sibling repository.
+
+    Their folder is given by the environment (.env.example) and never named here."""
+    return require_private_location("REGIME_LAB_PRIVATE_DAILY", "scripts/audit_vehicle_coverage.py")
 
 
 def smallest_resolvable_sharpe(years: float) -> float:
@@ -95,7 +90,7 @@ def trend_signal(price: pd.Series) -> pd.Series:
 
 
 def main() -> None:
-    daily = simulator_root()
+    daily = futures_dir()
     universe = pd.read_parquet(CACHE / "trend_universe.parquet")
 
     print(RULE)

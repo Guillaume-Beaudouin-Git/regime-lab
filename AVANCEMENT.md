@@ -411,6 +411,22 @@ constat a été vérifié contre le code, les sorties commitées ou le registre 
   régénérés** : les scripts n'écrivent plus que la page HTML, et `--pdf` écraserait un
   document remis. Le nombre de configurations qu'ils impriment est désormais celui du
   registre au 25/09 (758), et non celui du jour.
+- **Plus aucun nom de dossier ni de module du dépôt privé voisin dans le code** (décision
+  de Guillaume, 28/11, après la publication de 18:13). Trois scripts y lisent des entrées :
+  `scripts/run_barrier.py` (le simulateur de barrière et le module de ses règles),
+  `scripts/audit_vehicle_coverage.py` et `scripts/apply_m1_realignment.py` (les futures
+  quotidiens). Chaque emplacement se donne par une variable d'environnement, décrite dans
+  `.env.example` et résolue par `regime_lab.config.private_location` ; sans elle, les deux
+  premiers s'arrêtent avec une explication qui n'imprime aucun chemin, et le troisième
+  saute une vérification en le disant. **`SIMULATOR_PATH` n'est plus lue** : un `.env` qui
+  ne porte qu'elle doit recevoir les trois nouvelles lignes. Ce qui reste et n'est pas un
+  nom de dossier ou de module : les fonctions et constantes importées des deux modules,
+  deux lignes de leur code citées dans l'étude de barrière depuis septembre, et des
+  fichiers de données nommés par le symbole public de l'instrument (un `.parquet` par
+  contrat ; un `.csv` par paire dans trois mesures archivées de
+  `pilotage/mesures_brutes/firmes/rentec/`).
+  `docs/NOTE_BARRIER_FR.md` et les textes imprimés par `run_barrier.py` ne nomment plus les
+  deux fichiers. L'historique git garde les anciens noms : il n'est pas réécrit.
 
 ### Le 24 septembre : les cinq pistes du conseiller, lancées en parallèle
 
@@ -476,7 +492,7 @@ le dossier `3_Litterature/`, à côté du dépôt.
 git clone https://github.com/Guillaume-Beaudouin-Git/regime-lab.git
 cd regime-lab
 uv sync --all-packages --extra dev          # un seul .venv pour les trois études
-.venv/bin/python -m pytest -q               # environ 880 tests au 28/11, environ 5 minutes
+.venv/bin/python -m pytest -q               # environ 900 tests au 28/11, environ 5 minutes
 ```
 
 Les tests passent sans aucune donnée. Les scripts, eux, en ont besoin (§3).

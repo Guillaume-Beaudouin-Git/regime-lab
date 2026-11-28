@@ -29,7 +29,7 @@ par quantile de volatilité réalisée est le nul qui décide.
 
 ## 1. La géométrie réelle, citée et non supposée
 
-`le dépôt privé voisin/Portfolio/risk/trailing_dd_simulator.py` — Tradeify Select Flex 25K.
+Le simulateur de barrière audité du dépôt privé voisin — Tradeify Select Flex 25K.
 Paramètres cités depuis `PropfirmConfig` :
 
 | paramètre | valeur | en % du capital |
@@ -72,9 +72,9 @@ EOD. »* Un livre quotidien n'a qu'un prix par jour. La p(pass) rapportée est d
 un **majorant**. Le biais est identique sur les deux bras : il déplace les
 niveaux, pas le delta.
 
-`propfirm_canonical.py` déclare une géométrie **différente** comme canonique :
+Le module des règles canoniques du même dépôt déclare une géométrie **différente** comme canonique :
 FTMO, perte journalière 5 % du solde de départ, drawdown maximum 10 %
-**statique**, cible 10 %, minimum 4 jours de trading. `trailing_dd_simulator.py`
+**statique**, cible 10 %, minimum 4 jours de trading. Le simulateur audité
 ne peut pas l'exprimer — son plancher monte toujours. Elle passe donc en
 **secondaire**, par un adaptateur de vingt lignes écrit ici, signalé comme tel à
 chaque mention, et qui n'implémente que les quatre constantes de ce module.

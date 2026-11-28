@@ -242,9 +242,12 @@ qui demande l'accord de Guillaume.
 `.pth` des installations éditables codent le chemin absolu. Remède dans
 `LISEZ_MOI.md` : les recréer, pas réparer les chemins.
 
-**E3. Le simulateur propfirm est hors du dossier** et son chemin vit dans `.env`
-(`SIMULATOR_PATH`), qui est gitignoré. Un clone frais ne l'a pas ; seul
-`run_barrier.py` en dépend et il sort avec une explication.
+**E3. Le simulateur propfirm est hors du dossier** et son chemin vit dans `.env`,
+qui est gitignoré. Un clone frais ne l'a pas ; `run_barrier.py` en dépend et il sort
+avec une explication. *(Depuis le 28/11 : trois variables, une par emplacement du dépôt
+privé voisin, décrites dans `.env.example` ; `SIMULATOR_PATH` n'est plus lue, et deux
+autres scripts, `audit_vehicle_coverage.py` et `apply_m1_realignment.py`, lisent la
+troisième.)*
 
 **E4. Le dépôt public a été anonymisé le 21/09** mais l'historique antérieur contient
 encore des références au dépôt privé voisin. Décision prise : pas de réécriture

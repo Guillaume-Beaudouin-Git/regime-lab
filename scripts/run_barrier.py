@@ -23,6 +23,8 @@ reimplemented.
 
 from __future__ import annotations
 
+import importlib.machinery
+import importlib.util
 import json
 import os
 import sys
@@ -33,59 +35,77 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from regime_lab.config import CACHE  # noqa: E402
+from regime_lab.config import CACHE, private_location, require_private_location
 
-
-# This is the only script here that needs a sibling repository. The propfirm
-# barrier geometry is not reimplemented: it is imported from the audited
-# The path is resolved through ROOT rather than __file__ so that the module still
-# loads under the exec harness in tests/test_importable.py, which supplies no
-# __file__. The guard raises only when main() is reached, for the same reason:
-# importing this file must stay free of side effects.
-def _simulator_root() -> Path:
-    """Where the audited propfirm simulator lives.
-
-    The barrier geometry is imported rather than reimplemented, because a geometry
-    written here would be the thing under test rather than the thing tested
-    against. It lives in a private sibling repository which is not a declared
-    dependency of this package and is not public, so its location is configuration
-    and never a literal here: set SIMULATOR_PATH in .env, which is gitignored."""
-    configured = os.environ.get("SIMULATOR_PATH")
-    return Path(configured).expanduser() if configured else Path()
-
-
-SIMULATOR_ROOT = _simulator_root()
+# The propfirm barrier geometry is not reimplemented: a geometry written here would be
+# the thing under test rather than the thing tested against. It is loaded from two
+# modules of a private sibling repository, which is not a declared dependency of this
+# package and is not public. Their locations are configuration and never literals here:
+# two environment variables, set in .env, which is gitignored (.env.example lists them).
+# Nothing is raised at import, whatever the variables hold: tests/test_importable.py
+# loads this file without them, and the guard below speaks only when main() is reached.
+SIMULATOR_VARIABLE = "REGIME_LAB_PRIVATE_SIMULATOR"
+RULES_VARIABLE = "REGIME_LAB_PRIVATE_PROPFIRM_RULES"
+NEEDED = {
+    RULES_VARIABLE: ("FTMO_DAILY_DD_PCT", "FTMO_MAX_DD_PCT", "FTMO_MIN_TRADING_DAYS",
+                     "FTMO_PROFIT_TARGET_PCT"),
+    SIMULATOR_VARIABLE: ("PropfirmConfig", "make_iter10_trade_generator", "simulate_n_runs",
+                         "simulate_run"),
+}
 OUT = Path(os.environ.get("BARRIER_OUT", CACHE))
-_SIMULATOR = SIMULATOR_ROOT / "Portfolio" / "risk" / "trailing_dd_simulator.py"
-if _SIMULATOR.exists():
-    sys.path.insert(0, str(SIMULATOR_ROOT))
+_LOAD_FAILURES: dict[str, str] = {}
+
+
+def _load_private(variable: str, name: str):
+    """Load the module the environment names, or return None and remember why not.
+
+    Each file is loaded on its own, by its location, and not as a member of a package: it
+    must not import anything from its repository. A file that fails to load does not
+    break the import of this script; the reason kept is path-free."""
+    path = private_location(variable)
+    if path is None:
+        return None
+    loader = importlib.machinery.SourceFileLoader(name, str(path))
+    spec = importlib.util.spec_from_loader(name, loader)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module  # dataclasses look their own module up while it is executed
+    try:
+        loader.exec_module(module)
+    except Exception as error:  # noqa: BLE001 - whatever a private file raises stays out of here
+        sys.modules.pop(name, None)
+        _LOAD_FAILURES[variable] = f"it could not be loaded on its own ({type(error).__name__})"
+        return None
+    absent = [attribute for attribute in NEEDED[variable] if not hasattr(module, attribute)]
+    if absent:
+        sys.modules.pop(name, None)
+        _LOAD_FAILURES[variable] = f"it does not define {', '.join(absent)}"
+        return None
+    return module
+
+
+_RULES = _load_private(RULES_VARIABLE, "private_propfirm_rules")
+_SIMULATOR = _load_private(SIMULATOR_VARIABLE, "private_barrier_simulator")
 
 
 def _require_simulator() -> None:
-    """Fail with an explanation, not an ImportError, and only when actually run."""
-    if not _SIMULATOR.exists():
-        raise SystemExit(
-            "scripts/run_barrier.py needs the audited propfirm simulator, which "
-            "lives in a private sibling repository.\n"
-            "Set SIMULATOR_PATH in .env to its checkout. Every other script in "
-            "this repository runs without it, and the published barrier figures "
-            "are in docs/RESULTS_BARRIER.md."
-        )
+    """Fail with an explanation, not a NameError, and only when actually run."""
+    for variable in (SIMULATOR_VARIABLE, RULES_VARIABLE):
+        require_private_location(variable, "scripts/run_barrier.py")
+        if variable in _LOAD_FAILURES:
+            raise SystemExit(f"scripts/run_barrier.py: the file {variable} names is not the "
+                             f"module expected: {_LOAD_FAILURES[variable]}. .env.example says "
+                             "which file it must be.")
 
 
-if _SIMULATOR.exists():
-    from Portfolio.risk.propfirm_canonical import (  # noqa: E402
-        FTMO_DAILY_DD_PCT,
-        FTMO_MAX_DD_PCT,
-        FTMO_MIN_TRADING_DAYS,
-        FTMO_PROFIT_TARGET_PCT,
-    )
-    from Portfolio.risk.trailing_dd_simulator import (  # noqa: E402
-        PropfirmConfig,
-        make_iter10_trade_generator,
-        simulate_n_runs,
-        simulate_run,
-    )
+if _RULES is not None and _SIMULATOR is not None:
+    FTMO_DAILY_DD_PCT = _RULES.FTMO_DAILY_DD_PCT
+    FTMO_MAX_DD_PCT = _RULES.FTMO_MAX_DD_PCT
+    FTMO_MIN_TRADING_DAYS = _RULES.FTMO_MIN_TRADING_DAYS
+    FTMO_PROFIT_TARGET_PCT = _RULES.FTMO_PROFIT_TARGET_PCT
+    PropfirmConfig = _SIMULATOR.PropfirmConfig
+    make_iter10_trade_generator = _SIMULATOR.make_iter10_trade_generator
+    simulate_n_runs = _SIMULATOR.simulate_n_runs
+    simulate_run = _SIMULATOR.simulate_run
 
 from regime_lab.analysis.bootstrap import stationary_indices  # noqa: E402
 from regime_lab.extensions.trend import VOL_TARGET, book  # noqa: E402
@@ -198,7 +218,7 @@ def report_geometry() -> PropfirmConfig:
     print("1. GEOMETRIE REELLE, citee depuis le simulateur audite")
     print(RULE)
     print(f"""
-  trailing_dd_simulator.py -- Tradeify Select Flex 25K, parametres cites :
+  le simulateur audite -- Tradeify Select Flex 25K, parametres cites :
     capital                {cfg.capital:>11,.0f} $
     profit_target          {cfg.profit_target:>11,.0f} $  = {cfg.profit_target/cfg.capital:.1%} du capital
     trailing_dd_eval       {cfg.trailing_dd_eval:>11,.0f} $  = {cfg.trailing_dd_eval/cfg.capital:.1%}
@@ -227,10 +247,10 @@ def report_geometry() -> PropfirmConfig:
     pas faire mieux. La p(pass) rapportee est donc un MAJORANT. Le biais est
     identique sur les deux bras, il deplace les niveaux et non le delta.
 
-  propfirm_canonical.py -- PROPFIRM_CANONIQUE = FTMO, geometrie DIFFERENTE :
+  le module des regles canoniques -- canonique = FTMO, geometrie DIFFERENTE :
     perte journaliere {FTMO_DAILY_DD_PCT:.0%} du solde de depart, drawdown maximum
     {FTMO_MAX_DD_PCT:.0%} STATIQUE, cible {FTMO_PROFIT_TARGET_PCT:.0%}, minimum {FTMO_MIN_TRADING_DAYS} jours de trading.
-    trailing_dd_simulator.py ne peut pas exprimer un plancher statique : le sien
+    Le simulateur audite ne peut pas exprimer un plancher statique : le sien
     monte toujours. Cette geometrie passe donc en SECONDAIRE, par un adaptateur
     de vingt lignes ecrit ici et signale comme tel a chaque mention.
 
@@ -452,9 +472,9 @@ def evaluate(paths: np.ndarray, cfg: PropfirmConfig, exposure: float,
 # ---------------------------------------------------------------------------
 
 def simulate_run_ftmo(daily_pnl: np.ndarray, capital: float) -> tuple[bool, bool, int]:
-    """The static-floor geometry declared canonical in propfirm_canonical.py.
+    """The static-floor geometry the private module of canonical rules declares.
 
-    trailing_dd_simulator.py implements a trailing floor only and cannot express
+    The audited simulator implements a trailing floor only and cannot express
     a static one, so this function is mine. It implements exactly the four
     constants of that module and invents nothing: a daily loss limit of
     FTMO_DAILY_DD_PCT of the starting balance, a floor at (1 - FTMO_MAX_DD_PCT)
@@ -994,7 +1014,7 @@ def main() -> None:
           f"cible {FTMO_PROFIT_TARGET_PCT:.0%}, minimum {FTMO_MIN_TRADING_DAYS} jours.")
     print("  Ce n'est PAS le simulateur du depot : son plancher monte toujours et")
     print("  ne peut pas exprimer un plancher fixe. L'adaptateur fait vingt lignes")
-    print("  et n'implemente que les quatre constantes de propfirm_canonical.py.")
+    print("  et n'implemente que les quatre constantes du module des regles canoniques.")
     print(f"\n  {'bras':<32}{'p(pass)':>9}{'p(bust)':>9}{'j.cible':>9}{'j.echec':>9}"
           f"{'sous l eau':>12}{'expo':>7}")
     ftmo: dict[str, Metrics] = {}

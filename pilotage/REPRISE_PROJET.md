@@ -562,8 +562,8 @@ agrégation, quelle règle de décision), la reconstruire avec nos données et n
 discipline, et dire ce qui tient. Une partie a déjà été testée indirectement.
 
 **2. Le régime branché sur la géométrie de barrière** — troisième orientation du
-scan praticien, jamais exécutée. Elle a besoin du simulateur FTMO qui vit dans
-le simulateur de barrière du dépôt privé voisin (`SIMULATOR_PATH` dans `.env`). Sortie utile :
+scan praticien, jamais exécutée. Elle a besoin du simulateur de barrière du dépôt privé voisin
+(son emplacement se donne dans `.env`, voir `.env.example`). Sortie utile :
 **Δp(pass) et Δdurée**, pas ΔSharpe.
 
 **3. Écrire le résultat de dispersion macro.** H1 + H2 forment un seul résultat

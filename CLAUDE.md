@@ -156,7 +156,7 @@ Pour une étude qui teste un usage en trading (dimensionnement, interrupteur), e
 
 ```bash
 uv sync --all-packages --extra dev     # un seul .venv à la racine, les trois paquets en éditable
-.venv/bin/python -m pytest -q          # environ 885 tests au 28/11 (885 avec données), 5 à 6 min
+.venv/bin/python -m pytest -q          # environ 900 tests au 28/11 (903 avec données), 5 à 6 min
 .venv/bin/ruff check .                 # doit rester propre ; la CI (tests.yml) lance ruff sur regime_lab, scripts, tests
 ```
 
@@ -164,7 +164,10 @@ uv sync --all-packages --extra dev     # un seul .venv à la racine, les trois p
   (`rm -rf .venv && uv sync --all-packages --extra dev`) plutôt que de réparer les chemins.
 - `data/` est gitignoré (inventaire dans `AVANCEMENT.md` §3). `scripts/run_phase2.py` prend 15 à 20 minutes et
   réécrit `states.parquet` : ne le relance pas à la légère.
-- `.env` (gitignoré) contient `FRED_API_KEY` et `SIMULATOR_PATH` ; seul `scripts/run_barrier.py` a besoin du second,
-  un simulateur qui vit dans le dépôt privé voisin.
+- `.env` (gitignoré) contient `FRED_API_KEY` et, depuis le 28/11, trois emplacements du dépôt privé voisin, un par
+  variable (`.env.example` les décrit) : `scripts/run_barrier.py` en lit deux (le simulateur de barrière et ses
+  règles), `scripts/audit_vehicle_coverage.py` et `scripts/apply_m1_realignment.py` le troisième (les futures
+  quotidiens). `SIMULATOR_PATH` n'est plus lue. Aucun nom de dossier ni de module du dépôt privé ne s'écrit dans
+  le code : un nouvel emplacement passe par `regime_lab.config.private_location`.
 - Le gitignore global de la machine contient `config.py` : un nouveau fichier de ce nom s'ajoute avec `git add -f`.
 - La littérature (PDF sous droits) est hors du dépôt, dans le dossier `3_Litterature/` voisin.
