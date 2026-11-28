@@ -12,11 +12,11 @@ before that date, and none of them is on `main` any more.** This table restores 
 - **Where the old identifiers resolve: nowhere, since 2026-11-28.** The rewrite of
   29 October force-pushed `main` but not the two tags, `charter-v2` and
   `dossier-2026-09-25`. For a month the hosting side therefore kept two histories: a
-  fresh clone made earlier on 2026-11-28 resolved 133 of the 141 identifiers of
+  fresh clone made earlier on 2026-11-28 resolved 133 of the 138 identifiers of
   column *before*, through the tags, as commits that were not ancestors of `main`, and
   with them the commit messages the rewrite was meant to remove. On 2026-11-28 the two
   tags were pushed again, onto the rewritten commits (`9523b4d` and `69bd343`), on the
-  author's written order. A fresh clone made afterwards resolves none of the 141.
+  author's written order. A fresh clone made afterwards resolves none of the 138.
   **This table is now the only bridge to the identifiers cited in the locked
   documents.**
 - What this means for a third party. Nothing on the hosting side dates a commit
@@ -32,9 +32,13 @@ before that date, and none of them is on `main` any more.** This table restores 
   locked documents (`docs/PRESPEC_*.md`, `docs/CHARTER.html`), the amendment log
   (`docs/PROTOCOL_FREEZE.md`), recorded run outputs (`docs/artifacts/`), the four
   `docs/RESULTS_TWOSIGMA*.md` files, which a script writes and which quote the lock
-  verbatim, the research plans, and the docstrings and constants of the code.
+  verbatim, the research plans (one of them, `pilotage/plans_de_recherche/ahl/JOUR_1_RESULTAT.md`,
+  carries a dated correction note but keeps its identifiers), and the docstrings and
+  constants of the code.
 
-The table is generated from the map the rewriting tool left behind; 141 commits.
+The table is generated from the map the rewriting tool left behind. That map has 141
+entries; three of them were stash entries (work set aside on 2026-10-29, on no branch and
+no tag, before or after) and are left out. 138 commits, all on `main`.
 
 | before | after | author date | subject |
 |---|---|---|---|
@@ -176,6 +180,3 @@ The table is generated from the map the rewriting tool left behind; 141 commits.
 | `4eb8a78` | `9d0883a` | 2026-10-29 18:00 | README: say the project was carried out jointly by its two authors |
 | `a3749ff` | `1b3d82b` | 2026-10-29 18:12 | docs/README: drop two PRESPEC/RESULTS pairs that do not exist as pairs; README: remove the stale pointer to the bottom summary, reword the joint-authorship line |
 | `ce1f31a` | `4e6b881` | 2026-10-29 18:34 | README: cite the file behind the 62-uses / 13-strategies count; docs/README: link every file it names |
-| `2a0dd71` | `277a7f6` | 2026-10-29 19:47 | WIP on main: 4e6b881 README: cite the file behind the 62-uses / 13-strategies count; docs/README: link every file it names |
-| `6a00eab` | `6cf13ab` | 2026-10-29 19:47 | untracked files on main: 4e6b881 README: cite the file behind the 62-uses / 13-strategies count; docs/README: link every file it names |
-| `a7b8f0b` | `eaa38e0` | 2026-10-29 19:47 | index on main: 4e6b881 README: cite the file behind the 62-uses / 13-strategies count; docs/README: link every file it names |
