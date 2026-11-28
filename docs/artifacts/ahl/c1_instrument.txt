@@ -1,0 +1,82 @@
+==============================================================================
+AHL LEVEL C — FADE THE 5-DAY MOVE IN A DETECTED CONSOLIDATION
+==============================================================================
+
+==============================================================================
+0.  THE GATE C0 — unconditional, gross of costs, read on 2026-09-22
+
+   The figure published that day (+0.067, t 0.22) has no committed code and is
+   not reproduced by any admissible construction: scripts/audit_ahl_c0_gate.py.
+   The gate of record is the first row below. Gross Sharpe, then HAC lag 6 t.
+
+   leg R, gross of costs                  2016-2026     before 2016    whole sample
+   own 10% target (the gate)          +0.253 t+0.84   +0.613 t+2.18   +0.447 t+2.17
+   gross pinned to one                +0.180 t+0.57   +0.703 t+2.43   +0.474 t+2.22
+   no portfolio scaling               +0.228 t+0.73   +0.688 t+2.37   +0.467 t+2.19
+   at the base's gross, unlevered     +0.156 t+0.49   +0.748 t+2.50   +0.450 t+2.06
+
+   declared sensitivity panel (trend_universe_m1_verified), the gate's own row:
+   2016-2026                          +0.069 t+0.22
+
+   sessions in the gate window: 2,788
+   register: C0 logged
+
+   => C0 passes, to the letter: positive, and its t says how little that is.
+
+==============================================================================
+1.  THE INSTRUMENT OF C1 — exposures and second moments, no mean read
+
+   sample      2007-08-23 to 2026-09-10, 4,969 usable sessions, 46 instruments
+   state A     BOCPD hazard 1/250, 244 changepoints, 12.81 a year (level A read 244 and 12.81)
+               trending on 47.5% of sessions; 128 state changes after the dwell, 6.72 a year
+   control     reversal when volatility is high: carries S on 55.8% of sessions, 37 state changes
+   control     reversal when volatility is low: carries S on 44.2% of sessions, 37 state changes
+   P-E         relative gap in gross, arm against base: mean 0.00e+00, median 0.00e+00, p95 1.66e-16  (limit 0.02)
+   KZ          the cap binds on 0.00% of sessions (limit 5%)
+
+   leg R at the base's gross, on consolidating sessions:
+               the rescaling ratio: median 1.05, p95 1.46, p99 1.71, max 2.59
+               the largest position, in multiples of its own 0.10/sigma: median 1.31, p95 2.28, max 4.50
+               sessions where one instrument exceeds 3x its scale: 18 of 2607; where leg R is empty: 0
+
+   volatility  base 10.54%, arm 10.34% under the base's own multiplier
+   KX          beta of the arm on the base +0.572, correlation +0.583  (limit |beta - 1| <= 0.05)
+
+   turnover    base 57.7x a year, arm 267.4x, increment +209.7x (+363%)
+   cost, headline      base 1.58% a year, arm 7.65%: increment +6.07% a year, +0.590 of Sharpe at each book's own volatility
+   cost, conservative  base 3.16% a year, arm 15.31%: increment +12.15% a year, +1.181 of Sharpe at each book's own volatility
+   cost, stress        base 6.80% a year, arm 32.72%: increment +25.92% a year, +2.520 of Sharpe at each book's own volatility
+   §6          death line 3.31% a year and 0.331 of Sharpe, both required
+               in per cent the arm dies at 1.58 bp blended round trip; it pays 2.90 bp at the headline schedule
+
+    mean block         se    MDE raw   MDE corrected
+            21    0.22575     0.6325          0.8513
+            63    0.22710     0.6362          0.8564
+           126    0.22928     0.6423          0.8646
+
+   rotation null (P1), 400 draws: sd 0.16198, MDE corrected 0.6108
+   its centre is what a content-free switch earns; it belongs to the reading
+
+   locked bar, §11                      0.331
+   widest reading of this pair          0.8646
+   decision threshold T                 0.8646
+   UNDERPOWERED IN ADVANCE, as §9 declared, and by more than it declared:
+   the pair resolves 0.86 of Sharpe, not 0.331.
+
+==============================================================================
+2.  THE CRITERION
+
+   DEAD ON COST (§6)
+   VOID BY KX (§12)
+
+   => THE ARM'S VERDICT IS FIXED HERE, before any mean is read, in the words
+      of the locked text: "whatever it reads". C1 is still read, once, as §9
+      and P-B require, and the reading cannot lift this verdict.
+
+==============================================================================
+3.  C1 NOT READ
+
+   Printing the statistic is C1, and C1 is a trial against
+   data/trials.parquet. Re-run with --read, once, to spend it.
+
+==============================================================================

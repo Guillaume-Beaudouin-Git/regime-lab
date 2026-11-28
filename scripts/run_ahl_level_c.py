@@ -148,9 +148,23 @@ reading it is itself a deviation and saves nothing.
     0.331 that §9 already calls unresolvable. **The expected outcome: DEAD ON COST and
     VOID BY KX, both before the reading, and underpowered besides.**
 
-    Seen AFTER the criterion and the expectation were written: this paragraph is
-    filled in by the commit that follows the first run of the instrument, and by
-    nothing else.
+    Seen AFTER the criterion and the expectation were written (first run of the
+    instrument, 2026-11-28, code at `faec86d`, output in
+    `docs/artifacts/ahl/c1_instrument.txt`). The gate of record reads +0.253 of gross
+    Sharpe over 2016-2026, t 0.84, on 2,788 sessions; on §11's sensitivity panel the
+    same row reads +0.069, t 0.22. C0 passes to the letter. The instrument: 4,969
+    usable sessions, the same state as level A (244 changepoints, trending 47.5%), 128
+    state changes after the dwell. P-E holds to 2e-16 and the cap never binds. The
+    rescaling of leg R is mild in the median (1.05) and reaches 2.59; one instrument
+    exceeds three times its own risk scale on 18 of 2,607 consolidating sessions, 4.50
+    at most. Turnover 267.4 a year against 57.7 for the base, +209.7. Incremental cost
+    at the headline schedule +6.07% a year and +0.590 of Sharpe, against a death line
+    of 3.31% and 0.331: the arm dies at 1.58 bp blended and pays 2.90. Beta +0.572,
+    correlation +0.583, volatility 10.34% against 10.54%. Readings 0.851 / 0.856 /
+    0.865 at blocks 21 / 63 / 126 and 0.611 for the rotation null, so T = 0.865, 2.6
+    times the locked 0.331. **The arm is DEAD ON COST and VOID BY KX, fixed before any
+    mean was read, and underpowered besides: every part of the expectation held.**
+    Nothing above is changed in the light of these figures.
 
 THE TABLE, for the reading:
 

@@ -1,0 +1,181 @@
+==============================================================================
+AUDIT OF THE AHL GATE C0 — the unconditional 5-day reversal premium, gross
+==============================================================================
+
+   published 2026-09-22, no code: whole +0.130 (t 0.63), 2016-2026 +0.067 (t 0.22),
+   2003-2015 +0.187 (t 0.67). Sharpe, then the plain t of the mean.
+
+== trend_universe_m1 — signals on the whole history
+   construction                                      whole      2016-2026      2003-2015
+   §4 THE GATE OF RECORD                     +0.455  +2.23  +0.253  +0.84  +0.634  +2.28
+   §4 own 10% target                         +0.447  +2.19  +0.251  +0.84  +0.619  +2.23
+   §4 gross pinned to one                    +0.443  +2.17  +0.179  +0.59  +0.645  +2.32
+   §4 no portfolio scaling                   +0.449  +2.20  +0.227  +0.75  +0.651  +2.34
+   INADMISSIBLE pinned, on log returns       +0.437  +2.14  +0.200  +0.66  +0.618  +2.22
+   INADMISSIBLE pinned, sigma not lagged     +0.453  +2.22  +0.191  +0.64  +0.651  +2.34
+   demeaned after scaling, pinned            +0.498  +2.44  +0.602  +2.00  +0.429  +1.54
+   demeaned after scaling, unscaled          +0.554  +2.71  +0.631  +2.10  +0.487  +1.75
+   demeaned sign, equal weight, pinned       +0.576  +2.82  +0.193  +0.64  +0.899  +3.23
+   demeaned sign, mean over instruments      +0.590  +2.89  +0.242  +0.80  +0.889  +3.19
+   lagged two sessions, pinned               +0.151  +0.74  +0.352  +1.17  -0.004  -0.01
+   one session skipped in the signal         +0.168  +0.82  +0.395  +1.31  -0.003  -0.01
+   held five sessions, overlapping           +0.304  +1.49  +0.282  +0.94  +0.320  +1.15
+   rebalanced every fifth session            +0.247  +1.21  +0.190  +0.63  +0.292  +1.05
+   sign NOT demeaned, pinned                 +0.119  +0.58  -0.016  -0.05  +0.218  +0.78
+   sign NOT demeaned, unscaled               +0.097  +0.48  -0.070  -0.23  +0.253  +0.91
+   sign NOT demeaned, own 10% target         +0.074  +0.36  -0.052  -0.17  +0.184  +0.66
+   sign pinned, on demeaned returns          +0.498  +2.44  +0.644  +2.14  +0.402  +1.44
+   sign equal weight, on demeaned returns    +0.589  +2.88  +0.237  +0.79  +0.892  +3.20
+   -(r5 - mean), pinned                      +0.224  +1.10  -0.065  -0.22  +1.030  +3.70
+   -(r5 - mean) x scale, pinned              +0.672  +3.29  +0.263  +0.88  +1.145  +4.11
+   -(z5 - mean), pinned                      +0.670  +3.28  +0.322  +1.07  +1.115  +4.01
+   -(z5 - mean) x scale, pinned              +0.779  +3.81  +0.612  +2.03  +0.911  +3.27
+   -rank(r5), pinned                         +0.698  +3.42  +0.269  +0.90  +1.106  +3.97
+   -rank(r5) x scale, pinned                 +0.804  +3.94  +0.431  +1.43  +1.079  +3.88
+
+== trend_universe_m1 — history cut at 2003-07-17 first
+   construction                                      whole      2016-2026      2003-2015
+   §4 THE GATE OF RECORD                     +0.445  +2.18  +0.253  +0.84  +0.607  +2.18
+   §4 own 10% target                         +0.444  +2.17  +0.251  +0.84  +0.608  +2.18
+   §4 gross pinned to one                    +0.458  +2.24  +0.179  +0.59  +0.673  +2.42
+   §4 no portfolio scaling                   +0.457  +2.24  +0.227  +0.75  +0.668  +2.40
+   INADMISSIBLE pinned, on log returns       +0.452  +2.21  +0.200  +0.66  +0.645  +2.32
+   INADMISSIBLE pinned, sigma not lagged     +0.467  +2.29  +0.191  +0.64  +0.677  +2.43
+   demeaned after scaling, pinned            +0.505  +2.47  +0.602  +2.00  +0.441  +1.58
+   demeaned after scaling, unscaled          +0.559  +2.74  +0.631  +2.10  +0.496  +1.78
+   demeaned sign, equal weight, pinned       +0.580  +2.84  +0.193  +0.64  +0.908  +3.26
+   demeaned sign, mean over instruments      +0.594  +2.91  +0.242  +0.80  +0.898  +3.22
+   lagged two sessions, pinned               +0.173  +0.85  +0.352  +1.17  +0.033  +0.12
+   one session skipped in the signal         +0.189  +0.92  +0.395  +1.31  +0.032  +0.11
+   held five sessions, overlapping           +0.308  +1.51  +0.282  +0.94  +0.329  +1.18
+   rebalanced every fifth session            +0.386  +1.89  +0.534  +1.78  +0.273  +0.98
+   sign NOT demeaned, pinned                 +0.128  +0.62  -0.016  -0.05  +0.234  +0.84
+   sign NOT demeaned, unscaled               +0.103  +0.50  -0.070  -0.23  +0.265  +0.95
+   sign NOT demeaned, own 10% target         +0.097  +0.47  -0.052  -0.17  +0.223  +0.80
+   sign pinned, on demeaned returns          +0.507  +2.48  +0.644  +2.14  +0.416  +1.49
+   sign equal weight, on demeaned returns    +0.593  +2.90  +0.237  +0.79  +0.900  +3.23
+   -(r5 - mean), pinned                      +0.225  +1.10  -0.065  -0.22  +1.033  +3.71
+   -(r5 - mean) x scale, pinned              +0.675  +3.30  +0.263  +0.88  +1.157  +4.16
+   -(z5 - mean), pinned                      +0.669  +3.28  +0.322  +1.07  +1.118  +4.02
+   -(z5 - mean) x scale, pinned              +0.790  +3.87  +0.612  +2.03  +0.931  +3.34
+   -rank(r5), pinned                         +0.699  +3.42  +0.269  +0.90  +1.107  +3.98
+   -rank(r5) x scale, pinned                 +0.815  +3.99  +0.431  +1.43  +1.101  +3.95
+
+== trend_universe_m1_verified — signals on the whole history
+   construction                                      whole      2016-2026      2003-2015
+   §4 THE GATE OF RECORD                     +0.346  +1.69  +0.069  +0.23  +0.590  +2.12
+   §4 own 10% target                         +0.337  +1.65  +0.067  +0.22  +0.573  +2.06
+   §4 gross pinned to one                    +0.299  +1.46  -0.083  -0.28  +0.564  +2.03
+   §4 no portfolio scaling                   +0.333  +1.63  +0.033  +0.11  +0.586  +2.11
+   INADMISSIBLE pinned, on log returns       +0.292  +1.43  -0.064  -0.21  +0.538  +1.93
+   INADMISSIBLE pinned, sigma not lagged     +0.309  +1.51  -0.068  -0.23  +0.569  +2.04
+   demeaned after scaling, pinned            +0.416  +2.04  +0.406  +1.35  +0.428  +1.54
+   demeaned after scaling, unscaled          +0.485  +2.37  +0.482  +1.60  +0.488  +1.75
+   demeaned sign, equal weight, pinned       +0.494  +2.42  +0.046  +0.15  +0.849  +3.05
+   demeaned sign, mean over instruments      +0.542  +2.65  +0.142  +0.47  +0.865  +3.11
+   lagged two sessions, pinned               +0.180  +0.88  +0.423  +1.41  +0.010  +0.04
+   one session skipped in the signal         +0.189  +0.92  +0.453  +1.51  +0.008  +0.03
+   held five sessions, overlapping           +0.278  +1.36  +0.244  +0.81  +0.304  +1.09
+   rebalanced every fifth session            +0.375  +1.83  +0.302  +1.01  +0.428  +1.54
+   sign NOT demeaned, pinned                 +0.122  +0.60  -0.014  -0.05  +0.215  +0.77
+   sign NOT demeaned, unscaled               +0.100  +0.49  -0.074  -0.25  +0.252  +0.91
+   sign NOT demeaned, own 10% target         +0.094  +0.46  -0.033  -0.11  +0.205  +0.74
+   sign pinned, on demeaned returns          +0.446  +2.18  +0.487  +1.62  +0.427  +1.54
+   sign equal weight, on demeaned returns    +0.542  +2.65  +0.139  +0.46  +0.869  +3.12
+   -(r5 - mean), pinned                      +0.209  +1.02  -0.082  -0.27  +0.997  +3.58
+   -(r5 - mean) x scale, pinned              +0.625  +3.06  +0.191  +0.64  +1.109  +3.98
+   -(z5 - mean), pinned                      +0.650  +3.18  +0.280  +0.93  +1.106  +3.97
+   -(z5 - mean) x scale, pinned              +0.761  +3.73  +0.577  +1.92  +0.899  +3.23
+   -rank(r5), pinned                         +0.662  +3.24  +0.215  +0.71  +1.071  +3.85
+   -rank(r5) x scale, pinned                 +0.739  +3.62  +0.323  +1.07  +1.030  +3.70
+
+== trend_universe_m1_verified — history cut at 2003-07-17 first
+   construction                                      whole      2016-2026      2003-2015
+   §4 THE GATE OF RECORD                     +0.344  +1.68  +0.069  +0.23  +0.571  +2.05
+   §4 own 10% target                         +0.341  +1.67  +0.067  +0.22  +0.568  +2.04
+   §4 gross pinned to one                    +0.314  +1.54  -0.083  -0.28  +0.592  +2.13
+   §4 no portfolio scaling                   +0.342  +1.67  +0.033  +0.11  +0.604  +2.17
+   INADMISSIBLE pinned, on log returns       +0.307  +1.50  -0.064  -0.21  +0.565  +2.03
+   INADMISSIBLE pinned, sigma not lagged     +0.322  +1.58  -0.068  -0.23  +0.593  +2.13
+   demeaned after scaling, pinned            +0.423  +2.07  +0.406  +1.35  +0.440  +1.58
+   demeaned after scaling, unscaled          +0.490  +2.40  +0.482  +1.60  +0.497  +1.79
+   demeaned sign, equal weight, pinned       +0.499  +2.44  +0.046  +0.15  +0.858  +3.08
+   demeaned sign, mean over instruments      +0.546  +2.67  +0.142  +0.47  +0.874  +3.14
+   lagged two sessions, pinned               +0.202  +0.99  +0.423  +1.41  +0.046  +0.17
+   one session skipped in the signal         +0.210  +1.03  +0.453  +1.51  +0.043  +0.15
+   held five sessions, overlapping           +0.281  +1.38  +0.244  +0.81  +0.310  +1.11
+   rebalanced every fifth session            +0.242  +1.18  +0.403  +1.34  +0.127  +0.46
+   sign NOT demeaned, pinned                 +0.132  +0.65  -0.014  -0.05  +0.232  +0.83
+   sign NOT demeaned, unscaled               +0.106  +0.52  -0.074  -0.25  +0.265  +0.95
+   sign NOT demeaned, own 10% target         +0.126  +0.62  -0.033  -0.11  +0.257  +0.92
+   sign pinned, on demeaned returns          +0.455  +2.23  +0.487  +1.62  +0.442  +1.59
+   sign equal weight, on demeaned returns    +0.546  +2.67  +0.139  +0.46  +0.878  +3.15
+   -(r5 - mean), pinned                      +0.210  +1.03  -0.082  -0.27  +0.999  +3.59
+   -(r5 - mean) x scale, pinned              +0.627  +3.07  +0.191  +0.64  +1.119  +4.02
+   -(z5 - mean), pinned                      +0.648  +3.17  +0.280  +0.93  +1.107  +3.98
+   -(z5 - mean) x scale, pinned              +0.770  +3.77  +0.577  +1.92  +0.916  +3.29
+   -rank(r5), pinned                         +0.662  +3.24  +0.215  +0.71  +1.072  +3.85
+   -rank(r5) x scale, pinned                 +0.750  +3.67  +0.323  +1.07  +1.051  +3.78
+
+== trend_universe — signals on the whole history
+   construction                                      whole      2016-2026      2003-2015
+   §4 THE GATE OF RECORD                     +0.467  +2.29  +0.266  +0.89  +0.643  +2.31
+   §4 own 10% target                         +0.454  +2.22  +0.265  +0.88  +0.620  +2.23
+   §4 gross pinned to one                    +0.418  +2.05  +0.147  +0.49  +0.606  +2.18
+   §4 no portfolio scaling                   +0.445  +2.18  +0.245  +0.81  +0.613  +2.20
+   INADMISSIBLE pinned, on log returns       +0.411  +2.01  +0.168  +0.56  +0.580  +2.08
+   INADMISSIBLE pinned, sigma not lagged     +0.430  +2.11  +0.168  +0.56  +0.610  +2.19
+   demeaned after scaling, pinned            +0.396  +1.94  +0.478  +1.59  +0.349  +1.25
+   demeaned after scaling, unscaled          +0.470  +2.30  +0.553  +1.84  +0.401  +1.44
+   demeaned sign, equal weight, pinned       +0.516  +2.52  +0.123  +0.41  +0.826  +2.97
+   demeaned sign, mean over instruments      +0.531  +2.60  +0.204  +0.68  +0.799  +2.87
+   lagged two sessions, pinned               +0.166  +0.81  +0.444  +1.48  -0.025  -0.09
+   one session skipped in the signal         +0.174  +0.85  +0.474  +1.58  -0.029  -0.10
+   held five sessions, overlapping           +0.301  +1.47  +0.315  +1.05  +0.293  +1.05
+   rebalanced every fifth session            +0.418  +2.04  +0.329  +1.09  +0.483  +1.73
+   sign NOT demeaned, pinned                 +0.120  +0.59  -0.012  -0.04  +0.205  +0.74
+   sign NOT demeaned, unscaled               +0.099  +0.48  -0.075  -0.25  +0.246  +0.88
+   sign NOT demeaned, own 10% target         +0.099  +0.48  -0.040  -0.13  +0.220  +0.79
+   sign pinned, on demeaned returns          +0.409  +2.00  +0.550  +1.83  +0.325  +1.17
+   sign equal weight, on demeaned returns    +0.531  +2.60  +0.201  +0.67  +0.801  +2.88
+   -(r5 - mean), pinned                      +0.212  +1.04  -0.064  -0.21  +0.961  +3.45
+   -(r5 - mean) x scale, pinned              +0.700  +3.43  +0.340  +1.13  +1.101  +3.96
+   -(z5 - mean), pinned                      +0.604  +2.96  +0.311  +1.03  +0.965  +3.47
+   -(z5 - mean) x scale, pinned              +0.796  +3.90  +0.767  +2.55  +0.822  +2.95
+   -rank(r5), pinned                         +0.691  +3.38  +0.308  +1.03  +1.042  +3.74
+   -rank(r5) x scale, pinned                 +0.876  +4.29  +0.636  +2.11  +1.049  +3.77
+
+== trend_universe — history cut at 2003-07-17 first
+   construction                                      whole      2016-2026      2003-2015
+   §4 THE GATE OF RECORD                     +0.460  +2.25  +0.266  +0.89  +0.621  +2.23
+   §4 own 10% target                         +0.455  +2.23  +0.265  +0.88  +0.612  +2.20
+   §4 gross pinned to one                    +0.434  +2.12  +0.147  +0.49  +0.634  +2.28
+   §4 no portfolio scaling                   +0.454  +2.22  +0.245  +0.81  +0.630  +2.26
+   INADMISSIBLE pinned, on log returns       +0.427  +2.09  +0.168  +0.56  +0.607  +2.18
+   INADMISSIBLE pinned, sigma not lagged     +0.444  +2.17  +0.168  +0.56  +0.634  +2.28
+   demeaned after scaling, pinned            +0.404  +1.98  +0.478  +1.59  +0.360  +1.29
+   demeaned after scaling, unscaled          +0.475  +2.32  +0.553  +1.84  +0.410  +1.47
+   demeaned sign, equal weight, pinned       +0.521  +2.55  +0.123  +0.41  +0.835  +3.00
+   demeaned sign, mean over instruments      +0.536  +2.62  +0.204  +0.68  +0.808  +2.90
+   lagged two sessions, pinned               +0.187  +0.92  +0.444  +1.48  +0.010  +0.04
+   one session skipped in the signal         +0.195  +0.95  +0.474  +1.58  +0.005  +0.02
+   held five sessions, overlapping           +0.304  +1.49  +0.315  +1.05  +0.300  +1.08
+   rebalanced every fifth session            +0.250  +1.23  +0.398  +1.32  +0.149  +0.54
+   sign NOT demeaned, pinned                 +0.129  +0.63  -0.012  -0.04  +0.222  +0.80
+   sign NOT demeaned, unscaled               +0.105  +0.52  -0.075  -0.25  +0.258  +0.93
+   sign NOT demeaned, own 10% target         +0.130  +0.64  -0.040  -0.13  +0.272  +0.98
+   sign pinned, on demeaned returns          +0.418  +2.04  +0.550  +1.83  +0.339  +1.22
+   sign equal weight, on demeaned returns    +0.535  +2.62  +0.201  +0.67  +0.810  +2.91
+   -(r5 - mean), pinned                      +0.213  +1.04  -0.064  -0.21  +0.963  +3.46
+   -(r5 - mean) x scale, pinned              +0.703  +3.44  +0.340  +1.13  +1.111  +3.99
+   -(z5 - mean), pinned                      +0.602  +2.95  +0.311  +1.03  +0.965  +3.47
+   -(z5 - mean) x scale, pinned              +0.805  +3.94  +0.767  +2.55  +0.838  +3.01
+   -rank(r5), pinned                         +0.692  +3.39  +0.308  +1.03  +1.044  +3.75
+   -rank(r5) x scale, pinned                 +0.888  +4.34  +0.636  +2.11  +1.070  +3.84
+
+==============================================================================
+   admissible cells run: 138; cells returning the published triple to the third decimal: 0
+   the 2016-2026 cell: 112 positive of 138, from -0.083 to +0.767
+   constructions §4 admits: 22 positive of 24, from -0.083 to +0.266
+   of which on the headline panel: 8 positive of 8, from +0.179 to +0.253
+==============================================================================
