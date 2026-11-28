@@ -47,17 +47,15 @@ retirée selon son Sharpe** : la tendance énergie, négative seule, reste dans 
 
 | stratégie seule | Sharpe |
 |---|---|
-| Prime overnight Nasdaq | 1,04 |
-| Tendance crypto (BTC, ETH) | 1,01 |
-| Cassure d'ouverture (ORB) Nasdaq | 0,99 |
 | Rebond obligataire de fin de mois | 0,81 |
-| Tendance or + argent | 0,59 |
-| Tendance or | 0,52 |
 | Momentum actions (UMD) | 0,38 |
-| Momentum USDJPY | −0,05 |
-| Tendance énergie, long seul | −0,06 |
-| **moyenne des stratégies seules** | **0,58** |
+| les sept stratégies privées, ensemble | moyenne 0,58, médiane 0,59 |
+| **moyenne des neuf stratégies seules** | **0,58** |
 | **socle** | **1,91** |
+
+*(Depuis le 28/11/2026, cette page ne donne plus le Sharpe de chaque stratégie privée, seulement leur
+agrégat ; l'effet du filtre sur chacune reste. Le PDF de la partie 2 et le dossier, laissés tels que remis,
+les montrent encore : `docs/ERRATA.md`.)*
 
 Le livre vaut **3,29 fois** la moyenne des stratégies qui le composent. Il fait mieux que
 la meilleure d'entre elles, sans en choisir aucune. Les stratégies sont presque

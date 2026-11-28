@@ -109,13 +109,18 @@ stratégie seule avec la stratégie + filtre + jambe refuge.
 |---|---|---|---|---|
 | **Momentum actions** | 0,47 | **+0,30** | +0,19 | +0,00 |
 | Rebond obligataire de fin de mois | 0,85 | +0,04 | −0,10 | −0,16 |
-| Momentum USDJPY | 0,50 | +0,04 | −0,09 | −0,17 |
-| Cassure d'ouverture (ORB) Nasdaq | 0,64 | +0,04 | −0,08 | −0,15 |
-| Tendance or | 0,62 | +0,02 | −0,11 | −0,18 |
-| Tendance énergie, long seul | −0,17 | +0,00 | −0,17 | −0,28 |
-| Tendance or + argent | 0,58 | −0,01 | −0,14 | −0,21 |
-| Prime overnight Nasdaq | 1,10 | −0,10 | −0,26 | −0,35 |
-| Tendance crypto | 1,13 | −0,20 | −0,34 | −0,43 |
+| Momentum USDJPY | privée | +0,04 | −0,09 | −0,17 |
+| Cassure d'ouverture (ORB) Nasdaq | privée | +0,04 | −0,08 | −0,15 |
+| Tendance or | privée | +0,02 | −0,11 | −0,18 |
+| Tendance énergie, long seul | privée | +0,00 | −0,17 | −0,28 |
+| Tendance or + argent | privée | −0,01 | −0,14 | −0,21 |
+| Prime overnight Nasdaq | privée | −0,10 | −0,26 | −0,35 |
+| Tendance crypto | privée | −0,20 | −0,34 | −0,43 |
+| *les sept stratégies privées, ensemble* | *moyenne 0,63, médiane 0,62* | | | |
+
+*(Depuis le 28/11/2026, cette page ne donne plus le Sharpe de chaque stratégie privée, seulement leur
+agrégat ; l'effet du filtre sur chacune reste. Le PDF de la partie 2 et le dossier, laissés tels que remis,
+les montrent encore : `docs/ERRATA.md`.)*
 
 **Aucune des 27 bascules n'est utile.** Les 8 positives sont sous-puissantes : le
 momentum vers les trois jambes, et l'or à la place du rebond obligataire, du momentum
@@ -143,8 +148,8 @@ foi.)*
    - pendant la chute de 2008, elles gagnent +29 % à +38 % selon la stratégie remplacée ;
    - pendant les rebonds, où le modèle reste en stress et où la volatilité s'effondre,
      elles perdent −18 % à −23 % en 2009 et −12 % à −20 % en 2020.
-4. **Deux stratégies gagnent surtout en stress** : la tendance crypto (Sharpe 3,89 en
-   stress) et la prime overnight (2,12). Les remplacer par quoi que ce soit les pénalise.
+4. **Deux stratégies gagnent surtout en stress** : la tendance crypto et la prime
+   overnight. Les remplacer par quoi que ce soit leur coûte.
    Le « stress » détecté n'est pas un mauvais moment pour toutes les stratégies.
 
 **Le message d'ensemble reste le même.** Le filtre protège pendant la chute, mais il

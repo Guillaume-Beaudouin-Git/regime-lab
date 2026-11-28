@@ -25,13 +25,18 @@ projet, et les Sharpe ci-dessous sont donc **bruts**.
 | stratégie | période | crises vues par le filtre | Sharpe seule | Δ arrêt | Δ réduction | Δ bascule | verdict |
 |---|---|---|---|---|---|---|---|
 | Rebond obligataire de fin de mois | 2004-2026 | 2008, 2020 | 0,85 | +0,01 | +0,02 | −0,04 | **neutre** |
-| Tendance or | 2007-2026 | 2008, 2020 | 0,62 | −0,04 | −0,01 | −0,05 | pas utile |
-| Tendance or + argent | 2004-2026 | 2008, 2020 | 0,58 | −0,06 | −0,02 | −0,07 | pas utile |
-| Momentum USDJPY | 2009-2026 | 2020 | 0,50 | −0,01 | −0,00 | +0,03 | neutre |
-| Tendance énergie, long seul | 2011-2026 | 2020 | −0,17 | −0,11 | −0,06 | −0,02 | pas utile |
-| **Tendance crypto** (BTC, ETH) | 2014-2026 | 2020 | 1,13 | **−0,24** | −0,11 | −0,21 | **pénalisée** |
-| **Prime overnight Nasdaq** | 2010-2026 | 2020 | 1,10 | **−0,12** | −0,03 | −0,11 | **pénalisée** |
-| Cassure d'ouverture (ORB) Nasdaq | 2010-2026 | 2020 | 0,64 | +0,00 | +0,01 | +0,03 | neutre |
+| Tendance or | 2007-2026 | 2008, 2020 | privée | −0,04 | −0,01 | −0,05 | pas utile |
+| Tendance or + argent | 2004-2026 | 2008, 2020 | privée | −0,06 | −0,02 | −0,07 | pas utile |
+| Momentum USDJPY | 2009-2026 | 2020 | privée | −0,01 | −0,00 | +0,03 | neutre |
+| Tendance énergie, long seul | 2011-2026 | 2020 | privée | −0,11 | −0,06 | −0,02 | pas utile |
+| **Tendance crypto** (BTC, ETH) | 2014-2026 | 2020 | privée | **−0,24** | −0,11 | −0,21 | **pénalisée** |
+| **Prime overnight Nasdaq** | 2010-2026 | 2020 | privée | **−0,12** | −0,03 | −0,11 | **pénalisée** |
+| Cassure d'ouverture (ORB) Nasdaq | 2010-2026 | 2020 | privée | +0,00 | +0,01 | +0,03 | neutre |
+| *les sept stratégies privées, ensemble* | | | *moyenne 0,63, médiane 0,62* | | | | |
+
+*(Depuis le 28/11/2026, cette page ne donne plus le Sharpe de chaque stratégie privée, seulement leur
+agrégat ; l'effet du filtre sur chacune reste. Le PDF de la partie 2 et le dossier, laissés tels que remis,
+les montrent encore : `docs/ERRATA.md`.)*
 
 Pour le rebond obligataire, les chiffres de ce tableau sont bruts, pour s'aligner sur le
 reste. Sa lecture de référence, à 1 bp, est dans `docs/RESULTS_B1_COUPLAGE.md` (0,79
@@ -42,8 +47,8 @@ Le critère ne va pas jusqu'au verdict « pénalisant » : leurs écarts (−0,2
 restent sous leurs seuils de détection (0,90 et 0,60), et le registre les classe « pas
 utile ». Le mot « pénalisée » du tableau est une description, pas un verdict *(précisé
 le 28/11)* :
-- **la tendance crypto** : l'arrêt en stress fait passer son Sharpe de 1,13 à 0,89, avec
-  un t de −2,56 et une perte maximale qui s'aggrave de −15 % à −20 % ;
+- **la tendance crypto** : l'arrêt en stress lui coûte 0,24 de Sharpe, avec un t de −2,56
+  et une perte maximale qui s'aggrave de −15 % à −20 % ;
 - **la prime overnight Nasdaq** : t −2,37. Placer les jours de stress au hasard fait
   mieux dans 100 % des 400 tirages du placebo.
 

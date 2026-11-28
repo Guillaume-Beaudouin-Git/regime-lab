@@ -87,8 +87,10 @@ Pour comprendre le projet de bout en bout, dans l'ordre :
 | Les figures et tableaux du dossier | [`scripts/build_dossier.py`](scripts/build_dossier.py) | [`docs/presentation/`](docs/presentation/) |
 
 La tendance crypto et sept des neuf stratégies du livre de la partie application viennent
-d'un dépôt privé : le dossier n'en publie que des chiffres agrégés, et elles ne sont pas
-ici. Tout le reste se relance depuis ce dépôt, à une exception près : `scripts/run_barrier.py`
+d'un dépôt privé et ne sont pas ici. Les pages de ce dépôt n'en donnent que l'agrégat et
+l'effet du filtre sur chacune. Le dossier et le PDF de la partie 2, laissés tels qu'ils ont
+été remis, montrent encore le Sharpe de certaines d'entre elles
+([`docs/ERRATA.md`](docs/ERRATA.md)). Tout le reste se relance depuis ce dépôt, à une exception près : `scripts/run_barrier.py`
 demande un simulateur qui vit lui aussi dans ce dépôt privé.
 
 ## Relancer les calculs
