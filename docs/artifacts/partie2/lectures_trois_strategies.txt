@@ -10,8 +10,13 @@ Sources
     docs/RESULTS_COUPLAGE_STRATEGIES.md; its trials family in data/trials.parquet.
   - B1 at 1 bp and its three couplings: docs/RESULTS_B1_COUPLAGE.md.
   - UMD stop / half on 2002-04 -> 2026-07: docs/artifacts/crise/reading.txt.
-The crypto trend sleeve is a research rebuild in the private neighbour repo; only these
-aggregates are published, never its daily path.
+The crypto trend sleeve is a research rebuild in the private neighbour repo.
+
+REDACTED on 2026-11-28, on the author's decision. Every level of that private sleeve has been
+removed from this file: the rows of its arms (Sharpe, return, volatility, drawdown, worst
+month, period returns) and its Sharpe by state. What remains for it is the effect of each
+method: the delta lines, unchanged. The public B1 and UMD readings are unchanged. The PDFs
+handed in on 2026-09-25 still show those levels and were not rebuilt: docs/ERRATA.md.
 
 Column windows: GFC 2007-10-09..2009-03-09, REB09 2009-03-10..2009-12-31,
 FEB18 2018-01-26..2018-02-08, COVID 2020-02-19..2020-03-23, REB20 2020-03-24..2020-12-31,
@@ -21,12 +26,7 @@ FEB18 2018-01-26..2018-02-08, COVID 2020-02-19..2020-03-23, REB20 2020-03-24..20
 COUPLING READING — crypto
 crypto   (2014-12 -> 2026-06)
 
-   arm                  sharpe  ann_return     ann_vol      max_dd worst_month         GFC       COVID        2022
-   alone                 +1.13      +12.3%       10.8%      -15.2%       -6.5%       +0.0%       -9.7%       +1.0%
-   stop                  +0.89       +9.3%       10.4%      -20.3%       -5.8%       +0.0%       -8.6%       +1.0%
-   reduce                +1.02      +10.8%       10.5%      -15.2%       -6.0%       +0.0%       -9.2%       +1.0%
-   switch                +0.92      +10.0%       10.8%      -15.2%       -5.8%       +0.0%       -8.7%       +1.0%
-   vol-rule stop         +0.99       +8.2%        8.3%      -13.6%       -6.2%       +0.0%       +0.0%       +0.0%
+   [rows of the arms removed on 2026-11-28: levels of a private sleeve; the delta lines below are unchanged]
 
    stop    delta -0.242  MDE 0.898  t -2.56  placebo  5.2%  vol-rule delta -0.147  dMaxDD -5.2%  => NOT USEFUL
    reduce  delta -0.110  MDE 0.438  t -2.56  placebo  2.8%  vol-rule delta +0.002  dMaxDD -0.0%  => NOT USEFUL
@@ -42,20 +42,9 @@ HAVEN SWITCH READING — instrument lines
 HAVEN SWITCH READING — crypto
 crypto   (2014-12-11 -> 2026-06-05), zero cost
 
-   arm                       sharpe  ann_return     ann_vol      max_dd worst_month         GFC       REB09       FEB18       COVID       REB20        2022
-   alone                      +1.13      +12.3%       10.8%      -15.2%       -6.5%         n/a         n/a       -4.5%       -9.7%      +31.7%       +1.0%
-   stop (ref.)                +0.89       +9.3%       10.4%      -20.3%       -5.8%         n/a         n/a       -4.5%       -8.6%       -2.4%       +1.0%
-   TLT (state)                +0.79       +8.6%       10.9%      -27.3%       -5.8%         n/a         n/a       -4.5%       -7.2%       -1.6%       +1.0%
-   TLT (median rule)          +0.86       +9.4%       11.0%      -30.3%       -7.2%         n/a         n/a       -5.5%       +9.8%       +2.2%      -19.0%
-   TLT (80th rule)            +0.98      +10.9%       11.1%      -22.0%       -5.8%         n/a         n/a       -4.5%       +3.3%      +22.2%      -10.5%
-   GOLD (state)               +0.93      +10.1%       10.8%      -17.4%       -5.9%         n/a         n/a       -4.5%       -9.7%      +12.7%       +1.0%
-   GOLD (median rule)         +1.29      +14.2%       11.0%      -16.1%       -7.7%         n/a         n/a       -5.2%       -1.5%      +15.5%       -6.3%
-   GOLD (80th rule)           +1.13      +12.7%       11.2%      -16.4%       -5.8%         n/a         n/a       -4.5%       -7.6%      +24.3%       -5.6%
-   LVOL (state)               +0.71       +7.7%       10.9%      -34.8%       -6.5%         n/a         n/a       -4.5%       -5.7%      -17.7%       +1.0%
-   LVOL (median rule)         +0.25       +3.2%       12.7%      -52.1%       -7.8%         n/a         n/a       -3.3%      +50.6%      -14.3%       -3.9%
-   LVOL (80th rule)           +0.90      +10.3%       11.4%      -22.5%       -6.5%         n/a         n/a       -4.5%      +30.4%       +4.3%       -6.0%
+   [rows of the arms removed on 2026-11-28: levels of a private sleeve; the delta lines below are unchanged]
 
-   alone by lagged state (descriptive): stress Sharpe +3.89 (+38.5%/yr), calm Sharpe +0.93 (+10.1%/yr)
+   alone by lagged state (descriptive): stress Sharpe above calm Sharpe [levels removed on 2026-11-28]
    switch_TLT   delta -0.344  MDE 1.102  t -2.70  placebo  3.5%  vol rules -0.275 / -0.150  dMaxDD -12.1%  => NOT USEFUL — the coupling does not raise the Sharpe
    switch_GOLD  delta -0.200  MDE 0.750  t -2.00  placebo 14.0%  vol rules +0.151 / -0.002  dMaxDD -2.3%  => NOT USEFUL — the coupling does not raise the Sharpe
    switch_LVOL  delta -0.428  MDE 1.365  t -2.89  placebo 13.5%  vol rules -0.880 / -0.237  dMaxDD -19.6%  => NOT USEFUL — the coupling does not raise the Sharpe

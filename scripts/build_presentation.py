@@ -11,6 +11,12 @@ Colour roles, validated with the dataviz skill's validator (light surface):
     emphasis / volatility  #2a78d6   returns  #eb6834   stress  #e34948
     other models           #c3c2b7   ink #0b0b0b / #52514e / #898781
 
+Since 2026-11-28 the appendix table gives the Sharpe of the seven strategies of the private
+neighbour repo as an aggregate only, with the effect of the filter on each, and the count of
+logged configurations is the register's on the hand-in date. The PDF handed in on 2026-09-25
+still shows each of them and is kept as it was (docs/ERRATA.md): this script writes the HTML
+page, and prints the PDF only with --pdf, which would overwrite the document handed in.
+
 Usage: .venv/bin/python scripts/build_presentation.py
 """
 
@@ -37,6 +43,18 @@ CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacO
 BLUE, ORANGE, RED, GREY = "#2a78d6", "#eb6834", "#e34948", "#c3c2b7"
 INK, INK2, MUTED, RULE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9"
 NAVY = "#0f2a44"
+
+
+HANDED_IN = pd.Timestamp("2026-09-26", tz="UTC")  # the pages are dated 25 September 2026
+
+
+def configs_at_handin() -> int:
+    """Distinct configurations in the trial register on the day the pages were handed in.
+
+    The pages print the figure as of 25 September 2026, and the register has grown since."""
+    trials = pd.read_parquet(ROOT / "data" / "trials.parquet")
+    logged = pd.to_datetime(trials["logged_at"], utc=True)
+    return int(trials.loc[logged < HANDED_IN, "config_hash"].nunique())
 
 
 def esc(text: str) -> str:
@@ -275,7 +293,7 @@ def build_html() -> str:
           62 usages testés, avec un critère écrit avant chaque lecture.</li>
         </ol>""", "docs/RESULTS_FINAL.md, RESULTS_COUPLAGE_STRATEGIES, RESULTS_CRISE, RESULTS_REFUGE"))
 
-    n_configs = f"{pd.read_parquet(ROOT / 'data' / 'trials.parquet')['config_hash'].nunique():,}"
+    n_configs = f"{configs_at_handin():,}"
     s.append(slide(3, "La question et la démarche",
         "Une question précise, testée pour pouvoir répondre non",
         f"""<div class="question">« Un modèle de régimes appris par machine apporte-t-il une
@@ -563,20 +581,24 @@ def build_html() -> str:
         "data/cache/features.parquet, docs/FEATURE_NOTES.md", cls="appendix"))
 
     c_rows = [["Rebond obligataire fin de mois", "2004-2026", "0,85", "+0,01", "+0,02", "−0,04", "neutre"],
-              ["Tendance or", "2007-2026", "0,62", "−0,04", "−0,01", "−0,05", "pas utile"],
-              ["Tendance or + argent", "2004-2026", "0,58", "−0,06", "−0,02", "−0,07", "pas utile"],
-              ["Momentum USDJPY", "2009-2026", "0,50", "−0,01", "0,00", "+0,03", "neutre"],
-              ["Tendance énergie (long)", "2011-2026", "−0,17", "−0,11", "−0,06", "−0,02", "pas utile"],
-              ["Tendance crypto", "2014-2026", "1,13", "−0,24", "−0,11", "−0,21", "pénalisée"],
-              ["Prime overnight Nasdaq", "2010-2026", "1,10", "−0,12", "−0,03", "−0,11", "pénalisée"],
-              ["Cassure d'ouverture (ORB) Nasdaq", "2010-2026", "0,64", "0,00", "+0,01", "+0,03", "neutre"]]
+              ["Tendance or", "2007-2026", "privée", "−0,04", "−0,01", "−0,05", "pas utile"],
+              ["Tendance or + argent", "2004-2026", "privée", "−0,06", "−0,02", "−0,07", "pas utile"],
+              ["Momentum USDJPY", "2009-2026", "privée", "−0,01", "0,00", "+0,03", "neutre"],
+              ["Tendance énergie (long)", "2011-2026", "privée", "−0,11", "−0,06", "−0,02", "pas utile"],
+              ["Tendance crypto", "2014-2026", "privée", "−0,24", "−0,11", "−0,21", "pénalisée"],
+              ["Prime overnight Nasdaq", "2010-2026", "privée", "−0,12", "−0,03", "−0,11", "pénalisée"],
+              ["Cassure d'ouverture (ORB) Nasdaq", "2010-2026", "privée", "0,00", "+0,01", "+0,03", "neutre"],
+              # the seven sleeves of the private neighbour repo: their aggregate, never each level
+              ["<i>Les sept stratégies privées, ensemble</i>", "", "<i>moy. 0,63 · méd. 0,62</i>", "", "", "", ""]]
     s.append(slide(16, "Annexe B — Les 24 couplages", "Détail des couplages stratégie × filtre",
         table(["Stratégie", "Période", "Sharpe seule", "Δ arrêt", "Δ réduction", "Δ bascule",
                "Verdict"], c_rows, num={2, 3, 4, 5}, cls="wide")
         + """<div class="note">Brut de coûts (hypothèse de simplicité du projet). «&nbsp;Utile&nbsp;»
         exige quatre conditions écrites avant la lecture&nbsp;: gain au-delà de l'écart détectable
         corrigé du nombre de tests, test HAC de même signe, au-dessus de 95&nbsp;% d'un placebo,
-        meilleur que la règle de volatilité. Aucun couplage ne les remplit.</div>""",
+        meilleur que la règle de volatilité. Aucun couplage ne les remplit. Depuis le 28/11/2026, cette page
+        ne donne plus le Sharpe de chaque stratégie privée, seulement leur agrégat&nbsp;; le PDF remis le
+        25/09 les montre encore (<code>docs/ERRATA.md</code>).</div>""",
         "docs/RESULTS_COUPLAGE_STRATEGIES.md", cls="appendix"))
 
     s.append(slide(17, "Annexe C — Limites", "Ce que ces résultats ne disent pas",
@@ -736,6 +758,10 @@ def main() -> None:
     page = OUT_DIR / "presentation_regimes.html"
     pdf = OUT_DIR / "presentation_regimes.pdf"
     page.write_text(build_html(), encoding="utf-8")
+    print(f"{page.relative_to(ROOT)}")
+    if "--pdf" not in sys.argv[1:]:
+        print(f"{pdf.relative_to(ROOT)} left as handed in on 2026-09-25 (docs/ERRATA.md); --pdf would overwrite it")
+        return
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     f"--print-to-pdf={pdf}", page.as_uri()], check=True, capture_output=True)
     print(f"{pdf.relative_to(ROOT)}  ({pdf.stat().st_size / 1e3:.0f} kB)")

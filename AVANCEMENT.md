@@ -260,7 +260,9 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
   des lectures uniques, copiées dans `docs/artifacts/partie2/lectures_trois_strategies.txt`.
   Les courbes sont recalculées sur données publiques et vérifiées contre ces lectures
   (le script refuse de dessiner en cas d'écart). La crypto n'apparaît qu'en chiffres
-  agrégés.
+  agrégés. *(Depuis le 28/11 : le PDF est laissé tel que remis ; le script et la page
+  HTML ne donnent plus aucun niveau de la tendance crypto, seulement l'effet de chaque
+  méthode, et le script n'écrit plus le PDF sans `--pdf`. Voir `docs/ERRATA.md` §7.)*
 
 - **Le deck de l'oral de 10 minutes** (14 diapositives avec la bibliographie, structure fixée
   par Guillaume : intro, données, Markov, Sparse Jump Model et ses papiers, crises, risque
@@ -401,7 +403,12 @@ constat a été vérifié contre le code, les sorties commitées ou le registre 
   dans `docs/ERRATA.md`. Les verdicts trop forts des chantiers et de la barrière sont
   alignés sur la règle de puissance par une note datée qui garde l'ancien mot. Les
   pages du dépôt ne donnent plus le Sharpe de chaque stratégie privée, seulement leur
-  agrégat.
+  agrégat : pages Markdown, puis, sur une seconde décision du même jour, les trois pages
+  HTML, les trois scripts `scripts/build_*.py` et
+  `docs/artifacts/partie2/lectures_trois_strategies.txt`. **Les trois PDF ne sont pas
+  régénérés** : les scripts n'écrivent plus que la page HTML, et `--pdf` écraserait un
+  document remis. Le nombre de configurations qu'ils impriment est désormais celui du
+  registre au 25/09 (758), et non celui du jour.
 
 ### Le 24 septembre : les cinq pistes du conseiller, lancées en parallèle
 

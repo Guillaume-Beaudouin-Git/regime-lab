@@ -14,7 +14,11 @@ Where every number comes from
       recomputed here from public data with the studies' own constructions. The
       recomputation is checked against the published figures before anything is
       drawn (`check`), and a mismatch stops the build. Nothing here is a trial.
-The crypto trend sleeve lives in the private neighbour repo: only aggregates appear.
+The crypto trend sleeve lives in the private neighbour repo. Since 2026-11-28 only the effect of
+each method on it appears (the Sharpe differences and their verdicts), and none of its levels.
+The PDF handed in on 2026-09-25 still shows them and is kept as it was (docs/ERRATA.md): this
+script writes the HTML page, and prints the PDF only with --pdf, which would overwrite the
+document handed in.
 
 Usage: .venv/bin/python scripts/build_presentation_partie2.py
 """
@@ -63,16 +67,10 @@ B1_ROWS = {
     "Obligations (TLT)": (0.75, 7.1, 9.4, -21.9, 13.4, -1.0, 7.8, -5.1, 5.7),
     "Options": (0.69, 6.8, 9.8, -28.4, 29.3, -17.9, 17.7, -19.9, 5.7),
 }
-# crypto: Sharpe, ann. return, ann. vol, max DD, Covid, rebound 2020, 2022 (None: not in that reading)
-CRYPTO_ROWS = {
-    "Seule": (1.13, 12.3, 10.8, -15.2, -9.7, 31.7, 1.0),
-    "Couper": (0.89, 9.3, 10.4, -20.3, -8.6, -2.4, 1.0),
-    "Réduire de moitié": (1.02, 10.8, 10.5, -15.2, -9.2, None, 1.0),
-    "Basculer vers la tendance": (0.92, 10.0, 10.8, -15.2, -8.7, None, 1.0),
-    "Or": (0.93, 10.1, 10.8, -17.4, -9.7, 12.7, 1.0),
-    "Obligations (TLT)": (0.79, 8.6, 10.9, -27.3, -7.2, -1.6, 1.0),
-    "Options": (0.71, 7.7, 10.9, -34.8, -5.7, -17.7, 1.0),
-}
+# The crypto trend sleeve lives in the private neighbour repo. Since 2026-11-28 this script holds
+# none of its levels (Sharpe, return, drawdown, period returns, Sharpe by state): only the effect
+# of each method on its Sharpe (DELTAS and VERDICTS below).
+PRIVATE = {"Tendance crypto"}
 # Δ Sharpe computed before rounding (tests, or the checked recomputation for ° rows); the
 # 10-minute deck shows the same values. Order: stop, halve, switch, gold, Treasuries, options.
 DELTAS = {
@@ -80,10 +78,9 @@ DELTAS = {
     "Rebond obligataire": (0.01, 0.02, -0.04, 0.04, -0.10, -0.16),
     "Tendance crypto": (-0.24, -0.11, -0.21, -0.20, -0.34, -0.43),
 }
-STRESS_CALM = {  # Sharpe of the strategy alone, by lagged state (descriptive, haven reading)
+STRESS_CALM = {  # Sharpe of the public strategies alone, by lagged state (descriptive, haven reading)
     "Momentum actions": (-1.13, 0.75),
     "Rebond obligataire": (0.41, 0.92),
-    "Tendance crypto": (3.89, 0.93),
 }
 # verdict table: method, delta, MDE, t, placebo, vol rules (median / 80th), verdict
 VERDICTS = {
@@ -251,14 +248,14 @@ def stress_calm_chart() -> str:
     width, row, label_w = 640, 70, 170
     names = list(STRESS_CALM)
     height = row * len(names) + 34
-    lo, hi = -1.5, 4.0
+    lo, hi = -1.5, 1.5
     plot = width - label_w - 60
 
     def x(v: float) -> float:
         return label_w + (v - lo) / (hi - lo) * plot
 
     out = [f'<svg viewBox="0 0 {width} {height}" width="100%" role="img">']
-    for v in (-1, 0, 1, 2, 3, 4):
+    for v in (-1, 0, 1):
         out.append(f'<line x1="{x(v):.1f}" y1="4" x2="{x(v):.1f}" y2="{height - 28}" '
                    f'stroke="{GREY if v == 0 else RULE}" stroke-width="{1.5 if v == 0 else 1}"/>')
         out.append(svg_text(x(v), height - 12, fr(v, "+.0f") if v else "0", size=12, fill=MUTED, anchor="middle"))
@@ -272,34 +269,6 @@ def stress_calm_chart() -> str:
             out.append(f'<rect x="{a:.1f}" y="{yy}" width="{max(b - a, 2):.1f}" height="19" rx="4" fill="{col}"/>')
             tx, anchor = (b + 7, "start") if v >= 0 else (a - 7, "end")
             out.append(svg_text(tx, yy + 10, fr(v, "+.2f"), size=13, anchor=anchor))
-    out.append("</svg>")
-    return "".join(out)
-
-
-def crypto_bars() -> str:
-    arms = [(k, v[4], v[5]) for k, v in CRYPTO_ROWS.items() if v[5] is not None]
-    width, row, label_w = 620, 34, 200
-    height = row * len(arms) + 34
-    lo, hi = -25.0, 40.0
-    plot = width - label_w - 30
-
-    def x(v: float) -> float:
-        return label_w + (v - lo) / (hi - lo) * plot
-
-    out = [f'<svg viewBox="0 0 {width} {height}" width="100%" role="img">']
-    for v in (-20, -10, 0, 10, 20, 30, 40):
-        out.append(f'<line x1="{x(v):.1f}" y1="4" x2="{x(v):.1f}" y2="{height - 28}" '
-                   f'stroke="{GREY if v == 0 else RULE}" stroke-width="{1.5 if v == 0 else 1}"/>')
-        out.append(svg_text(x(v), height - 12, f"{v:+d} %".replace("+0", "0").replace("-", "−"), size=11, fill=MUTED, anchor="middle"))
-    for k, (name, _covid, reb) in enumerate(arms):
-        y0 = 6 + k * row
-        out.append(svg_text(label_w - 10, y0 + 15, esc(name), size=14, anchor="end",
-                            weight=600 if name == "Seule" else 400))
-        a, b = sorted((x(0), x(reb)))
-        col = BLUE if name == "Seule" else GREY
-        out.append(f'<rect x="{a:.1f}" y="{y0 + 5}" width="{max(b - a, 2):.1f}" height="20" rx="4" fill="{col}"/>')
-        tx = b + 7 if reb >= 0 else x(0) + 7
-        out.append(svg_text(tx, y0 + 15, fr(reb, "+.1f") + " %", size=13))
     out.append("</svg>")
     return "".join(out)
 
@@ -380,8 +349,7 @@ def longhist_chart() -> str:
 
 
 def diversification_chart() -> str:
-    rows = [("Moyenne des 9 stratégies seules", 0.58, GREY), ("La meilleure stratégie seule", 1.04, GREY),
-            ("Les 9 ensemble, sans filtre", 1.91, BLUE)]
+    rows = [("Moyenne des 9 stratégies seules", 0.58, GREY), ("Les 9 ensemble, sans filtre", 1.91, BLUE)]
     width, row, label_w = 640, 64, 260
     height = row * len(rows) + 34
     plot = width - label_w - 60
@@ -411,13 +379,16 @@ def pct(v: float | None, spec: str = "+.1f") -> str:
     return "—" if v is None else fr(v, spec) + " %"
 
 
-def arm_table(rows: dict[str, tuple], extra: dict[str, tuple] | None = None, *, crypto: bool = False) -> str:
+def private_table(name: str) -> str:
+    """A private sleeve: the effect of each method on its Sharpe, and no level."""
+    head = ["Méthode en stress", "Δ Sharpe", "Seuil (MDE)", "t HAC", "Placebo", "Verdict"]
+    body = [[method, delta, mde, t, placebo, verdict]
+            for method, delta, mde, t, placebo, _rules, verdict in VERDICTS[name]]
+    return table(head, body, num={1, 2, 3, 4}, cls="compact tight")
+
+
+def arm_table(rows: dict[str, tuple], extra: dict[str, tuple] | None = None) -> str:
     """The readings' rows, with recomputed rows (marked °) inserted after « Couper »."""
-    if crypto:
-        head = ["Méthode", "Sharpe", "Rend./an", "Vol.", "Perte max", "Covid", "Rebond 2020", "2022"]
-        body = [[f"<b>{k}</b>" if k == "Seule" else k, fr(v[0], ".2f"), pct(v[1]), pct(v[2], ".1f"),
-                 pct(v[3]), pct(v[4]), pct(v[5]), pct(v[6])] for k, v in rows.items()]
-        return table(head, body, num=set(range(1, 8)), highlight=0, cls="compact tight")
     head = ["Méthode", "Sharpe", "Rend./an", "Vol.", "Perte max", "2008", "Rebond 2009", "Covid", "Rebond 2020"]
     body = []
     for k, v in rows.items():
@@ -432,7 +403,7 @@ def arm_table(rows: dict[str, tuple], extra: dict[str, tuple] | None = None, *, 
 def matrix(extra: dict[str, float]) -> str:
     methods = ["Couper", "Réduire de moitié", "Basculer vers la tendance", "Or", "Obligations (TLT)", "Options"]
     base = {"Momentum actions": UMD_ROWS["Seule"][0], "Rebond obligataire": B1_ROWS["Seule"][0],
-            "Tendance crypto": CRYPTO_ROWS["Seule"][0]}
+            "Tendance crypto": None}
     vals = {
         "Momentum actions": {"Couper": UMD_ROWS["Couper"][0], "Réduire de moitié": extra["umd_half"][0],
                              "Basculer vers la tendance": None, "Or": UMD_ROWS["Or"][0],
@@ -440,20 +411,20 @@ def matrix(extra: dict[str, float]) -> str:
         "Rebond obligataire": {"Couper": B1_ROWS["Couper"][0], "Réduire de moitié": extra["b1_reduce"][0],
                                "Basculer vers la tendance": extra["b1_switch"][0], "Or": B1_ROWS["Or"][0],
                                "Obligations (TLT)": B1_ROWS["Obligations (TLT)"][0], "Options": B1_ROWS["Options"][0]},
-        "Tendance crypto": {m: CRYPTO_ROWS[m][0] for m in methods},
     }
-    head = "<th>Méthode en stress</th>" + "".join(f'<th class="num">{s}<br><span class="sub">seule : {fr(base[s], ".2f")}</span></th>' for s in base)
+    head = "<th>Méthode en stress</th>" + "".join(
+        f'<th class="num">{s}<br><span class="sub">seule : {"privée" if s in PRIVATE else fr(base[s], ".2f")}</span></th>' for s in base)
     body = []
     for m in methods:
         cells = [f"<td>{m}</td>"]
         for s in base:
-            v = vals[s][m]
-            if v is None:
+            d = DELTAS[s][methods.index(m)]
+            if d is None:
                 cells.append('<td class="num cell na">non testé</td>')
                 continue
-            d = DELTAS[s][methods.index(m)]
             cls = "pos" if d >= 0.05 else ("neg" if d <= -0.05 else "flat")
-            cells.append(f'<td class="num cell {cls}"><b>{fr(d, "+.2f")}</b><span class="lvl">{fr(v, ".2f")}</span></td>')
+            level = "" if s in PRIVATE else f'<span class="lvl">{fr(vals[s][m], ".2f")}</span>'
+            cells.append(f'<td class="num cell {cls}"><b>{fr(d, "+.2f")}</b>{level}</td>')
         body.append("<tr>" + "".join(cells) + "</tr>")
     return f'<table class="matrix"><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table>'
 
@@ -537,12 +508,14 @@ def build_html() -> str:
 
     prof_rows = [["<b>Momentum actions</b>", "14 %", "perd (Sharpe −1,13)", "l'aider"],
                  ["<b>Rebond obligataire</b>", "12 %", "gagne, moins (0,41)", "être neutre"],
-                 ["<b>Tendance crypto</b>", "8 %", "gagne le plus (3,89)", "la pénaliser"]]
+                 ["<b>Tendance crypto</b>", "8 %", "gagne le plus", "la pénaliser"]]
     s.append(slide(5, "Le choix des trois stratégies", "Trois stratégies choisies pour leurs réactions opposées au stress",
         f"""<div class="two even">
           <div><div class="chart-title">Sharpe de chaque stratégie seule, selon l'état du filtre</div>
           <div class="legend"><span><i style="background:{BLUE}"></i>jours calmes</span>
-          <span><i style="background:{ORANGE}"></i>jours de stress</span></div>{stress_calm_chart()}</div>
+          <span><i style="background:{ORANGE}"></i>jours de stress</span></div>{stress_calm_chart()}
+          <p class="small-note">La tendance crypto vient du dépôt privé voisin&nbsp;: ses niveaux ne sont plus
+          donnés ici depuis le 28/11/2026. Son Sharpe est plus élevé en stress qu'en calme.</p></div>
           <div>{table(["Stratégie", "Jours en stress", "En stress, elle…", "Le filtre devrait…"], prof_rows, cls="compact")}
           <p class="callout" style="margin-top:.25in">L'intuition à tester&nbsp;: <b>couper en stress ne peut aider
           qu'une stratégie qui y perd.</b> Ces trois-là couvrent les trois cas&nbsp;: elle y perd, elle y gagne
@@ -619,13 +592,17 @@ def build_html() -> str:
             <p>On suit la tendance du bitcoin et de l'ether&nbsp;: acheteur quand le prix monte depuis plusieurs
             semaines, hors du marché sinon, taille ajustée à la volatilité. <b>Son meilleur moment tombe dans le
             stress du modèle</b>&nbsp;: d'octobre 2020 à mars 2021, la crypto explose pendant que le modèle est
-            encore en mode crise (Sharpe 3,89 en stress, 0,93 en calme).</p></div>
-          <div><div class="chart-title">Rendement pendant le rebond 2020 (24 mars → 31 déc.)</div>{crypto_bars()}</div>
+            encore en mode crise.</p></div>
+          <div><h3>Ce que cette page ne montre plus</h3>
+            <p>La stratégie vient du dépôt privé voisin. Depuis le 28/11/2026, cette page ne donne plus aucun de
+            ses niveaux (Sharpe, rendement, pertes, rendements par période)&nbsp;: seulement l'effet de chaque
+            méthode sur son Sharpe. Le PDF remis le 25/09 les montre encore&nbsp;:
+            <code>docs/ERRATA.md</code>.</p></div>
         </div>
-        <div class="chart-title">Les résultats, décembre 2014 → juin 2026, sans coût</div>
-        {arm_table(CRYPTO_ROWS, crypto=True)}
-        <p class="small-note">Toutes les méthodes baissent le Sharpe (−0,11 à −0,43). Série de recherche du dépôt privé
-        voisin&nbsp;: chiffres agrégés seulement&nbsp;; «&nbsp;—&nbsp;»&nbsp;: absent de la lecture.</p>""",
+        <div class="chart-title">L'effet de chaque méthode, décembre 2014 → juin 2026, sans coût</div>
+        {private_table("Tendance crypto")}
+        <p class="small-note">Toutes les méthodes baissent le Sharpe (−0,11 à −0,43), et aucun de ces écarts
+        n'atteint son seuil de détection. Placebo&nbsp;: part des 400 placements au hasard que le vrai filtre bat.</p>""",
         "lectures_trois_strategies.txt (lectures du 23/09, sans coût)"))
 
     s.append(slide(11, "La comparaison", "Même filtre, même méthode, effets opposés",
@@ -642,7 +619,7 @@ def build_html() -> str:
             <b>les options</b> détruisent partout sauf sur le momentum.</p>
             <p class="callout">Aucune case n'est un résultat démontré&nbsp;: les meilleures sont sous le seuil de
             détection, et une règle de volatilité fait aussi bien.</p></div>
-        </div>""", "lectures_trois_strategies.txt ; en gras le Δ, calculé avant arrondi ; en petit le Sharpe"))
+        </div>""", "lectures_trois_strategies.txt ; en gras le Δ, calculé avant arrondi ; en petit le Sharpe (stratégie privée : Δ seul)"))
 
     s.append(slide(12, "Pourquoi le filtre ne paie pas", "Le modèle alerte tard et reste en crise pendant la reprise",
         f"""<div class="two chart-left">
@@ -710,7 +687,7 @@ def build_html() -> str:
 
     data_rows = [["Momentum actions", "Facteur UMD, Ken French (toute la bourse US)", "oct. 2002 – juil. 2026", "public"],
                  ["Rebond obligataire", "ETF TLT (Yahoo, ajusté des coupons), 3 dernières séances du mois", "oct. 2004 – sept. 2026", "public"],
-                 ["Tendance crypto", "BTC et ETH, série de recherche", "déc. 2014 – juin 2026", "dépôt privé voisin, agrégés"],
+                 ["Tendance crypto", "BTC et ETH, série de recherche", "déc. 2014 – juin 2026", "dépôt privé voisin, écarts seuls"],
                  ["Or", "Future GC=F (Yahoo), moins le taux sans risque", "2000 – 2026", "public"],
                  ["Obligations", "ETF TLT, moins le taux sans risque", "2002 – 2026", "public"],
                  ["Options", "Swap de variance à 1 mois reconstitué avec le VIX et le S&amp;P 500", "1990 – 2026", "public"],
@@ -764,6 +741,10 @@ def main() -> None:
     page = OUT_DIR / "presentation_partie2.html"
     pdf = OUT_DIR / "presentation_partie2.pdf"
     page.write_text(build_html(), encoding="utf-8")
+    print(f"{page.relative_to(ROOT)}")
+    if "--pdf" not in sys.argv[1:]:
+        print(f"{pdf.relative_to(ROOT)} left as handed in on 2026-09-25 (docs/ERRATA.md); --pdf would overwrite it")
+        return
     subprocess.run([bp.CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     f"--print-to-pdf={pdf}", page.as_uri()], check=True, capture_output=True)
     print(f"{pdf.relative_to(ROOT)}  ({pdf.stat().st_size / 1e3:.0f} kB)")

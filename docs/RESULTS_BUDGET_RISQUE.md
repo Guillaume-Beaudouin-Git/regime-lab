@@ -54,8 +54,8 @@ retirée selon son Sharpe** : la tendance énergie, négative seule, reste dans 
 | **socle** | **1,91** |
 
 *(Depuis le 28/11/2026, cette page ne donne plus le Sharpe de chaque stratégie privée, seulement leur
-agrégat ; l'effet du filtre sur chacune reste. Le PDF de la partie 2 et le dossier, laissés tels que remis,
-les montrent encore : `docs/ERRATA.md`.)*
+agrégat ; l'effet du filtre sur chacune reste. Les trois PDF remis le 25/09, laissés tels quels,
+les montrent encore : `docs/ERRATA.md` §7.)*
 
 Le livre vaut **3,29 fois** la moyenne des stratégies qui le composent. Il fait mieux que
 la meilleure d'entre elles, sans en choisir aucune. Les stratégies sont presque

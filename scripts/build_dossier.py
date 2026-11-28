@@ -14,8 +14,12 @@ Where every number comes from
       public recomputation is re-run and checked here (`p2.check`);
     - sparsity of the sparse jump model: docs/artifacts/sjm_sparsity.txt, written by
       scripts/measure_sjm_sparsity.py;
-    - the number of logged configurations: read live from data/trials.parquet.
-The crypto trend sleeve lives in the private neighbour repo: only aggregates appear.
+    - the number of logged configurations: data/trials.parquet as it stood on the hand-in
+      date (`bp.configs_at_handin`).
+The crypto trend sleeve lives in the private neighbour repo. Since 2026-11-28 only the effect of
+each method on it appears, and none of its levels. The PDF handed in on 2026-09-25 still shows
+them and is kept as it was (docs/ERRATA.md): this script writes the HTML page, and prints the PDF
+only with --pdf, which would overwrite the document handed in.
 
 Usage: .venv/bin/python scripts/build_dossier.py
 """
@@ -115,7 +119,7 @@ def temoin() -> dict[str, dict]:
 
 
 def n_configs() -> int:
-    return int(pd.read_parquet(ROOT / "data" / "trials.parquet")["config_hash"].nunique())
+    return bp.configs_at_handin()
 
 
 # ---------------------------------------------------------------------------
@@ -306,14 +310,14 @@ def fig_stress_calm() -> str:
     width, row, label_w = 700, 50, 170
     names = list(p2.STRESS_CALM)
     height = row * len(names) + 30
-    lo, hi = -1.5, 4.2
+    lo, hi = -1.5, 1.5
     plot = width - label_w - 50
 
     def x(v: float) -> float:
         return label_w + (v - lo) / (hi - lo) * plot
 
     out = [svg_open(width, height, "Sharpe de chaque stratégie seule, en calme et en stress")]
-    for v in (-1, 0, 1, 2, 3, 4):
+    for v in (-1, 0, 1):
         out.append(gridline(x(v), 2, height - 24, v == 0))
         out.append(svg_text(x(v), height - 11, fr(v, "+.0f") if v else "0", size=11, fill=MUTED, anchor="middle"))
     for k, name in enumerate(names):
@@ -547,7 +551,7 @@ avant sa lecture.</p>
   <li><b>Comme filtre de trading, il ne paie pas de façon démontrable.</b> Sur trois stratégies aux profils
   opposés, l'effet dépend de la stratégie&nbsp;: il améliore le Sharpe du momentum actions (0,47 → 0,70 en le
   coupant en stress, 0,77 avec de l'or à la place), laisse le rebond obligataire de fin de mois inchangé et
-  dégrade la tendance crypto (1,13 → 0,89). Aucun de ces écarts ne dépasse le seuil de détection, une règle de
+  dégrade la tendance crypto (−0,24 en la coupant). Aucun de ces écarts ne dépasse le seuil de détection, une règle de
   volatilité d'une ligne fait aussi bien, et sur 90 ans le gain de l'arrêt du momentum en stress tombe à
   +0,045.</li>
 </ol>
@@ -801,28 +805,27 @@ moins de risque, pas plus de rendement.</p>""")
 
     # ------------------------------------------------------------------ 6 application
     methods = ["Couper", "Réduire de moitié", "Basculer vers la tendance", "Or", "Obligations (TLT)", "Options"]
-    base = {"Momentum actions": p2.UMD_ROWS["Seule"][0], "Rebond obligataire": p2.B1_ROWS["Seule"][0], "Tendance crypto": p2.CRYPTO_ROWS["Seule"][0]}
+    base = {"Momentum actions": p2.UMD_ROWS["Seule"][0], "Rebond obligataire": p2.B1_ROWS["Seule"][0], "Tendance crypto": None}
     levels = {
         "Momentum actions": {"Couper": p2.UMD_ROWS["Couper"][0], "Réduire de moitié": extra["umd_half"][0], "Basculer vers la tendance": None,
                              "Or": p2.UMD_ROWS["Or"][0], "Obligations (TLT)": p2.UMD_ROWS["Obligations (TLT)"][0], "Options": p2.UMD_ROWS["Options"][0]},
         "Rebond obligataire": {"Couper": p2.B1_ROWS["Couper"][0], "Réduire de moitié": extra["b1_reduce"][0], "Basculer vers la tendance": extra["b1_switch"][0],
                                "Or": p2.B1_ROWS["Or"][0], "Obligations (TLT)": p2.B1_ROWS["Obligations (TLT)"][0], "Options": p2.B1_ROWS["Options"][0]},
-        "Tendance crypto": {m: p2.CRYPTO_ROWS[m][0] for m in methods},
     }
     recomputed = {("Momentum actions", "Réduire de moitié"), ("Rebond obligataire", "Réduire de moitié"), ("Rebond obligataire", "Basculer vers la tendance")}
-    head = "<th>En stress, on…</th>" + "".join(f'<th class="num">{k}<br><span style="font-weight:400;color:#52514e">seule : {fr(v, ".2f")}</span></th>' for k, v in base.items())
+    head = "<th>En stress, on…</th>" + "".join(f'<th class="num">{k}<br><span style="font-weight:400;color:#52514e">seule : {"privée" if k in p2.PRIVATE else fr(v, ".2f")}</span></th>' for k, v in base.items())
     body = []
     for m in methods:
         cells = [f"<td>{m}</td>"]
         for strat in base:
-            v = levels[strat][m]
-            if v is None:
+            d = p2.DELTAS[strat][methods.index(m)]
+            if d is None:
                 cells.append('<td class="num" style="color:#898781">non testé</td>')
                 continue
-            d = p2.DELTAS[strat][methods.index(m)]
             cls = "pos" if d >= 0.05 else ("neg" if d <= -0.05 else "flat")
             mark = " °" if (strat, m) in recomputed else ""
-            cells.append(f'<td class="num {cls}"><b>{fr(d, "+.2f")}</b><span class="lvl">({fr(v, ".2f")}){mark}</span></td>')
+            level = "" if strat in p2.PRIVATE else f'<span class="lvl">({fr(levels[strat][m], ".2f")}){mark}</span>'
+            cells.append(f'<td class="num {cls}"><b>{fr(d, "+.2f")}</b>{level}</td>')
         body.append("<tr>" + "".join(cells) + "</tr>")
     matrix = f'<table><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table>'
     vrows = []
@@ -836,7 +839,7 @@ moins de risque, pas plus de rendement.</p>""")
     strat_rows = [
         ["Momentum actions", "Achète les actions américaines qui ont le plus monté sur les 12 derniers mois (hors le plus récent), vend celles qui ont le plus baissé (facteur UMD de Ken French&nbsp;; Carhart, 1997)", "oct. 2002 – juil. 2026", "0,47", "public"],
         ["Rebond obligataire de fin de mois", "Acheteur d'obligations d'État américaines longues (ETF TLT) les 3 dernières séances de chaque mois&nbsp;: un effet de flux lié aux rééquilibrages", "oct. 2004 – sept. 2026", "0,85", "public"],
-        ["Tendance crypto", "Suit la tendance du bitcoin et de l'ether&nbsp;: acheteur quand elle monte, sans position sinon", "déc. 2014 – juin 2026", "1,13", "dépôt privé&nbsp;: agrégats seulement, non reproductible depuis le dépôt public"],
+        ["Tendance crypto", "Suit la tendance du bitcoin et de l'ether&nbsp;: acheteur quand elle monte, sans position sinon", "déc. 2014 – juin 2026", "privée", "dépôt privé&nbsp;: seul l'effet du filtre est donné, non reproductible depuis le dépôt public"],
     ]
     s.append(f"""
 <h1 class="sec"><span class="n">6</span>Application&nbsp;: trois stratégies</h1>
@@ -853,7 +856,7 @@ volatilité.</p>
 <p><b>Hypothèse de coûts&nbsp;: aucun coût</b> (décision du cours), sauf pour les trois tests du rebond obligataire
 marqués †, faits à 1 point de base. Les Sharpe sont bruts, en excès du taux sans risque&nbsp;; ils surestiment ce
 qu'un investisseur obtiendrait.</p>
-{c.table("Écart de Sharpe avec la stratégie seule (et, entre parenthèses, le Sharpe obtenu). Un échantillon par colonne, celui du tableau 7.", matrix, "docs/artifacts/partie2/lectures_trois_strategies.txt ; lignes ° recalculées sans coût par scripts/build_presentation_partie2.py et vérifiées par ce dossier.",
+{c.table("Écart de Sharpe avec la stratégie seule (et, entre parenthèses, le Sharpe obtenu ; pour la tendance crypto, stratégie privée, l'écart seul). Un échantillon par colonne, celui du tableau 7.", matrix, "docs/artifacts/partie2/lectures_trois_strategies.txt ; lignes ° recalculées sans coût par scripts/build_presentation_partie2.py et vérifiées par ce dossier.",
     note="Bleu : gain d'au moins 0,05 ; rouge : perte d'au moins 0,05 ; gris : entre les deux. Les écarts sont calculés avant arrondi. Aucune case n'est un résultat démontré : voir le tableau suivant.")}
 {c.table("Chaque usage, testé avec un critère écrit avant la lecture.", tbl(["Usage en stress", "Δ Sharpe", "Seuil (MDE)", "t HAC", "Placebo", "Témoins (médiane / 80ᵉ)", "Verdict"], vrows, num={1, 2, 3, 4}, cls="small"),
     "docs/artifacts/partie2/lectures_trois_strategies.txt ; docs/artifacts/crise/reading.txt ; docs/RESULTS_B1_COUPLAGE.md.",
@@ -866,10 +869,10 @@ qu'un investisseur obtiendrait.</p>
   placebos). Mais l'écart reste sous le seuil (0,62), l'essentiel vient du simple arrêt (0,70), et la même
   bascule vers l'or pilotée par la règle de volatilité médiane fait mieux (0,82).</li>
   <li><b>Le stress n'est pas un mauvais moment pour toutes les stratégies.</b> Le momentum y perd (Sharpe −1,13 en
-  stress contre 0,75 en calme)&nbsp;; la tendance crypto y gagne le plus (3,89 contre 0,93)&nbsp;: la couper en stress, c'est
+  stress contre 0,75 en calme)&nbsp;; la tendance crypto y gagne le plus&nbsp;: la couper en stress, c'est
   couper ses meilleurs jours.</li>
 </ul>
-{c.figure('<div class="legend"><i style="background:' + BLUE + '"></i>Sharpe en calme<i style="background:' + ORANGE + '"></i>Sharpe en stress</div>' + fig_stress_calm(), "Sharpe de chaque stratégie seule, selon l'état du modèle la veille (descriptif).", "docs/artifacts/partie2/lectures_trois_strategies.txt.", "narrow")}""")
+{c.figure('<div class="legend"><i style="background:' + BLUE + '"></i>Sharpe en calme<i style="background:' + ORANGE + '"></i>Sharpe en stress</div>' + fig_stress_calm(), "Sharpe des deux stratégies publiques, seules, selon l'état du modèle la veille (descriptif). La tendance crypto, privée, n'y figure plus depuis le 28/11/2026 : docs/ERRATA.md.", "docs/artifacts/partie2/lectures_trois_strategies.txt.", "narrow")}""")
 
     # ------------------------------------------------------------------ 7 why
     lh = fig_bars([("1937-1962", -0.008, False), ("1963-2001", 0.031, False), ("2002-2026", 0.145, False), ("1937-2026, en tout", 0.045, True)],
@@ -1246,6 +1249,10 @@ def main() -> None:
     page = OUT_DIR / "dossier_regimes.html"
     pdf = OUT_DIR / "dossier_regimes.pdf"
     page.write_text(build_html(), encoding="utf-8")
+    print(f"{page.relative_to(ROOT)}")
+    if "--pdf" not in sys.argv[1:]:
+        print(f"{pdf.relative_to(ROOT)} left as handed in on 2026-09-25 (docs/ERRATA.md); --pdf would overwrite it")
+        return
     subprocess.run([bp.CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     f"--print-to-pdf={pdf}", page.as_uri()], check=True, capture_output=True)
     pages = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout

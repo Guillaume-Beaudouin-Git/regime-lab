@@ -38,8 +38,12 @@ fichier ne garde que ce que le dépôt ne dit pas de lui-même.
 
 - Ce n'est pas un mémoire : c'est un projet de cours de M2, restitué par une présentation d'une dizaine de minutes
   au format entreprise. L'oral a eu lieu le 25/09 ; le dossier remis est `docs/presentation/dossier_regimes.pdf`
-  (`scripts/build_dossier.py`, étiquette `dossier-2026-09-25`). Un chiffre changé dans le dossier se change aussi
-  dans les deux PDF de présentation, les deux decks et `docs/presentation/PARTIE1_CHEMINEMENT.md`.
+  (`scripts/build_dossier.py`, étiquette `dossier-2026-09-25`). Depuis le 28/11 (décision de Guillaume), le
+  dossier, les deux PDF de présentation et les decks restent tels que remis : une correction s'écrit dans
+  `docs/ERRATA.md`, pas dans ces documents. Les trois scripts `scripts/build_*.py` n'écrivent plus que la page
+  HTML ; leur option `--pdf` écraserait un document remis, ne l'emploie pas sans son ordre. Ces scripts, les
+  trois pages HTML et les pages Markdown ne donnent aucun niveau d'une stratégie privée : seulement l'agrégat de
+  leurs Sharpe et l'effet du filtre sur chacune.
 - L'objectif (Guillaume, 13/11) : « l'objectif n'est pas les stratégies, mais bien l'identification du régime ou
   de la tendance, du sentiment. » Il remplace l'objectif de trading du 23/09 (stratégies dépendantes du régime),
   abandonné le 13/11 : un document plus ancien qui le porte encore ne le remet pas en vigueur.

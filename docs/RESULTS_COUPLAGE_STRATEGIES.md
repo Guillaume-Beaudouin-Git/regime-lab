@@ -35,8 +35,8 @@ projet, et les Sharpe ci-dessous sont donc **bruts**.
 | *les sept stratégies privées, ensemble* | | | *moyenne 0,63, médiane 0,62* | | | | |
 
 *(Depuis le 28/11/2026, cette page ne donne plus le Sharpe de chaque stratégie privée, seulement leur
-agrégat ; l'effet du filtre sur chacune reste. Le PDF de la partie 2 et le dossier, laissés tels que remis,
-les montrent encore : `docs/ERRATA.md`.)*
+agrégat ; l'effet du filtre sur chacune reste. Les trois PDF remis le 25/09, laissés tels quels,
+les montrent encore : `docs/ERRATA.md` §7.)*
 
 Pour le rebond obligataire, les chiffres de ce tableau sont bruts, pour s'aligner sur le
 reste. Sa lecture de référence, à 1 bp, est dans `docs/RESULTS_B1_COUPLAGE.md` (0,79
