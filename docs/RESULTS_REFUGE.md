@@ -6,7 +6,7 @@ une exposition ? Deux idées étaient sur la table : un actif refuge (or, obliga
 d'État) ou un straddle.
 
 **Protocole.** Il est écrit dans le script `scripts/run_safe_haven_switch.py`, commité
-**avant lecture** en `5872d6b`. Il y a eu une seule lecture, soit trois essais
+**avant lecture** en `9c384c4`. Il y a eu une seule lecture, soit trois essais
 `safe_haven_switch` dans `data/trials.parquet`. La sortie brute est dans
 `docs/artifacts/refuge/reading.txt`.
 - **Base** : les actions américaines (facteur marché de Ken French, dividendes compris),

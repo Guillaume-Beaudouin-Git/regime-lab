@@ -556,7 +556,7 @@ le style de `timeline()` et `coupling_chart()`. Je n'ai pas modifié ce script.
   entreprise : **ne pas payer, ni déployer, un modèle complexe quand le générique fait
   aussi bien.**
 - **L'horodatage comme preuve.** Montrer une fois le commit du critère, puis celui de la
-  lecture (par exemple `7d5b95c` puis `d3e7c48` pour l'étude de crise). C'est la preuve
+  lecture (par exemple `e0fd97e` puis `0c74de0` pour l'étude de crise). C'est la preuve
   qu'aucun chiffre n'a été choisi après coup.
 - **Dire la portée** : ce qui n'a pas été testé (la règle opposable, en une phrase). Cela
   rend crédibles les « non ».

@@ -1,7 +1,7 @@
 # AHL level B — undecidable at book level, and therefore not read
 
-`docs/PRESPEC_AHL.md`, locked at `92e4e9e`. The instrument and its decision criterion
-were committed at `9602526`, **before** the MDE existed.
+`docs/PRESPEC_AHL.md`, locked at `6a3e41b`. The instrument and its decision criterion
+were committed at `6d15761`, **before** the MDE existed.
 
 ```bash
 .venv/bin/python scripts/run_ahl_level_b.py          # the instrument; stops at the criterion

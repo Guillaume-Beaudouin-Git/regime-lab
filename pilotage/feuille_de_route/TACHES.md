@@ -28,7 +28,7 @@ Effort estimé 5-7 jours. P(Sharpe net en excess > 0,70) ≈ 35-45 %.
 
 Audit `scripts/audit_fx_alignment.py`, application `scripts/apply_m1_realignment.py`,
 bibliothèque `regime_lab/extensions/repair.py`, tests `tests/test_repair.py`
-(commit `ead0794`).
+(commit `4b93dd1`).
 
 **Vérifié contre les instruments qui ont diagnostiqué le défaut**, pas affirmé :
 
@@ -54,7 +54,7 @@ optionnelle.
 
 ### A2. M2 — spécification du véhicule · **TRANCHÉ 21/09, journalisé**
 
-Audit écrit, exécuté et commité : `scripts/audit_vehicle_coverage.py` (commit `d653f6f`).
+Audit écrit, exécuté et commité : `scripts/audit_vehicle_coverage.py` (commit `ed64a36`).
 
 La tension N ≥ 30 décrite ici auparavant n'était pas le vrai obstacle. Le vrai est
 temporel : **les dix futures substituables n'ont pas la même profondeur**. Neuf
@@ -91,7 +91,7 @@ contre ZN — **le décalage est une propriété du point d'accès `=X` et de ri
 ### A3. M3 — ciblage de volatilité au niveau du portefeuille · **FAIT le 21/09**
 
 `regime_lab/extensions/vehicle.py`, `scripts/run_m3_construction.py`,
-`tests/test_vehicle.py` (commit `28644b9`). Intégrité de construction seulement —
+`tests/test_vehicle.py` (commit `df14e9d`). Intégrité de construction seulement —
 aucun Sharpe, aucun critère d'arrêt décidé.
 
 **La cible tient** : 10,84 % à 10,90 % de volatilité réalisée contre 10 % visé, sur
@@ -127,7 +127,7 @@ attendu et non un motif d'altérer la construction.
 
 ### A4. L'évaluation contre les six critères · **FAIT le 22/09 — KILL**
 
-`scripts/run_m3_evaluation.py`, `docs/RESULTS_TREND_VEHICLE.md` (commit `588202a`).
+`scripts/run_m3_evaluation.py`, `docs/RESULTS_TREND_VEHICLE.md` (commit `aadd167`).
 Quatre contre-expertises indépendantes, synthèse arbitrée dans
 `SYNTHESE_A4_contre_expertises.md` à côté de ce fichier.
 
@@ -159,7 +159,7 @@ le début — un livre de référence audité, en excess, correctement facturé,
 
 ---
 
-## B. Hygiène — **12 sur 12 FAITES** le 22/09, commits `9e507f4` et `c6fd`
+## B. Hygiène — **12 sur 12 FAITES** le 22/09, commits `a503d8f` et `c6fd`
 
 | | quoi | état |
 |---|---|---|
@@ -276,17 +276,17 @@ trading, c'est une variable de budget de risque.
 automatiquement par toute session ouverte ici. Ce fichier-ci en est le détail.
 
 1. ~~E1 — copie hors machine~~ **FAIT.** Les deux chantiers ont un dépôt GitHub privé.
-2. ~~A2 — la tension N ≥ 30 de M2~~ **FAIT**, `d653f6f`. Ce n'était pas la largeur,
+2. ~~A2 — la tension N ≥ 30 de M2~~ **FAIT**, `ed64a36`. Ce n'était pas la largeur,
    c'était la profondeur temporelle : l'intersection des futures fait 8,9 ans.
-3. ~~A1 — le décalage du change~~ **FAIT**, `ead0794`. Vérifié : 0,057 → 0,904.
-4. ~~A3 — la cible de volatilité~~ **FAIT**, `28644b9`.
-5. ~~A4 — les six critères~~ **FAIT**, `588202a`. **KILL**, quatre contre-expertises.
-6. ~~B1 à B12 — l'hygiène~~ **FAITS**, `9e507f4` et `53cd23f`. Douze sur douze.
-7. ~~AHL jour 1 et niveau A~~ **FAITS**, `630ee16` et `f5b70c1`. **A1 réfuté sur le
+3. ~~A1 — le décalage du change~~ **FAIT**, `4b93dd1`. Vérifié : 0,057 → 0,904.
+4. ~~A3 — la cible de volatilité~~ **FAIT**, `df14e9d`.
+5. ~~A4 — les six critères~~ **FAIT**, `aadd167`. **KILL**, quatre contre-expertises.
+6. ~~B1 à B12 — l'hygiène~~ **FAITS**, `a503d8f` et `cdcd629`. Douze sur douze.
+7. ~~AHL jour 1 et niveau A~~ **FAITS**, `cc8b6e0` et `c68c1eb`. **A1 réfuté sur le
    signe**, et pas par manque de puissance, **mais sur la jambe de sensibilité (63,5)** :
    la jambe principale (126,10) du verrou n'a pas été lue (voir l'item 12).
 
-8. ~~AHL niveau B~~ **FAIT le 22/09 au soir**, `9602526`, `6812bca`, `4dd0eb6`. **B1
+8. ~~AHL niveau B~~ **FAIT le 22/09 au soir**, `6d15761`, `97eda9f`, `49bdba0`. **B1
    indécidable**, non lu, aucun essai dépensé : le MDE vaut 49,6 % de l'erreur moyenne
    contre une limite de 25 % écrite avant le chiffre (52,2 % en rendements log).
 9. ~~Un seul dépôt~~ **FAIT le 22/09 au soir** : fusion avec historique, venv unique,
@@ -297,23 +297,23 @@ automatiquement par toute session ouverte ici. Ce fichier-ci en est le détail.
     l'ambition d'un Sharpe net de 1 à 2 à coûts institutionnels (`AVANCEMENT.md` §0).
     Note du 13/11 : cet objectif de fond est abandonné ; l'objectif est désormais
     l'identification du régime, de la tendance et du sentiment (`AVANCEMENT.md` §0).
-11. **Plan Two Sigma, phase 1 FAITE le 23/09** (`22abbe0`, `3b64ab2`) par une autre
+11. **Plan Two Sigma, phase 1 FAITE le 23/09** (`7e6ea66`, `0705a0e`) par une autre
     session : l'outillage est construit et les chiffres du brouillon sont remesurés.
     **Le verrou est commité le 23/09** après l'approbation de Guillaume, un second
     validateur et un audit avant commit. **L'arbre est lu et fermé le 23/09 au soir** par
-    la session du compte B (`42011e9` à `e97501d`) : A FAIL, B sous-puissant, C non
+    la session du compte B (`0b2eddf` à `50e640e`) : A FAIL, B sous-puissant, C non
     montré, Holm ne rejette rien, et les 20 essais sont journalisés.
     `docs/RESULTS_TWOSIGMA.md`.
 
-11b. ~~Stratégies de crise × régime~~ **FAIT le 23/09** (`7d5b95c` avant lecture,
-    `d3e7c48`, `892683c`) : vente de variance, futures VIX, momentum UMD, BXM, couplés
+11b. ~~Stratégies de crise × régime~~ **FAIT le 23/09** (`e0fd97e` avant lecture,
+    `0c74de0`, `04dc365`) : vente de variance, futures VIX, momentum UMD, BXM, couplés
     en arrêt et en moitié, plus un test de prédiction. **Aucun couplage utile** ; le VIX
     contient déjà l'information du modèle (0,20 point de R² au-delà du VIX, contre 4,48
     sans lui) ; le momentum passe de 0,52 à 0,69 (100ᵉ centile du placebo) mais sous le
     MDE, et la règle du 80ᵉ centile fait autant. **Ouvert** : l'indicateur de panique de
     Daniel et Moskowitz sur UMD 1926-2026, avec coûts. `docs/RESULTS_CRISE.md`.
 
-11c. ~~Bascule vers une valeur refuge~~ **FAIT le 23/09** (`5872d6b` avant lecture) :
+11c. ~~Bascule vers une valeur refuge~~ **FAIT le 23/09** (`9c384c4` avant lecture) :
     actions en calme, TLT, or ou volatilité achetée en stress. **Aucune bascule utile** ;
     l'or +0,04 (sous-puissant, et la règle médiane fait mieux). Les états de stress
     contiennent les rebonds, où les actions gagnent. `docs/RESULTS_REFUGE.md`.

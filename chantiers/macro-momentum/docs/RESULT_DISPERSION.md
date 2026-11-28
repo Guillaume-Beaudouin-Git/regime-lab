@@ -37,10 +37,10 @@ The order matters, so it is given as a sequence with commit evidence.
 
 | | artefact | contents | commit |
 |---|---|---|---|
-| 1 | `docs/PRESPEC.md` | the sixteen-cell sign map, written from textbook macroeconomics, with the reasoning for each row and two cells flagged as contestable | `39df8d4` |
-| 2 | `docs/RESULTS_H1.md` | H1 falsified | `39df8d4` |
-| 3 | `docs/PRESPEC_H2.md` | H2's construction, fixed **before any cross-country data was downloaded** | `39df8d4`, amended `5c86f28` |
-| 4 | `docs/RESULTS_H2.md` | H2 falsified | `5c86f28` |
+| 1 | `docs/PRESPEC.md` | the sixteen-cell sign map, written from textbook macroeconomics, with the reasoning for each row and two cells flagged as contestable | `8d1e2bc` |
+| 2 | `docs/RESULTS_H1.md` | H1 falsified | `8d1e2bc` |
+| 3 | `docs/PRESPEC_H2.md` | H2's construction, fixed **before any cross-country data was downloaded** | `8d1e2bc`, amended `8b83754` |
+| 4 | `docs/RESULTS_H2.md` | H2 falsified | `8b83754` |
 
 The sign map is the object at risk in this kind of study. A practitioner scan
 found that reproducing a published index methodology and comparing it against

@@ -9,7 +9,7 @@ américaines de chaque mois. La position est ciblée en volatilité, le coût es
 aller-retour, et les rendements sont en excès du taux cash.
 
 Le protocole et le critère de décision ont été commités **avant tout calcul**
-(`b737ea9`). Le script est `scripts/run_b1_regime_coupling.py`. La lecture a été faite
+(`dcb7339`). Le script est `scripts/run_b1_regime_coupling.py`. La lecture a été faite
 une fois, et trois essais sont journalisés sous `b1_regime_coupling` (le troisième,
 l'arrêt, a été ajouté après lecture).
 
@@ -54,7 +54,7 @@ du 09/10/2007 au 09/03/2009, le Covid du 19/02 au 23/03/2020, et 2022 du 03/01 a
   au 56e percentile du placebo.
 - **Arrêt en stress : SOUS-PUISSANT, donc pas utile.** Ce couplage a été ajouté à la
   demande de Guillaume **après** la lecture des deux premiers. Il est déclaré comme tel
-  (`f2a017a`), et son seuil est corrigé pour trois couplages, soit 0,05/3. Le Sharpe
+  (`9c23ee7`), et son seuil est corrigé pour trois couplages, soit 0,05/3. Le Sharpe
   gagne +0,013, alors que l'écart détectable est de 0,229. Le test HAC est de signe
   opposé (t −0,70), le résultat se situe au 85e percentile du placebo, et la perte
   maximale ne change pas. S'arrêter en 2008 **coûte** 3,5 points (+5,2 % contre +8,7 %),

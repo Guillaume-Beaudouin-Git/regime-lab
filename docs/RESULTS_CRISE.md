@@ -7,9 +7,9 @@ qui suit la crise. Le seul cas où il améliore nettement la stratégie est le *
 (Sharpe de 0,52 à 0,69), mais une simple règle de volatilité fait autant. Et la raison
 de fond est mesurée : **le VIX sait déjà ce que sait le modèle.**
 
-- Pré-enregistrement : `docs/PRESPEC_CRISE.md`, commit **`7d5b95c`**, avant toute lecture.
+- Pré-enregistrement : `docs/PRESPEC_CRISE.md`, commit **`e0fd97e`**, avant toute lecture.
 - Lecture, faite une fois : `scripts/run_crisis_coupling.py --read`, sortie intégrale
-  dans `docs/artifacts/crise/reading.txt` (commit `d3e7c48`).
+  dans `docs/artifacts/crise/reading.txt` (commit `0c74de0`).
 - Neuf essais journalisés, famille `crise_coupling` de `data/trials.parquet`.
 - **Aucun coût, partout** (décision du 23/09). Les Sharpe sont bruts et en excès du taux
   sans risque. La rotation est rapportée.

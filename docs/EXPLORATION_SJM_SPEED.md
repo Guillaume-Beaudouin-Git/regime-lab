@@ -124,7 +124,7 @@ l'actuel `states.parquet` (2026-09-09) ne reproduit pas ces chiffres :
   sur 20 ;
 - cadence d'entraînement à λ = 1 : de 0,19 à 2,40 transitions par an.
 
-La note (`6d37912`, 08/09) est antérieure au passage à l'ordre par volatilité (`3664cc1`,
+La note (`c74c945`, 08/09) est antérieure au passage à l'ordre par volatilité (`2020487`,
 09/09), qui a changé l'objectif de la calibration. Elle décrit probablement la calibration
 d'avant. Je ne l'ai pas corrigée ici : c'est à trancher.
 

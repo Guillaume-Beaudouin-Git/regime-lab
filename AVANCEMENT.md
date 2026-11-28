@@ -114,7 +114,7 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
 ### Le 22 septembre au soir
 
 - **Le niveau B d'AHL est clos.** Le critère a été commité avant le calcul du MDE
-  (`9602526`). Le MDE est sorti à 49,6 % de l'erreur moyenne contre une limite de 25 %,
+  (`6d15761`). Le MDE est sorti à 49,6 % de l'erreur moyenne contre une limite de 25 %,
   donc la question est indécidable à l'échelle du livre. Le verdict ne dépend pas du
   type de rendement (52,2 % en rendements logarithmiques).
 - **Les trois dépôts ne font plus qu'un**, avec leur historique : les identifiants de
@@ -131,12 +131,12 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
   présentation de 10 minutes, pas un mémoire. L'objectif de fond est écrit en §0.
   (Note du 13/11 : l'objectif de fond fixé le 23/09 est abandonné ; celui en vigueur
   est en §0.)
-- **La phase 1 du plan Two Sigma est faite** par une autre session (`22abbe0`,
-  `3b64ab2`, 262 tests). L'outillage est en place : 10 signaux sur les 49 secteurs US,
+- **La phase 1 du plan Two Sigma est faite** par une autre session (`7e6ea66`,
+  `0705a0e`, 262 tests). L'outillage est en place : 10 signaux sur les 49 secteurs US,
   le classifieur de contexte K-means, un placebo apparié exact et le protocole de test.
   **Aucun niveau de l'arbre n'a été lu et aucun essai n'a été dépensé.**
 - **L'arbre Two Sigma est lu en entier et fermé** (`docs/RESULTS_TWOSIGMA.md`, commits
-  `42011e9` à `e97501d`). Un classifieur de contexte (K-means sur 20 variables,
+  `0b2eddf` à `50e640e`). Un classifieur de contexte (K-means sur 20 variables,
   orthogonalisé contre la volatilité, 12,5 changements d'état par an hors échantillon)
   sert à choisir entre 10 signaux sur les 49 secteurs US, sur 20 ans de plis de test
   (2006-2026) :
@@ -189,7 +189,7 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
   seuil de rentabilité en coûts tombe à 27-33 bp, au lieu de 93. Le test reste assez
   fin : il détecte un écart d'environ 0,26 de Sharpe.
 - **Des stratégies de crise, seules et couplées au régime** (`docs/RESULTS_CRISE.md`,
-  pré-enregistrement `docs/PRESPEC_CRISE.md` commité avant lecture en `7d5b95c`, une
+  pré-enregistrement `docs/PRESPEC_CRISE.md` commité avant lecture en `e0fd97e`, une
   lecture, 9 essais `crise_coupling`, coût nul). Quatre objets dont le gain dépend de la
   volatilité ou des crises : vente de variance synthétique sur le S&P 500, vente de
   futures VIX à 1 mois, momentum UMD, indice BXM ; deux couplages (arrêt, moitié) ; plus
@@ -204,7 +204,7 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
   régression, 0,20 point (t −1,34, seuil 2,77). Données publiques (CBOE, CFE, Ken French)
   dans `data/raw/crisis/`, téléchargées par `scripts/fetch_crisis_data.py`.
 - **Actions en calme, valeur refuge en stress** (`docs/RESULTS_REFUGE.md`, protocole dans
-  `scripts/run_safe_haven_switch.py`, commité avant lecture en `5872d6b`, 3 essais
+  `scripts/run_safe_haven_switch.py`, commité avant lecture en `9c384c4`, 3 essais
   `safe_haven_switch`, coût nul). En stress, on bascule des actions vers les obligations
   longues (TLT), l'or, ou de la volatilité achetée (un straddle synthétique). **Aucune
   bascule n'est utile.** Sharpe 0,64 seul ; 0,57 avec TLT, 0,68 avec l'or (sous-puissant,
@@ -231,7 +231,7 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
   (14 récessions au lieu de 2, MDE du test UMD ≈ 0,15 au lieu de 0,395). Les écarts
   signalés (109 configurations au lieu de 168 ; 12 bascules sous-puissantes au lieu de
   8 ; une réponse fausse sur le VIX dans `PARTIE1_CHEMINEMENT.md` ; le 93 % et le « temps
-  réel » sans leurs réserves) sont **corrigés partout** le 23/09 (`527063a`).
+  réel » sans leurs réserves) sont **corrigés partout** le 23/09 (`96206ac`).
 
 ### Le 24 septembre : le PDF de la partie 2
 
@@ -279,7 +279,7 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
   4. **le Sparse Jump Model ne garde pas « au plus 10 » variables** : `max_feats = 10`
      fixe à 10 le nombre *effectif* de variables, mais 17 à 24 gardent un poids non nul
      (`scripts/measure_sjm_sparsity.py`, `docs/artifacts/sjm_sparsity.txt`). La
-     correction « au plus 10 » de `adef0cb`/`1fbd6b4` était elle-même fausse ;
+     correction « au plus 10 » de `28b0eac`/`eda595d` était elle-même fausse ;
   5. le HMM « en retard » était une hypothèse du cadrage que les données démentent : il
      entre en stress au Covid deux semaines avant A′ ; son défaut est la fausse alerte
      (35 % du temps en stress, 19 % de ses séances de stress en récession) ;

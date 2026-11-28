@@ -7,10 +7,10 @@ des 46 marchés. Il la dégrade légèrement : −0,8 % sur les 43 marchés sans
 sur ces 43 marchés. Dimensionner un livre avec la prévision augmentée de l'état ne change
 pas son Sharpe (0,456 → 0,456).
 
-- Pré-enregistrement : `docs/PRESPEC_RISQUE.md`, commit **`b12f193`**, avant toute
+- Pré-enregistrement : `docs/PRESPEC_RISQUE.md`, commit **`ea0f9f5`**, avant toute
   lecture. Il porte les seuils, la famille de tests et les prédictions.
 - Lecture, faite une fois : `scripts/run_risque.py --read`. La sortie intégrale est dans
-  `docs/artifacts/risque/reading.txt` (commit `350f070`). Sa partie instrument est
+  `docs/artifacts/risque/reading.txt` (commit `1eb8cc2`). Sa partie instrument est
   identique, octet pour octet, à `docs/artifacts/risque/instrument.txt`, commité avant
   la lecture.
 - **16 essais** journalisés, famille `risque_forecast` de `data/trials.parquet`
@@ -278,7 +278,7 @@ l'objectif de fond, **pas pour le projet « régimes »**.
 - **Deux interruptions de session** (limite de dépense) pendant l'étude. La lecture n'a
   été faite **qu'une fois** : ses 16 lignes portent toutes le même horodatage
   (22:41:52 UTC), et rien n'a été relancé.
-- **Après le commit du PRESPEC, avant la lecture** (`571f1b5`), j'ai fait un
+- **Après le commit du PRESPEC, avant la lecture** (`37feeb3`), j'ai fait un
   changement mécanique : les 16 lignes sont écrites ensemble à la fin de la lecture,
   pour qu'un plantage ne laisse pas de lignes partielles. Juste avant, le chemin de
   lecture entier a tourné à blanc sur un **faux état** (une rotation fixe du vrai), sortie

@@ -1,9 +1,9 @@
 # Calibration notes
 
 > **Correction, 2026-09-23.** The section below describes the calibration run of
-> 2026-09-08 (`6d37912`). The run that produced the current `data/cache/states.parquet`
+> 2026-09-08 (`c74c945`). The run that produced the current `data/cache/states.parquet`
 > is the one of 2026-09-09, after states were re-ordered by training volatility
-> (`3664cc1`), which changed what the calibration optimises. In that run the declared
+> (`2020487`), which changed what the calibration optimises. In that run the declared
 > grid did **not** sit at its floor: `data/trials.parquet` (family `A' sparse jump`,
 > rows logged 2026-09-09) shows λ = 10 selected on five of the ten windows scored, 3 on
 > two, 1 on two and 30 on one, with the last three windows (2022, 2024, 2026) falling

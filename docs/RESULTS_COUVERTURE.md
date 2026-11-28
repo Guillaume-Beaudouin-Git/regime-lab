@@ -1,8 +1,8 @@
 # Le régime choisit-il *avec quoi* se couvrir ? — résultats de la piste `couverture`
 
 **Idée 3 de `docs/presentation/PISTES_AMELIORATION.md`, testée le 23/09/2026.**
-- Protocole : `docs/PRESPEC_COUVERTURE.md`, commité **avant** toute lecture en `42c02c8`.
-- Une seule lecture (`f449bb3`), soit 6 lignes `couverture` dans `data/trials.parquet` :
+- Protocole : `docs/PRESPEC_COUVERTURE.md`, commité **avant** toute lecture en `048490c`.
+- Une seule lecture (`d960090`), soit 6 lignes `couverture` dans `data/trials.parquet` :
   5 tests et 1 référence.
 - Sorties brutes : `docs/artifacts/couverture/instrument.txt` et `reading.txt`. Tous les
   chiffres ci-dessous en viennent.

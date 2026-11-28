@@ -7,15 +7,15 @@ ligne. Le « meilleur cas » du programme, l'arrêt du momentum en stress, **fon
 à +0,045** de Sharpe une fois mesuré sur 90 ans avec un test 2,5 fois plus précis, et
 passe par le dénominateur.
 
-- Pré-enregistrement : `docs/PRESPEC_LONGHIST.md`, commit **`440c796`**, avant
+- Pré-enregistrement : `docs/PRESPEC_LONGHIST.md`, commit **`228e56e`**, avant
   l'ajustement du modèle, avant la validation et avant toute lecture.
 - Ouverture de la réserve scellée AQR (1971-1989) : `docs/PROTOCOL_FREEZE.md`, commit
-  `d1bc935`, avant toute lecture de cette fenêtre.
+  `9b8262f`, avant toute lecture de cette fenêtre.
 - Validation (phase A), aucun essai de rendement : `docs/artifacts/longhist/validation.txt`
-  (commit `bf6a580`).
+  (commit `93b66eb`).
 - Instrument de la phase B, commité avant la lecture : `docs/artifacts/longhist/instrument.txt`
-  (commit `aa25750`).
-- Lecture unique : `docs/artifacts/longhist/reading.txt` (commit `9779db2`), 4 lignes
+  (commit `4379039`).
+- Lecture unique : `docs/artifacts/longhist/reading.txt` (commit `ff65da0`), 4 lignes
   `longhist_umd` dans `data/trials.parquet`.
 - **Aucun coût, partout** (décision du 23/09). Les Sharpe sont bruts, en excès du taux
   sans risque. La rotation est rapportée.
@@ -238,7 +238,7 @@ au sens du critère).
 1. **Deux ajustements interrompus.** Les premiers passages du modèle de tête et de la
    sensibilité INDPRO sont morts avec la session, après avoir journalisé 192 candidats de
    calibration chacun (32 calibrations × 6 valeurs de λ), et avant d'écrire leurs états.
-   Le script a été modifié (commit `88a8a8d`) pour ne pas rejournaliser un candidat dont
+   Le script a été modifié (commit `af8ddd3`) pour ne pas rejournaliser un candidat dont
    le hash de configuration est déjà au registre. Le calcul est déterministe : la relance
    a retrouvé les mêmes λ. Le registre compte **270 lignes `longhist_calibration`**
    (45 × 6), **sans doublon** : 78 écrites par la relance, 192 sautées. Pour INDPRO, voir

@@ -15,10 +15,13 @@ before that date, and none of them resolves any more.** This table restores the 
   unaffected.
 - The two tags, `charter-v2` and `dossier-2026-09-25`, were moved by the same rewrite to
   the rewritten commits.
-- Documents that are not locked were updated to the identifiers of column *after* on
-  2026-11-28. Locked documents (`docs/PRESPEC_*.md`, `docs/CHARTER.html`), recorded run
-  outputs (`docs/artifacts/`) and the research plans are not edited: read their
-  identifiers through this table.
+- The hand-off documents and the hand-written results files (72 citations in 15
+  Markdown files) were updated to the identifiers of column *after* on 2026-11-28. What
+  is a record is not edited, and its identifiers are read through this table: the
+  locked documents (`docs/PRESPEC_*.md`, `docs/CHARTER.html`), the amendment log
+  (`docs/PROTOCOL_FREEZE.md`), recorded run outputs (`docs/artifacts/`), the four
+  `docs/RESULTS_TWOSIGMA*.md` files, which a script writes and which quote the lock
+  verbatim, the research plans, and the docstrings and constants of the code.
 
 The table is generated from the map the rewriting tool left behind; 141 commits.
 

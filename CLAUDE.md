@@ -126,7 +126,7 @@ Pour une étude qui teste un usage en trading (dimensionnement, interrupteur), e
 5. Le gain qui passe par le dénominateur : montre qu'un gain n'est pas un gain d'exposition.
 6. Affirmer une cause sans l'avoir vérifiée. Le 22/09, l'écart de 7,26 contre 9,10 alarmes par an a d'abord été
    attribué à une standardisation non causale ; la vraie cause était le type de rendement (log contre simple),
-   corrigé dans `4dd0eb6`.
+   corrigé dans `49bdba0`.
 7. Décrire un réglage au lieu de le mesurer. Le 25/09, « le Sparse Jump Model garde au plus 10 variables » a remplacé
    « ≈ 10 effectives » partout, alors que `max_feats = 10` borne le nombre effectif et que 17 à 24 variables gardent
    un poids non nul (`scripts/measure_sjm_sparsity.py`).

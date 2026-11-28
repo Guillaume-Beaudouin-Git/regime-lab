@@ -1,7 +1,7 @@
 # Résultats — un Sparse Jump Model par facteur (piste `factorsjm`, idée 5)
 
 Pré-enregistrement : `docs/PRESPEC_FACTORSJM.md`, commité avant tout ajustement
-(`1e812bf`). Instrument commité avant la lecture (`4f1555c`). Lecture unique (`3003569`),
+(`31459c7`). Instrument commité avant la lecture (`5f03c41`). Lecture unique (`8e063bd`),
 18 essais journalisés (12 `factorsjm`, 6 `factorsjm_replication`), exactement ceux
 déclarés. Tous les chiffres ci-dessous sont dans `docs/artifacts/factorsjm/instrument.txt`
 et `docs/artifacts/factorsjm/reading.txt` (et `reading.json`). **Coût nul partout**, en
@@ -218,14 +218,14 @@ fenêtre du §4.
 ## 8. Écarts au protocole
 
 1. **Aucun écart sur les tests, les seuils, les témoins ou le verdict.** Le code lu est
-   celui commité avec le pré-enregistrement (`1e812bf`).
+   celui commité avec le pré-enregistrement (`31459c7`).
 2. La première passe **synthétique** (`--synthetic --fit`) a été lancée avec une version
-   du script antérieure au commit `1e812bf` : l'ajustement et le réglage y étaient une
+   du script antérieure au commit `31459c7` : l'ajustement et le réglage y étaient une
    seule fonction. Le réglage synthétique a été rejoué avec le code commité
    (`--synthetic --select`) avant l'instrument et la lecture synthétiques. Aucune donnée
    réelle n'était en jeu.
 3. Le message du commit de l'instrument affirmait à tort que le script avait changé
-   depuis `1e812bf`. Il a été corrigé (le commit `56799e5` est devenu `4f1555c`,
+   depuis `31459c7`. Il a été corrigé (le commit `56799e5` est devenu `5f03c41`,
    contenu identique) avant tout autre commit de cette piste.
 4. Le PRESPEC annonçait un échantillon de test « début janvier 1978 » : c'est le
    05/01/1978.
