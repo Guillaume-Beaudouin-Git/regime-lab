@@ -136,8 +136,8 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
   faux depuis la réécriture du 29/10 : `docs/COMMIT_MAP.md`)*. L'environnement
   Python est unique, les 122 tests passent, et la mesure du niveau B se reproduit à
   l'identique après la fusion.
-- **120 fichiers de mesure ont été sauvés de `/private/tmp`**, que le redémarrage du Mac
-  aurait effacés : les scripts des cinq plans de recherche, ceux des quatre
+- **120 fichiers de mesure ont été sauvés du dossier temporaire du système**, que le
+  redémarrage de la machine aurait effacés : les scripts des cinq plans de recherche, ceux des quatre
   contre-expertises A4, les données SPF et l'historique Ken French depuis 1926.
 
 ### Le 23 septembre
@@ -559,8 +559,7 @@ Produits par `chantiers/reversal-lab/scripts/fetch.py`.
 
 Depuis le 28/11, dans `data/raw/plans/` (non versionné, comme toutes les données). Les
 scripts qui les lisent sont dans `pilotage/mesures_brutes/`, versionnés. L'ancienne copie
-de travail non versionnée et sa sauvegarde iCloud
-(`Sauvegardes_Recherche_Quant/mesures_brutes_2026-09-22/`) contiennent encore ces fichiers
+de travail non versionnée et sa sauvegarde hors machine contiennent encore ces fichiers
 sous leurs anciens chemins :
 
 | fichier | contenu | source | période | sert à |
@@ -570,7 +569,7 @@ sous leurs anciens chemins :
 | `aqr/F-F_Momentum_Factor_daily.csv` | le facteur momentum qui manque à `factors_5` | Ken French | 1926-11-03 → 2026-07-31 | AQR |
 | `aqr/25_Portfolios_5x5.csv`, `nfci_full.csv`, `anfci_full.csv`, `baa_full.csv` | panneaux et séries complètes | Ken French, FRED | historiques complets | AQR |
 
-⚠ Les deux fichiers `/private/tmp/spf.xlsx` et `spf_cpi.xlsx` **ne sont pas des données**.
+⚠ Les deux fichiers `spf.xlsx` et `spf_cpi.xlsx` du dossier temporaire d'origine **ne sont pas des données**.
 Ils font 18 401 octets chacun : ce sont des pages HTML « 404 » servies avec un code
 HTTP 200, un piège que le plan Bridgewater décrit lui-même.
 

@@ -230,8 +230,7 @@ résultat ; ça demanderait un vrai simulateur FTMO, qui n'existe pas.
 
 **E1. Sauvegarde hors machine · FAIT le 21/09 pour la partie urgente.** Deux bundles
 git, historique complet, vérifiés par restauration intégrale (historiques identiques,
-6 et 1 commits, tous les documents présents) :
-`~/Library/Mobile Documents/com~apple~CloudDocs/Sauvegardes_Recherche_Quant/`.
+6 et 1 commits, tous les documents présents), dans un dossier de sauvegarde hors machine.
 65 Ko et 8,8 Ko — les 464 Mo des dossiers sont du venv et de la donnée régénérable.
 
 **Reste à faire, et c'est le vrai remède** : deux dépôts GitHub **privés**. `gh` est
@@ -293,7 +292,7 @@ automatiquement par toute session ouverte ici. Ce fichier-ci en est le détail.
    indécidable**, non lu, aucun essai dépensé : le MDE vaut 49,6 % de l'erreur moyenne
    contre une limite de 25 % écrite avant le chiffre (52,2 % en rendements log).
 9. ~~Un seul dépôt~~ **FAIT le 22/09 au soir** : fusion avec historique, venv unique,
-   `pilotage/` expurgé et versionné, 120 fichiers de mesure sauvés de `/private/tmp`.
+   `pilotage/` expurgé et versionné, 120 fichiers de mesure sauvés du dossier temporaire du système.
 
 10. ~~L'objectif final~~ **FIXÉ le 23/09** : une présentation de 10 minutes ;
     l'objectif de fond est de construire des stratégies dépendantes du régime, avec

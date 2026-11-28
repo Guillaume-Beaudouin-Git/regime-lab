@@ -27,7 +27,7 @@ fichier ne garde que ce que le dépôt ne dit pas de lui-même.
 - Une deuxième session peut tourner en même temps et ne voit que le disque. Commite tout, mets la raison dans le
   message, et tiens à jour ce fichier, `AVANCEMENT.md` et `pilotage/feuille_de_route/TACHES.md`.
 - Le dossier de travail est partagé : n'ajoute que tes fichiers, avec des chemins explicites, jamais `git add -A`.
-- Plan Bridgewater (lancé le 24/09 par Guillaume) : la session du compte B (`projet-big-data-regimes-cd`) construit
+- Plan Bridgewater (lancé le 24/09 par Guillaume) : la session du compte B construit
   l'outillage, le verrou, les instruments et les lectures. L'autre session ne touche pas à
   `regime_lab/construction/`, `scripts/*bridgewater*`, `scripts/fetch_spf.py`, `tests/test_bridgewater_*`,
   `docs/PRESPEC_BRIDGEWATER.md`, `docs/RESULTS_BRIDGEWATER*`, `docs/artifacts/bridgewater/`, `data/raw/spf/`, ni
@@ -166,5 +166,5 @@ uv sync --all-packages --extra dev     # un seul .venv à la racine, les trois p
   réécrit `states.parquet` : ne le relance pas à la légère.
 - `.env` (gitignoré) contient `FRED_API_KEY` et `SIMULATOR_PATH` ; seul `scripts/run_barrier.py` a besoin du second,
   un simulateur qui vit dans le dépôt privé voisin.
-- `~/.gitignore_global` contient `config.py` : un nouveau fichier de ce nom s'ajoute avec `git add -f`.
+- Le gitignore global de la machine contient `config.py` : un nouveau fichier de ce nom s'ajoute avec `git add -f`.
 - La littérature (PDF sous droits) est hors du dépôt, dans le dossier `3_Litterature/` voisin.

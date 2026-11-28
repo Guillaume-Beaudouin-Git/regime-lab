@@ -3,7 +3,12 @@
 Fichier de passation. La session qui l'a produit n'existe plus ; celle qui le lit
 n'a aucune mémoire. Tout ce qui est nécessaire est ici, avec les chemins exacts.
 
-À déplacer dans `~/Desktop/regime-lab/` après lecture.
+À déplacer à la racine du dépôt après lecture.
+
+*(Note du 28/11/2026 : les chemins de machine de ce document ont été remplacés par des
+chemins relatifs à ce dépôt. Les deux chantiers, alors dans des dossiers séparés avec
+chacun son environnement, sont depuis le 22/09 dans `chantiers/`, et l'environnement
+Python est unique : voir `AVANCEMENT.md`. Le reste du texte est celui de septembre.)*
 
 ---
 
@@ -30,10 +35,10 @@ découlent.
 ### Dépôts
 
 ```
-~/Desktop/regime-lab/          projet principal, PUBLIC sur GitHub, 74 tests
-~/Desktop/macro-momentum/      chantier 2, local uniquement
-~/Desktop/reversal-lab/        chantier 3, local uniquement
-~/Desktop/Projet régime de marché/   6 PDF de littérature (Nystrup, Kolm, Shu…)
+.                              projet principal (la racine de ce dépôt), PUBLIC sur GitHub, 74 tests
+chantiers/macro-momentum/      chantier 2, local uniquement
+chantiers/reversal-lab/        chantier 3, local uniquement
+(hors du dépôt)                6 PDF de littérature (Nystrup, Kolm, Shu…)
 ```
 
 GitHub : `https://github.com/Guillaume-Beaudouin-Git/regime-lab` (branche `main`,
@@ -44,9 +49,9 @@ tag `charter-v2`). Les deux autres dépôts n'ont **pas** de remote.
 Chaque dépôt a son propre venv. **Toujours utiliser le venv du dépôt** :
 
 ```bash
-~/Desktop/regime-lab/.venv/bin/python
-~/Desktop/macro-momentum/.venv/bin/python
-~/Desktop/reversal-lab/.venv/bin/python
+.venv/bin/python                              # à la racine de ce dépôt
+chantiers/macro-momentum/.venv/bin/python
+chantiers/reversal-lab/.venv/bin/python
 ```
 
 `macro-momentum` et `reversal-lab` installent `regime-lab` en dépendance
@@ -56,41 +61,41 @@ autres.**
 
 ### Clé API
 
-`~/Desktop/regime-lab/.env` contient `FRED_API_KEY`. Gratuite, lecture seule,
+`.env`, à la racine du dépôt, contient `FRED_API_KEY`. Gratuite, lecture seule,
 non commitée (vérifié : absente de tout l'historique git). Sans elle, la macro
 tombe sur un chemin de repli documenté.
 
 ### Données déjà téléchargées — NE PAS RE-FETCH
 
 ```
-~/Desktop/regime-lab/data/raw/prices/cross_asset.parquet      8 actifs, 1990-2026
-~/Desktop/regime-lab/data/raw/prices/fred_daily.parquet       pétrole WTI depuis FRED
-~/Desktop/regime-lab/data/raw/macro/*.parquet                 11 séries macro et crédit
-~/Desktop/regime-lab/data/raw/panels/industry_49.parquet      49 secteurs Ken French
-~/Desktop/regime-lab/data/raw/panels/size_bm_25.parquet       25 portefeuilles taille/valeur
-~/Desktop/regime-lab/data/raw/panels/factors_5.parquet        5 facteurs + momentum
-~/Desktop/regime-lab/data/raw/references/ref_nber.parquet     récessions NBER (VALIDATION SEULE)
-~/Desktop/regime-lab/data/cache/features.parquet              50 variables standardisées
-~/Desktop/regime-lab/data/cache/states.parquet                états filtrés, 5 familles
-~/Desktop/regime-lab/data/cache/states_offline.parquet        états avec recul (latence)
-~/Desktop/regime-lab/data/cache/refit_diagnostics.parquet     vol par état, par réestimation
-~/Desktop/regime-lab/data/cache/trend_universe.parquet        46 instruments, 2000-2026
-~/Desktop/regime-lab/data/trials.parquet                      journal d'essais
+data/raw/prices/cross_asset.parquet                           8 actifs, 1990-2026
+data/raw/prices/fred_daily.parquet                            pétrole WTI depuis FRED
+data/raw/macro/*.parquet                                      11 séries macro et crédit
+data/raw/panels/industry_49.parquet                           49 secteurs Ken French
+data/raw/panels/size_bm_25.parquet                            25 portefeuilles taille/valeur
+data/raw/panels/factors_5.parquet                             5 facteurs + momentum
+data/raw/references/ref_nber.parquet                          récessions NBER (VALIDATION SEULE)
+data/cache/features.parquet                                   50 variables standardisées
+data/cache/states.parquet                                     états filtrés, 5 familles
+data/cache/states_offline.parquet                             états avec recul (latence)
+data/cache/refit_diagnostics.parquet                          vol par état, par réestimation
+data/cache/trend_universe.parquet                             46 instruments, 2000-2026
+data/trials.parquet                                           journal d'essais
 
-~/Desktop/macro-momentum/data/raw/mm_prices/assets.parquet    20 actifs multi-classes
-~/Desktop/macro-momentum/data/raw/mm_macro/*.parquet          macro en premières publications
-~/Desktop/macro-momentum/data/raw/h2/rates.parquet            38 séries de taux, 19 pays
-~/Desktop/macro-momentum/data/raw/h2/markets.parquet          10 devises, 14 indices
+chantiers/macro-momentum/data/raw/mm_prices/assets.parquet    20 actifs multi-classes
+chantiers/macro-momentum/data/raw/mm_macro/*.parquet          macro en premières publications
+chantiers/macro-momentum/data/raw/h2/rates.parquet            38 séries de taux, 19 pays
+chantiers/macro-momentum/data/raw/h2/markets.parquet          10 devises, 14 indices
 
-~/Desktop/reversal-lab/data/raw/french/*.parquet              facteurs et déciles CRSP
-~/Desktop/reversal-lab/data/raw/stocks/us_large.parquet       117 titres, BIAIS DE SURVIE
+chantiers/reversal-lab/data/raw/french/*.parquet              facteurs et déciles CRSP
+chantiers/reversal-lab/data/raw/stocks/us_large.parquet       117 titres, BIAIS DE SURVIE
 ```
 
 `data/` est gitignoré partout. Régénérable via les scripts `fetch*.py`.
 
 ### Documents publiés (pages web)
 
-Sources dans `~/Desktop/regime-lab/docs/artifacts/`. URL des versions en ligne :
+Sources dans `docs/artifacts/`. URL des versions en ligne :
 
 | page | URL |
 |---|---|
@@ -209,7 +214,7 @@ regime_lab/extensions/              APRÈS l'étude gelée, ne modifie aucun ré
 ### Ordre d'exécution
 
 ```bash
-cd ~/Desktop/regime-lab
+# depuis la racine de ce dépôt
 .venv/bin/python scripts/fetch_data.py            # ~3 min, données déjà présentes
 .venv/bin/python scripts/build_features.py        # 50 variables + test d'admissibilité
 .venv/bin/python scripts/phase0_report.py         # qualité + puissance
@@ -254,12 +259,12 @@ Toutes documentées dans `docs/DATA_NOTES.md`, `docs/FEATURE_NOTES.md` et
    trie en décroissant, le wrapper supposait l'inverse → long du plus mauvais
    état pendant trois jours
 8. `regime_lab/config.py` exclu par le `.gitignore` **global** de la machine
-   (`~/.gitignore_global:3`) → le dépôt public ne démarrait pas, et les tests
+   (sa troisième ligne) → le dépôt public ne démarrait pas, et les tests
    passaient quand même
 9. `RESULTS_T2.md` jamais régénéré après la correction n° 7 → cinq chiffres
    publiés trop flatteurs
 
-⚠ **Le point 8 peut se reproduire.** `~/.gitignore_global` contient `config.py`.
+⚠ **Le point 8 peut se reproduire.** Le gitignore global de la machine contient `config.py`.
 Tout nouveau `config.py` doit être ajouté avec `git add -f`.
 
 ### Ce qu'un audit indépendant a validé
@@ -381,7 +386,7 @@ puissance (9 ans, 4 cellules), donc **rouvrable**.
 ### Exécution
 
 ```bash
-cd ~/Desktop/macro-momentum
+cd chantiers/macro-momentum
 .venv/bin/python scripts/fetch.py       # H1
 .venv/bin/python scripts/run.py         # H1, ~2 min (400 placebos)
 .venv/bin/python scripts/fetch_h2.py    # H2
@@ -413,7 +418,7 @@ persistance n'a **délibérément pas** été lancée sur l'échantillon récent
 conditionner une prime morte, c'est chercher le sous-ensemble où elle survit.
 
 ```bash
-cd ~/Desktop/reversal-lab
+cd chantiers/reversal-lab
 .venv/bin/python scripts/fetch.py
 .venv/bin/python scripts/run_premium.py
 ```
@@ -583,7 +588,7 @@ trois premiers.
 
 ## 10. Pièges spécifiques à cette machine
 
-- **`~/.gitignore_global` contient `config.py`.** Tout nouveau fichier de ce nom
+- **Le gitignore global de la machine contient `config.py`.** Tout nouveau fichier de ce nom
   doit être ajouté avec `git add -f`, sinon il disparaît du dépôt sans que
   `git status` ne dise rien.
 - **Stooq est derrière un mur anti-bot** à preuve de travail JavaScript.
