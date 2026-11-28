@@ -133,8 +133,10 @@ foi.)*
    - **À dire honnêtement** : l'écart reste sous le seuil de détection (0,62). L'essentiel
      vient de l'arrêt du momentum en stress (0,70 avec des liquidités à la place), et
      une simple règle de volatilité fait autant (0,82).
-2. **L'or est la seule valeur refuge qui ne détruit rien.** Il est positif sur 6
-   stratégies sur 9, mais avec des gains minimes (+0,00 à +0,04) hors momentum.
+2. **L'or est la valeur refuge qui détruit le moins.** Il est positif sur 6
+   stratégies sur 9, avec des gains minimes (+0,00 à +0,04) hors momentum, et négatif
+   sur trois : −0,01, −0,10 (prime overnight) et −0,20 (tendance crypto). *(Corrigé le
+   28/11 : la première version disait « ne détruit rien ».)*
 3. **Les options détruisent presque partout** (−0,15 à −0,43), avec un profil très
    parlant :
    - pendant la chute de 2008, elles gagnent +29 % à +38 % selon la stratégie remplacée ;
@@ -146,5 +148,6 @@ foi.)*
 
 **Le message d'ensemble reste le même.** Le filtre protège pendant la chute, mais il
 reste en mode crise pendant le rebond, et c'est là qu'une couverture perd ce qu'elle a
-gagné. **Le seul couple qui fonctionne, momentum + or, fonctionne parce que le momentum
-perd précisément dans ces rebonds.**
+gagné. **Le seul couple dont l'écart est nettement positif, momentum + or, l'est parce que le
+momentum perd précisément dans ces rebonds ; cet écart reste sous le seuil de détection,
+et la règle médiane de volatilité en fait autant.**

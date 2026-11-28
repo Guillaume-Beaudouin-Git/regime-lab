@@ -3,9 +3,13 @@
 **En une phrase.** On a appliqué la même méthode à cent ans de données, avec les seules
 variables qui existent depuis 1926. Elle ne reconnaît plus que **6 récessions sur 14**
 (exactitude équilibrée 57,5 %, κ 0,16), pas mieux qu'une règle de volatilité d'une
-ligne. Le « meilleur cas » du programme, l'arrêt du momentum en stress, **fond de +0,166
-à +0,045** de Sharpe une fois mesuré sur 90 ans avec un test 2,5 fois plus précis, et
-passe par le dénominateur.
+ligne. Le « meilleur cas » du programme, l'arrêt du momentum en stress, vaut **+0,045**
+de Sharpe sur 90 ans avec ce modèle réduit, contre **+0,138** pour le même modèle sur
+2002-2026 (et +0,166 pour A′, un autre modèle, sur cette fenêtre), et il passe par le
+dénominateur. *(Corrigé le 28/11 : la première version écrivait « fond de +0,166 à
++0,045 », ce qui comparait deux modèles ; le premier pli de la fenêtre longue, 1937-1952,
+vaut exactement 0 parce que le modèle n'y est jamais en stress, donc l'écart sur 90 ans
+est aussi dilué.)*
 
 - Pré-enregistrement : `docs/PRESPEC_LONGHIST.md`, commit **`228e56e`**, avant
   l'ajustement du modèle, avant la validation et avant toute lecture.
@@ -185,7 +189,8 @@ au sens du critère).
    entreprise : **un détecteur de crise calibré sur l'historique dépend de l'historique
    choisi**.
 3. **Plus de données, test plus fin, effet plus petit.** Le seuil de détection du test
-   momentum passe de 0,395 à 0,158. L'effet passe de +0,166 à +0,045, et ce qui reste est
+   momentum passe de 0,395 à 0,158. L'écart passe de +0,138 (même modèle, 2002-2026) à
+   +0,045 (1937-2026), et ce qui reste est
    une baisse de risque, pas un gain de rendement. Le « meilleur cas » du programme
    était surtout un effet de 2002-2026 (+0,145 sur cette sous-période, −0,008 sur
    1937-1962).

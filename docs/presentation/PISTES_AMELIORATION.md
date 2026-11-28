@@ -520,8 +520,9 @@ Aucune n'est encore dans `scripts/build_presentation.py`. Il faudra les y ajoute
 le style de `timeline()` et `coupling_chart()`. Je n'ai pas modifié ce script.
 
 - **F1, l'entonnoir.** 168 configurations au registre → 63 tests du SJM sur de vraies
-  stratégies → 18 positifs sous le seuil → 1 objet au-delà du hasard (le momentum, au
-  100ᵉ centile du placebo), égalé par la règle de volatilité → **0 utile**.
+  stratégies → 18 positifs sous le seuil → 1 objet dont les dates font mieux que des dates au
+  hasard (le momentum, 100ᵉ centile du placebo, mais t 1,05), égalé par la règle de
+  volatilité → **0 utile**.
   - Source : `data/trials.parquet`, colonne `m_verdict`, familles `b1_regime_coupling`
     (3), la famille des sept stratégies du dépôt privé voisin (21 lignes),
     `crise_coupling` (9), `safe_haven_switch` (3) et `sjm_haven_switch` (27). Lire les

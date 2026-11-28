@@ -1,10 +1,17 @@
 # Des stratégies de crise, seules et couplées au régime — résultats
 
+> **Correction du 28/11/2026 (lecture adverse).** Plusieurs phrases de ce document racontaient comme un effet un
+> écart que son propre critère classe SOUS-PUISSANT. Elles sont reformulées ci-dessous. Deux rappels valent pour
+> tout le document : un écart sous son MDE n'est pas un effet, et le « centile du placebo » ne teste pas le
+> hasard d'échantillonnage. Il compare les dates de l'état aux mêmes coupures placées à des dates tirées au
+> hasard, dont la médiane n'est pas zéro ; sept écarts négatifs du registre sont au-delà de son 95ᵉ centile.
+
 **En une phrase.** Sur quatre stratégies choisies parce qu'elles vivent ou meurent par
 la volatilité et les crises, le filtre de régime **change beaucoup la forme du risque et
 presque pas le Sharpe**. Il évite l'essentiel des pertes de 2008, mais il rate la prime
-qui suit la crise. Le seul cas où il améliore nettement la stratégie est le **momentum**
-(Sharpe de 0,52 à 0,69), mais une simple règle de volatilité fait autant. Et la raison
+qui suit la crise. Le seul cas où l'écart est nettement positif est le **momentum**
+(Sharpe de 0,52 à 0,69), mais il reste sous le seuil de détection (t 1,05) et une simple
+règle de volatilité fait autant. Et la raison
 de fond est mesurée : **le VIX sait déjà ce que sait le modèle.**
 
 - Pré-enregistrement : `docs/PRESPEC_CRISE.md`, commit **`e0fd97e`**, avant toute lecture.
@@ -126,9 +133,10 @@ des options a déjà intégré l'information.**
   écarts sont très sous le MDE et entre le 47ᵉ et le 68ᵉ centile du placebo.
 - **UMD : sous-puissant, arrêt comme moitié.** C'est le seul écart franchement positif :
   +0,166, au **100ᵉ centile du placebo** (le 95ᵉ est à +0,073). Il reste sous le MDE de
-  0,395, et la règle du 80ᵉ centile obtient le même gain (+0,163). Le filtre aide le
-  momentum, bien au-delà du hasard, mais pas au-delà d'une règle de volatilité bien
-  calibrée. Le gain passe pour partie par le rendement (+5,6 % → +6,6 % par an, t HAC
+  0,395, et la règle du 80ᵉ centile obtient le même gain (+0,163). L'écart est donc
+  sous-puissant et non significatif (t HAC 1,05). Le placebo dit seulement que les dates
+  de l'état font mieux que des dates tirées au hasard (sa médiane est à −0,053, pas à
+  zéro), ce que la règle de volatilité fait aussi. Le gain passe pour partie par le rendement (+5,6 % → +6,6 % par an, t HAC
   1,05, non significatif) et pour partie par le risque (volatilité 10,6 % → 9,6 %).
 - **Aucun couplage n'est « pénalisant »** au sens du critère.
 
@@ -168,7 +176,7 @@ l'avaient montré ; le filtre ajoute +0,17 par-dessus.
 Trois stratégies se prêtent à la diapositive « stratégie seule contre stratégie +
 filtre », avec un message chacune.
 
-1. **Momentum : le filtre aide, et c'est au-delà du hasard.** Sharpe 0,52 → 0,69, perte
+1. **Momentum : un écart positif, sous le seuil de détection.** Sharpe 0,52 → 0,69, perte
    maximale −26 % → −21 %, rebond de 2009 −17 % → +2 %. Aucun des 400 placements
    aléatoires du stress ne fait aussi bien. *À dire aussi* : l'écart reste sous le seuil
    de détection, et une règle de volatilité bien réglée fait autant.
@@ -181,14 +189,15 @@ filtre », avec un message chacune.
    prix des options.
 
 La phrase de synthèse : **le modèle décrit bien le risque ; là où ce risque a un prix de
-marché (la volatilité), le prix le contient déjà ; là où il n'en a pas (le momentum), le
-modèle aide, autant qu'une bonne règle de volatilité.**
+marché (la volatilité), le prix le contient déjà ; là où il n'en a pas (le momentum),
+l'écart est positif sans être détectable, et une bonne règle de volatilité en fait autant.**
 
 ## 9. Ce qui est prometteur pour l'objectif de fond
 
 - **Le momentum conditionné à l'état de panique** est, dans cette étude, le seul objet
   où l'état porte une latente mesurée autre que la volatilité (κ 0,50 avec le marché
-  baissier) et où l'effet sort du placebo (100ᵉ centile). Suite possible, à pré-enregistrer : tester
+  baissier) et où les dates de l'état font mieux que toutes les dates tirées au hasard (100ᵉ centile
+  du placebo), sans que l'écart soit détectable (t 1,05). Suite possible, à pré-enregistrer : tester
   l'indicateur de Daniel et Moskowitz lui-même sur 1926-2026 (UMD est disponible depuis
   1926), avec la règle du 80ᵉ centile comme témoin et des coûts réalistes. Le facteur
   n'est pas investissable tel quel.

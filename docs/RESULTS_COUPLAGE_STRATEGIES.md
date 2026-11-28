@@ -37,8 +37,11 @@ Pour le rebond obligataire, les chiffres de ce tableau sont bruts, pour s'aligne
 reste. Sa lecture de référence, à 1 bp, est dans `docs/RESULTS_B1_COUPLAGE.md` (0,79
 seule). Les verdicts sont identiques.
 
-**Aucun couplage n'est utile, sur aucune stratégie.** Deux stratégies sont nettement
-pénalisées :
+**Aucun couplage n'est utile, sur aucune stratégie.** Deux stratégies y perdent le plus.
+Le critère ne va pas jusqu'au verdict « pénalisant » : leurs écarts (−0,24 et −0,12)
+restent sous leurs seuils de détection (0,90 et 0,60), et le registre les classe « pas
+utile ». Le mot « pénalisée » du tableau est une description, pas un verdict *(précisé
+le 28/11)* :
 - **la tendance crypto** : l'arrêt en stress fait passer son Sharpe de 1,13 à 0,89, avec
   un t de −2,56 et une perte maximale qui s'aggrave de −15 % à −20 % ;
 - **la prime overnight Nasdaq** : t −2,37. Placer les jours de stress au hasard fait

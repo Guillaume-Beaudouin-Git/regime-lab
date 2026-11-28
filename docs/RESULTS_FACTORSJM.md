@@ -21,8 +21,10 @@ excès du cash.
 - **Il ne bat pas le simple fait de tenir les six facteurs.** Sur 48,6 ans (1978-2026),
   le livre piloté par les régimes fait un Sharpe de **1,39**, contre **1,51** pour les
   mêmes six facteurs tenus en permanence. Verdict du test principal : **PAS UTILE**.
-- **Il sait pourtant quelque chose** : il fait mieux que 99,5 % de ses placebos (les
-  mêmes décisions à des dates tirées au hasard). Mais une **règle de tendance d'une
+- **Ses dates font mieux que des dates tirées au hasard** (99,5 % de ses placebos, les
+  mêmes décisions déplacées), ce qui n'est pas un gain : le livre perd quand même contre
+  les six facteurs tenus en permanence. *(Reformulé le 28/11 : « il sait pourtant quelque
+  chose » en disait trop.)* Mais une **règle de tendance d'une
   ligne** (« le facteur a-t-il monté sur un an ? ») en sait autant : 1,53.
 - **Sur la fenêtre du papier (2007-2024), le résultat a l'air positif** (+0,29 de
   Sharpe) ; **avant 1990, il est franchement négatif** (−0,63). Le résultat publié

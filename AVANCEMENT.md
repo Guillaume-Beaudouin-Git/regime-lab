@@ -208,8 +208,9 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
   un test de prédiction. **Aucun couplage n'est utile.** Le filtre **change la forme du
   risque sans changer le Sharpe** : la vente de variance évite 2008 (−20,4 % → +1,0 %)
   mais rate le rebond de 2009 (+36,6 % → +7,4 %), Sharpe 1,30 dans les deux cas ; février
-  2018 et 2022 lui échappent (état calme). **Le momentum est le seul cas où il aide
-  nettement** : 0,52 → 0,69, au 100ᵉ centile du placebo, mais sous le MDE (0,395), et la
+  2018 et 2022 lui échappent (état calme). **Le momentum est le seul cas où l'écart est
+  nettement positif** : 0,52 → 0,69, mais sous le MDE (0,395 ; t 1,05, donc sous-puissant) ;
+  le 100ᵉ centile du placebo ne dit que le calage des dates, et la
   règle de volatilité au 80ᵉ centile fait autant (+0,163 contre +0,166). **Pourquoi : le
   VIX sait déjà ce que sait le modèle.** Au-delà d'un rang de volatilité, l'état ajoute
   4,48 points de R² sur la variance future (t −5,23) ; une fois le VIX dans la
@@ -229,8 +230,8 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
   (`docs/RESULTS_REFUGE.md`, 2ᵉ partie ; protocole commité avant lecture dans l'étude du
   dépôt privé voisin ; 27 essais `sjm_haven_switch`, coût nul). 9 stratégies (les 8 des
   couplages + le momentum UMD) × 3 jambes (or, TLT, options = volatilité achetée).
-  **Aucune bascule n'est utile.** L'or est la seule jambe qui ne détruit rien (+0,00 à
-  +0,04 hors momentum) ; les options détruisent partout sauf sur le momentum (−0,15 à
+  **Aucune bascule n'est utile.** L'or est la jambe qui détruit le moins (+0,00 à
+  +0,04 sur cinq stratégies hors momentum, mais −0,10 et −0,20 sur deux autres) ; les options détruisent partout sauf sur le momentum (−0,15 à
   −0,43 : +29 à +38 % en 2008, puis −18 à −23 % au rebond de 2009). **Momentum + or :
   0,47 → 0,77**, t +2,68, placebo 100 %, mais sous le MDE (0,62), surtout dû à l'arrêt du
   momentum (0,70), et la règle médiane de volatilité fait autant (0,82). C'est le cas
@@ -386,7 +387,8 @@ coût nul. **Aucune ne trouve un usage utile du régime.**
   4 essais `longhist_umd`). **FAIL-A** : 6 récessions sur 14, 57,5 %, κ 0,16. Le modèle a
   appris que « stress » veut dire « Grande Dépression » : aucun épisode de stress d'un
   mois hors échantillon de 1937 à 1974. Le momentum coupé en stress : +0,045 sur 90 ans
-  (MDE 0,158, contre +0,166 sur 2002-2026), par le dénominateur ; la sortie asymétrique
+  (MDE 0,158 ; +0,138 pour ce même modèle sur 2002-2026, +0,166 pour A′), par le
+  dénominateur ; la sortie asymétrique
   (idée 2) n'aide pas (−0,013) ; la règle publiée de Daniel et Moskowitz fait mieux
   (+0,106, perte max −37 % → −27 %), comme témoin sans verdict.
 
