@@ -287,7 +287,7 @@ automatiquement par toute session ouverte ici. Ce fichier-ci en est le détail.
    la jambe principale (126,10) du verrou n'avait pas été lue. **Lue le 28/11** : elle
    tombe sous KA1 elle aussi (Δ −0,191 point pour un seuil de 1,59), voir « Fait le
    28/11/2026 » plus bas. Le mot « réfuté sur le signe » est celui de septembre : l'écart
-   est à quelques pour cent de son seuil, son signe n'est pas résolu.
+   est à 3 % de son seuil sur (63,5) et à 12 % sur (126,10), son signe n'est pas résolu.
 
 8. ~~AHL niveau B~~ **FAIT le 22/09 au soir**, `6d15761`, `97eda9f`, `49bdba0`. **B1
    indécidable**, non lu, aucun essai dépensé : le MDE vaut 49,6 % de l'erreur moyenne

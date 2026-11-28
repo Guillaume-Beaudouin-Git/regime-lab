@@ -90,7 +90,7 @@ Pour comprendre le projet de bout en bout, dans l'ordre :
 La tendance crypto et sept des neuf stratégies du livre de la partie application viennent
 d'un dépôt privé et ne sont pas ici. Les pages de ce dépôt n'en donnent que l'agrégat et
 l'effet du filtre sur chacune. Les trois PDF du dossier et des présentations, laissés tels
-qu'ils ont été remis, montrent encore le Sharpe de certaines d'entre elles
+qu'ils ont été remis, montrent encore le Sharpe de ces stratégies
 ([`docs/ERRATA.md`](docs/ERRATA.md), §7). Tout le reste se relance depuis ce dépôt, à une exception près : `scripts/run_barrier.py`
 demande un simulateur qui vit lui aussi dans ce dépôt privé.
 

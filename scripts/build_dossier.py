@@ -316,7 +316,7 @@ def fig_stress_calm() -> str:
     def x(v: float) -> float:
         return label_w + (v - lo) / (hi - lo) * plot
 
-    out = [svg_open(width, height, "Sharpe de chaque stratégie seule, en calme et en stress")]
+    out = [svg_open(width, height, "Sharpe des deux stratégies publiques, seules, en calme et en stress")]
     for v in (-1, 0, 1):
         out.append(gridline(x(v), 2, height - 24, v == 0))
         out.append(svg_text(x(v), height - 11, fr(v, "+.0f") if v else "0", size=11, fill=MUTED, anchor="middle"))
@@ -949,7 +949,7 @@ démontrable (<code>docs/RESULTS_BUDGET_RISQUE.md</code>).</p>""")
   en dépend en partie.</li>
   <li><b>Une application sans coûts, présentée après coup.</b> Les Sharpe de la partie application sont bruts&nbsp;;
   les trois stratégies présentées ont été choisies après les lectures&nbsp;; la tendance crypto et sept des neuf
-  stratégies du livre sont privées, publiées en agrégats seulement.</li>
+  stratégies du livre sont privées&nbsp;: seuls leur agrégat et l'effet du filtre sont publiés.</li>
   <li><b>Une puissance statistique faible.</b> Les seuils de détection vont de moins de 0,1 à 1,4 de Sharpe selon les tests.
   Beaucoup de verdicts sont donc «&nbsp;sous-puissants&nbsp;»&nbsp;: ce n'est ni un oui ni un non.</li>
   <li><b>Des tests multiples à l'échelle du programme.</b> Chaque étude corrige pour ses propres tests (Bonferroni
@@ -1028,7 +1028,7 @@ choix de recherche et l'interprétation sont les nôtres.</p></div>
 <h2>Par où commencer&nbsp;: six fichiers, dans l'ordre</h2>
 <ol>{reading_html}</ol>
 {c.table("Où est le code de chaque partie de ce dossier.", tbl(["Partie du dossier", "Code (chemins dans le dépôt)", "Résultat écrit"], [[r[0], f"<code>{r[1]}</code>", r[2] if r[2] in ("annexe A", "—") else f"<code>{r[2]}</code>"] for r in code_map], cls="small", widths=[21, 40, 39]), "dépôt regime-lab, fichier README.md.",
-    note="Non reproductibles depuis le dépôt public : la tendance crypto et les sept stratégies privées du livre de neuf, qui vivent dans un dépôt privé et ne sont publiées qu'en agrégats.")}
+    note="Non reproductibles depuis le dépôt public : la tendance crypto et les sept stratégies privées du livre de neuf, qui vivent dans un dépôt privé : seuls leur agrégat et l'effet du filtre sont publiés.")}
 <h2>Relancer les calculs</h2>
 <p>Il faut Python 3.12 et uv.</p>
 <p><code>git clone {REPO_URL}.git</code><br>

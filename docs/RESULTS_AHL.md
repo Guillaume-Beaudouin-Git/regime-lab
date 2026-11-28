@@ -83,8 +83,8 @@ that way, the tree tested whether the state "trending / consolidating" identifie
 sessions where a trend signal is right.
 
 - With power: it does not, on either leg. The slow signal beats the fast one in both
-  states, and the two margins differ by 0.19 point on F (0.25 against 0.06) and by 0.07
-  on F′ (0.47 against 0.41), for thresholds of 1.59 and 2.12.
+  states, and the two margins differ by 0.19 point on F (0.25 against 0.06) and by about
+  0.07 on F′ (0.474 against 0.407), for thresholds of 1.59 and 2.12.
 - Descriptively, without a test, the level-C reading goes the same way and further.
   Gross, the trend leg earns +0.633 of Sharpe on the sessions the state calls
   consolidating and +0.448 on those it calls trending; the reversal leg earns +0.074
@@ -126,7 +126,8 @@ daily difference has a HAC t of −3.63 against the tree-corrected 2.638. That i
 loss, most of it cost, of a device the lock had voided.
 
 The C1 reading and the figures of its instrument were recomputed by an independent
-agent of another model, with its own implementation; every figure matches.
+agent of another model, with its own implementation; every figure matches. That
+implementation is not committed: the match is reported and cannot be re-run from here.
 
 ## What stays open
 

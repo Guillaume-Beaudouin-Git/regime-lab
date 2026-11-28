@@ -511,7 +511,7 @@ def build_html() -> str:
                  ["<b>Tendance crypto</b>", "8 %", "gagne le plus", "la pénaliser"]]
     s.append(slide(5, "Le choix des trois stratégies", "Trois stratégies choisies pour leurs réactions opposées au stress",
         f"""<div class="two even">
-          <div><div class="chart-title">Sharpe de chaque stratégie seule, selon l'état du filtre</div>
+          <div><div class="chart-title">Sharpe des deux stratégies publiques, seules, selon l'état du filtre</div>
           <div class="legend"><span><i style="background:{BLUE}"></i>jours calmes</span>
           <span><i style="background:{ORANGE}"></i>jours de stress</span></div>{stress_calm_chart()}
           <p class="small-note">La tendance crypto vient du dépôt privé voisin&nbsp;: ses niveaux ne sont plus
