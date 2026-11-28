@@ -1,0 +1,25 @@
+SIGNAL FLIP RATES (sign changes per instrument per year) — drives incremental cost
+  (252,21): median 6.88 flips/yr/instrument, mean 6.75, book-level sum 309.2 flips/yr over 46
+  (126,10): median 10.05 flips/yr/instrument, mean 10.15, book-level sum 467.6 flips/yr over 46
+  (63,5): median 15.12 flips/yr/instrument, mean 14.92, book-level sum 692.1 flips/yr over 46
+  (42,1): median 17.94 flips/yr/instrument, mean 17.72, book-level sum 822.8 flips/yr over 46
+  (21,1): median 24.83 flips/yr/instrument, mean 24.78, book-level sum 1151.4 flips/yr over 46
+
+STATE OCCUPANCY of the trend/chop latent (ER63 book-median)
+  below expanding median = CHOP: 51.4% of 5285 sessions; transitions/yr 28.58
+  below expanding 33rd pct: 34.0% of 5285 sessions; transitions/yr 29.66
+  below expanding 25th pct: 25.0% of 5285 sessions; transitions/yr 26.60
+
+POWER — MDE of a paired Sharpe difference vs sample length and leg correlation
+  T=23.2 yr (5846 sess), leg corr 0.98: SE 0.039  MDE 0.108
+  T=23.2 yr (5846 sess), leg corr 0.95: SE 0.053  MDE 0.148
+  T=23.2 yr (5846 sess), leg corr 0.90: SE 0.110  MDE 0.307
+  T=23.2 yr (5846 sess), leg corr 0.80: SE 0.137  MDE 0.384
+  T=20.0 yr (5040 sess), leg corr 0.98: SE 0.043  MDE 0.122
+  T=20.0 yr (5040 sess), leg corr 0.95: SE 0.074  MDE 0.206
+  T=20.0 yr (5040 sess), leg corr 0.90: SE 0.098  MDE 0.276
+  T=20.0 yr (5040 sess), leg corr 0.80: SE 0.135  MDE 0.378
+  T=11.6 yr (2923 sess), leg corr 0.98: SE 0.051  MDE 0.143
+  T=11.6 yr (2923 sess), leg corr 0.95: SE 0.108  MDE 0.302
+  T=11.6 yr (2923 sess), leg corr 0.90: SE 0.103  MDE 0.289
+  T=11.6 yr (2923 sess), leg corr 0.80: SE 0.146  MDE 0.409

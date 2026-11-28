@@ -1,0 +1,13 @@
+panel (9574, 4) 1990-01-01 2026-09-10
+macro_cpi       9537
+macro_indpro    9540
+macro_payems    9550
+macro_unrate    9550
+
+axis rule                                           start  years transitions  per_year median_spell_d
+(a) yoy vs expanding median                    1996-01-02   31.8         138      4.34             13   occ=[0.403, 0.289, 0.203, 0.105]
+(b) 63d change of yoy (rising/falling)         1996-01-02   31.8         517     16.27              7   occ=[0.288, 0.227, 0.211, 0.274]
+(c) 252d change of yoy (rising/falling)        1996-01-02   31.8         163      5.13             14   occ=[0.294, 0.249, 0.192, 0.265]
+
+(a) quarterly: 123 quarters, transitions 37 -> 1.20/yr, P(same as last quarter) = 0.691
+(b) quarterly: 123 quarters, transitions 91 -> 2.96/yr, P(same as last quarter) = 0.252

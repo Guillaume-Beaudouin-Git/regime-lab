@@ -1,0 +1,21 @@
+observed  Sharpe +0.3588   maxDD -29.62%
+
+A. the two RESEARCH_PASS legs under the study's own stationary block bootstrap
+    block  P(SR>0.70)  P(SR>0.50)  P(maxDD>-25%)  maxDD p2.5  maxDD p97.5
+       21       0.072       0.262          0.096      -61.5%       -21.6%
+       63       0.052       0.248          0.107      -57.1%       -21.2%
+      126       0.032       0.235          0.110      -53.9%       -21.2%
+
+B. K5 under the two readings of '§8 DSR <= 0' and four V[SR] pools, N = 87
+   V[SR] pool                                         sd   SR-SR0  DSR prob  K5 excess  K5 prob>.95
+   trials.parquet + 4 own (the reading taken)     0.0471    0.242    0.8754       PASS         KILL
+   prespec §1 D2 (8 net Sharpes of this book)     0.1611   -0.041    0.4230       KILL         KILL
+   prespec §1 D1+D2 (13 Sharpes of this book)     0.1561   -0.028    0.4462       KILL         KILL
+   the 15 constructions this run built            0.0796    0.161    0.7790       PASS         KILL
+
+C. the trial count under §12's own letter
+   N =  87 (reported headline                         ) SR0 +0.117  excess +0.242  prob 0.8754
+   N =  90 (+ truncated defective, §3-faithful, drop21) SR0 +0.117  excess +0.241  prob 0.8749
+   N =  91 (reported conservative                     ) SR0 +0.118  excess +0.241  prob 0.8747
+
+written pilotage/mesures_brutes/a4/verif_multiplicite/check_gate.json

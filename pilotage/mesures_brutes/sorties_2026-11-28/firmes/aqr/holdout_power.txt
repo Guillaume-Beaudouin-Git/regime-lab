@@ -1,0 +1,3 @@
+headline 1990-01 -> 2026-07          T= 439 months  SE=0.0179  MDE(Sidak n=5, HACx1.3) = 0.0611
+sealed holdout 1971-04 -> 1989-12    T= 225 months  SE=0.0250  MDE(Sidak n=5, HACx1.3) = 0.0853
+both windows joined                  T= 664 months  SE=0.0146  MDE(Sidak n=5, HACx1.3) = 0.0497

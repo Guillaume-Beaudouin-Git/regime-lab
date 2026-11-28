@@ -1,0 +1,35 @@
+======================================================================
+data/cache/trend_universe.parquet
+shape (6822, 46) index DatetimeIndex
+dates 2000-07-17 00:00:00 -> 2026-09-10 00:00:00
+cols ['AGG', 'AUDUSD=X', 'BWX', 'CAD=X', 'CHF=X', 'CL=F', 'CT=F', 'DX-Y.NYB', 'EMB', 'EURUSD=X', 'GBPUSD=X', 'GC=F', 'HG=F', 'HO=F', 'HYG', 'IEF', 'JPY=X', 'KC=F', 'LQD', 'MXN=X', 'NG=F', 'NOK=X', 'NZDUSD=X', 'PL=F', 'SB=F', 'SEK=X', 'SHY', 'SI=F', 'TIP', 'TLT', 'ZC=F', 'ZS=F', 'ZW=F', '^AEX', '^AXJO', '^FCHI', '^FTSE', '^GDAXI', '^GSPC', '^GSPTSE', '^HSI', '^IBEX', '^N225', '^NDX', '^RUT', '^STOXX50E']
+======================================================================
+data/cache/trend_universe_m1.parquet
+shape (6822, 46) index DatetimeIndex
+dates 2000-07-17 00:00:00 -> 2026-09-10 00:00:00
+cols ['AGG', 'AUDUSD=X', 'BWX', 'CAD=X', 'CHF=X', 'CL=F', 'CT=F', 'DX-Y.NYB', 'EMB', 'EURUSD=X', 'GBPUSD=X', 'GC=F', 'HG=F', 'HO=F', 'HYG', 'IEF', 'JPY=X', 'KC=F', 'LQD', 'MXN=X', 'NG=F', 'NOK=X', 'NZDUSD=X', 'PL=F', 'SB=F', 'SEK=X', 'SHY', 'SI=F', 'TIP', 'TLT', 'ZC=F', 'ZS=F', 'ZW=F', '^AEX', '^AXJO', '^FCHI', '^FTSE', '^GDAXI', '^GSPC', '^GSPTSE', '^HSI', '^IBEX', '^N225', '^NDX', '^RUT', '^STOXX50E']
+======================================================================
+data/raw/panels/industry_49.parquet
+shape (451388, 4) index RangeIndex
+dates 0 -> 451387
+cols ['series_id', 'period', 'available_at', 'value']
+======================================================================
+data/raw/panels/size_bm_25.parquet
+shape (230300, 4) index RangeIndex
+dates 0 -> 230299
+cols ['series_id', 'period', 'available_at', 'value']
+======================================================================
+data/raw/panels/factors_5.parquet
+shape (55272, 4) index RangeIndex
+dates 0 -> 55271
+cols ['series_id', 'period', 'available_at', 'value']
+======================================================================
+data/raw/prices/cross_asset.parquet
+shape (73716, 4) index RangeIndex
+dates 0 -> 73715
+cols ['series_id', 'period', 'available_at', 'value']
+======================================================================
+data/cache/states.parquet
+shape (9007, 5) index DatetimeIndex
+dates 1992-03-02 00:00:00 -> 2026-09-08 00:00:00
+cols ['A  jump', "A' sparse jump", 'B  filtered HMM', 'C  gradient boost', "C' HAR-RV"]

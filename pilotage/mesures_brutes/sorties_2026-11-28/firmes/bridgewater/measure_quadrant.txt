@@ -1,0 +1,30 @@
+payems     releases=  344 usable_z=  283 first_z=2003-03-07 last=2026-09-04
+unrate     releases=  343 usable_z=  282 first_z=2003-03-07 last=2026-09-04
+cpi        releases=  342 usable_z=  281 first_z=2003-03-21 last=2026-08-12
+core_cpi   releases=  342 usable_z=  281 first_z=2003-03-21 last=2026-08-12
+indpro     releases=  343 usable_z=  282 first_z=2003-03-14 last=2026-08-18
+houst      releases=  343 usable_z=  282 first_z=2003-03-18 last=2026-08-18
+permit     releases=  343 usable_z=  282 first_z=2003-03-18 last=2026-08-18
+dgorder    releases=  343 usable_z=  282 first_z=2003-03-26 last=2026-08-26
+retail     releases=  343 usable_z=  282 first_z=2003-03-13 last=2026-08-14
+sentiment  releases=  343 usable_z=  282 first_z=2003-02-28 last=2026-07-31
+capacity   releases=  343 usable_z=  282 first_z=2003-03-14 last=2026-08-18
+hours      releases=  344 usable_z=  283 first_z=2003-03-07 last=2026-09-04
+claims     releases= 1496 usable_z= 1435 first_z=2009-05-28 last=2026-09-03
+
+--- quadrant time constant, by kernel half-life ---
+half_life_d        start  n_days  years transitions  per_year median_spell_d min_spell
+         10   2009-05-28    4511   17.9         351     19.61              8         1
+         21   2009-05-28    4511   17.9         269     15.03              9         1
+         63   2009-05-28    4511   17.9         141      7.88             16         1
+        126   2009-05-28    4511   17.9         101      5.64             18         1
+        252   2009-05-28    4511   17.9          40      2.23             33         1
+
+--- growth axis without 'claims' (its vintage starts 2009) ---
+hl=   21 start=2003-03-26 years= 24.3 transitions= 292 per_year=12.02 median_spell=  15d  occupancy=[0.196, 0.235, 0.272, 0.296]
+hl=   63 start=2003-03-26 years= 24.3 transitions= 172 per_year= 7.08 median_spell=  20d  occupancy=[0.165, 0.213, 0.305, 0.318]
+hl=  126 start=2003-03-26 years= 24.3 transitions= 109 per_year= 4.49 median_spell=  23d  occupancy=[0.13, 0.192, 0.317, 0.361]
+
+--- at a quarterly rebalance grid (what a construction actually sees) ---
+hl=   63 quarters= 95 quadrant_changes= 54 per_year= 2.27  occupancy=[0.189, 0.179, 0.284, 0.347]
+hl=  126 quarters= 95 quadrant_changes= 36 per_year= 1.52  occupancy=[0.116, 0.189, 0.337, 0.358]

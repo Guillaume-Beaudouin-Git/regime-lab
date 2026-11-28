@@ -1,0 +1,30 @@
+panel: N = 49 industries, 9212 sessions, 439 months, 1990-01-02 -> 2026-07-31
+extended to NFCI's start 1971-04-08: 664 months
+
+per-month SE of one cross-sectional IC with N=49: 0.1443
+
+MDE on an IC DIFFERENCE between two states, n_tests=1, z+z_beta=2.8016
+  1990-2026, balanced states     T= 439  HACx1.0  SE=0.0138  MDE=0.0386
+  1990-2026, balanced states     T= 439  HACx1.3  SE=0.0179  MDE=0.0502
+  1990-2026, 30/70 split         T= 439  HACx1.0  SE=0.0150  MDE=0.0421
+  1990-2026, 30/70 split         T= 439  HACx1.3  SE=0.0195  MDE=0.0548
+  1971-2026, balanced states     T= 664  HACx1.0  SE=0.0112  MDE=0.0314
+  1971-2026, balanced states     T= 664  HACx1.3  SE=0.0146  MDE=0.0408
+  1971-2026, 30/70 split         T= 664  HACx1.0  SE=0.0122  MDE=0.0342
+  1971-2026, 30/70 split         T= 664  HACx1.3  SE=0.0159  MDE=0.0445
+
+MDE on an IC DIFFERENCE between two states, n_tests=5, z+z_beta=3.4104
+  1990-2026, balanced states     T= 439  HACx1.0  SE=0.0138  MDE=0.0470
+  1990-2026, balanced states     T= 439  HACx1.3  SE=0.0179  MDE=0.0611
+  1990-2026, 30/70 split         T= 439  HACx1.0  SE=0.0150  MDE=0.0513
+  1990-2026, 30/70 split         T= 439  HACx1.3  SE=0.0195  MDE=0.0666
+  1971-2026, balanced states     T= 664  HACx1.0  SE=0.0112  MDE=0.0382
+  1971-2026, balanced states     T= 664  HACx1.3  SE=0.0146  MDE=0.0497
+  1971-2026, 30/70 split         T= 664  HACx1.0  SE=0.0122  MDE=0.0417
+  1971-2026, 30/70 split         T= 664  HACx1.3  SE=0.0159  MDE=0.0542
+
+SIGN TEST over complete state episodes (the secondary, episodic criterion)
+  n_episodes= 44: smallest resolvable win rate = 0.757 (target 0.65 -> UNDERPOWERED)
+  n_episodes= 44: smallest resolvable win rate = 0.757 (target 0.70 -> UNDERPOWERED)
+  n_episodes= 67: smallest resolvable win rate = 0.708 (target 0.65 -> UNDERPOWERED)
+  n_episodes= 67: smallest resolvable win rate = 0.708 (target 0.70 -> UNDERPOWERED)

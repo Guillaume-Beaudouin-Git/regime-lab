@@ -1,0 +1,32 @@
+sleeve               n latest_start      binding
+equity              12   2000-07-17        ^GSPC
+duration             4   2003-09-29          AGG
+inflation_linked     1   2003-12-05          TIP
+commodity           11   2000-09-15         ZS=F
+gold                 2   2000-08-30         GC=F
+credit               3   2007-12-19          EMB
+fx                  11   2006-05-16     AUDUSD=X
+
+panel ends 2026-09-10
+
+configuration                               start  years  n_instr  smallest resolvable SR
+A: 4 sleeves (eq, dur, TIP, cmd)       2003-12-05   23.6       28                   0.632
+B: 5 sleeves (+ gold)                  2003-12-05   23.6       30                   0.632
+C: 6 sleeves (+ credit)                2007-12-19   19.4       33                   0.713
+D: 7 sleeves (+ fx)                    2007-12-19   19.4       44                   0.713
+E: 3 sleeves, no TIP                   2003-09-29   23.8       27                   0.629
+  joint with quadrant | A: 4 sleeves (eq, dur, TIP, cmd)   start=2003-12-05 years= 23.6 SR_res=0.632
+  joint with quadrant | B: 5 sleeves (+ gold)              start=2003-12-05 years= 23.6 SR_res=0.632
+  joint with quadrant | C: 6 sleeves (+ credit)            start=2007-12-19 years= 19.4 SR_res=0.713
+  joint with quadrant | D: 7 sleeves (+ fx)                start=2007-12-19 years= 19.4 SR_res=0.713
+  joint with quadrant | E: 3 sleeves, no TIP               start=2003-09-29 years= 23.8 SR_res=0.629
+
+--- reference points quoted by the programme ---
+   23.2 years -> smallest resolvable SR 0.638
+   24.3 years -> smallest resolvable SR 0.621
+   22.8 years -> smallest resolvable SR 0.645
+   18.9 years -> smallest resolvable SR 0.724
+    8.9 years -> smallest resolvable SR 1.256
+  SR 0.70 needs  19.9 years
+  SR 0.50 needs  35.3 years
+  SR 0.30 needs  91.1 years

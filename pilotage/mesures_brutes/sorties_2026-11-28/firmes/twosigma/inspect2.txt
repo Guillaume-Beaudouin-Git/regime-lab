@@ -1,0 +1,12 @@
+states (9007, 5) 1992-03-02 2026-09-08
+span years 34.52
+  A  jump                n= 6377 transitions=  13 per_year= 0.532 uniq=[np.float64(0.0), np.float64(1.0)]
+  A' sparse jump         n= 6377 transitions=  13 per_year= 0.532 uniq=[np.float64(0.0), np.float64(1.0)]
+  B  filtered HMM        n= 6377 transitions=  49 per_year= 2.005 uniq=[np.float64(0.0), np.float64(1.0)]
+  C  gradient boost      n= 6377 transitions= 344 per_year=14.076 uniq=[np.float64(0.0), np.float64(1.0)]
+  C' HAR-RV              n= 6377 transitions= 450 per_year=18.414 uniq=[np.float64(0.0), np.float64(1.0)]
+
+states_offline (9007, 5) 1992-03-02 2026-09-08 ['A  jump', "A' sparse jump", 'B  filtered HMM', 'C  gradient boost', "C' HAR-RV"]
+
+features (9572, 50) 1990-01-01 2026-09-08
+['mom_eq_21', 'mom_eq_63', 'mom_eq_252', 'mom_eq_accel', 'mom_oil_63', 'mom_usd_63', 'mom_breadth_200d', 'vol_rv_5', 'vol_rv_21', 'vol_rv_63', 'vol_term', 'vol_of_vol', 'vol_semi_ratio', 'vol_jump_share', 'vol_vix', 'vol_vrp', 'asy_skew_63', 'asy_kurt_63', 'asy_drawdown_252', 'asy_hurst', 'asy_vr_5', 'asy_vr_20', 'xs_dispersion_ind', 'xs_dispersion_szbm', 'xs_avg_corr', 'xs_absorption', 'xs_absorption_chg', 'xs_breadth_63', 'xs_ff_smb_63', 'xs_ff_hml_63', 'mac_indpro_yoy', 'mac_indpro_3m', 'mac_payems_yoy', 'mac_payems_3m', 'mac_cpi_yoy', 'mac_cpi_3m', 'mac_unrate_chg12m', 'mac_unrate_sahm', 'mac_claims_yoy', 'cre_baa', 'cre_baa_chg63', 'cre_quality', 'cre_quality_chg63', 'fin_nfci', 'fin_nfci_chg13w', 'rat_slope_10y2y', 'rat_slope_10y2y_chg63', 'rat_slope_10y3m', 'rat_slope_10y3m_chg63', 'rat_cash_chg12m']

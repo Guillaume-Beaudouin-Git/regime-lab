@@ -1,0 +1,5 @@
+MDE across 8 tilt seeds (sd 0.50, mb 63, alpha .05): min 0.221  median 0.241  max 0.294
+   -> report the range, not one seed. My earlier single-seed 0.238 was the low end.
+
+naive episode shuffle  : 4.79 transitions/yr (real 6.77)  occupancy max dev 0.0000
+no-repeat shuffle      : 6.77 transitions/yr (real 6.77)  occupancy max dev 0.3043

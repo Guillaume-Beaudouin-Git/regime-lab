@@ -1,0 +1,30 @@
+panel trend_universe_m1.parquet: 6822 sessions x 46 instruments, 2000-07-17 -> 2026-09-10
+first session with N>=30 instruments having 252d history: 2003-07-16
+active sample: 6040 sessions, 23.2 years
+complete block from 2003-07-16: 28 instruments -> ['CL=F', 'CT=F', 'DX-Y.NYB', 'GC=F', 'HG=F', 'HO=F', 'IEF', 'KC=F', 'LQD', 'NG=F', 'SB=F', 'SHY', 'SI=F', 'TLT', 'ZC=F', 'ZS=F', 'ZW=F', '^AEX', '^AXJO', '^FCHI', '^FTSE', '^GDAXI', '^GSPC', '^GSPTSE', '^HSI', '^IBEX', '^NDX', '^RUT']
+correlation stats: 5914 sessions, mean_corr mean=0.130 min=0.044 max=0.290
+AXIS 1 — correlation of each candidate latent with realised volatility:
+  corr(ER63 book-median, VOL63): pearson +0.096  spearman -0.044  n=6040
+  corr(mean pairwise corr, VOL63): pearson +0.555  spearman +0.516  n=5914
+  corr(first eigenvalue share, VOL63): pearson +0.594  spearman +0.633  n=5914
+
+AXIS 2 — transitions per year. Reference: A' sparse jump = 0.53/yr (13 in 24.4y).
+ [a] two-state expanding-median split (same shape as the programme's control)
+  ER63 book-median, 2-state: n=5285 transitions=579 years=20.3 per_year=28.58 mean_duration=9 sessions
+  mean pairwise corr, 2-state: n=5159 transitions=177 years=20.0 per_year=8.84 mean_duration=29 sessions
+  eig1 share, 2-state: n=5159 transitions=105 years=20.0 per_year=5.24 mean_duration=49 sessions
+ [b] Bayesian online change-point detection (Adams & MacKay 2007)
+  ER63 book-median (hazard 1/250): changepoints=245 years=22.2 per_year=11.04
+  ER63 book-median (hazard 1/60): changepoints=265 years=22.2 per_year=11.94
+  mean pairwise corr (hazard 1/250): changepoints=152 years=22.0 per_year=6.92
+  mean pairwise corr (hazard 1/60): changepoints=141 years=22.0 per_year=6.42
+ [c] Page CUSUM, two-sided, reset at alarm
+  ER63 book-median (k=0.5, h=5.0): alarms=309 years=22.2 per_year=13.92
+  ER63 book-median (k=0.5, h=10.0): alarms=146 years=22.2 per_year=6.58
+  ER63 book-median (k=1.0, h=5.0): alarms=105 years=22.2 per_year=4.73
+  mean pairwise corr (k=0.5, h=5.0): alarms=382 years=22.0 per_year=17.40
+  mean pairwise corr (k=0.5, h=10.0): alarms=191 years=22.0 per_year=8.70
+signal agreement sign(12-1) vs sign(63-5): 0.641 -> disagreement 0.359 of instrument-sessions
+signal agreement sign(12-1) vs sign(42-1): 0.597 -> disagreement 0.403 of instrument-sessions
+signal agreement sign(12-1) vs sign(21-1): 0.528 -> disagreement 0.472 of instrument-sessions
+signal agreement sign(12-1) vs sign(126-10): 0.744 -> disagreement 0.256 of instrument-sessions

@@ -1,0 +1,45 @@
+PANELS
+  size_bm_25   9212 sessions x 25 series, 1990-01-02 -> 2026-07-31, years=36.57, nan=0
+  industry_49  9212 sessions x 49 series, 1990-01-02 -> 2026-07-31, years=36.57, nan=0
+  factors_5    9212 sessions x 6 series, 1990-01-02 -> 2026-07-31, years=36.57, nan=0
+
+BE/ME SECTION (Ken French, monthly rows)
+  1201 monthly rows x 25 portfolios, 1926-07-01 -> 2026-07-01
+  mean |dlog BE/ME| in July (reformation month) : 0.1939
+  mean |dlog BE/ME| in the other eleven months  : 0.0037
+  ratio                                          : 52.38x
+
+PRICE-UPDATED VALUE SPREAD (log BE/ME value leg over growth leg)
+  9065 daily observations, 1990-08-01 -> 2026-07-31, years=36.00
+  level: min 1.529 median 2.035 max 2.846
+
+TIME CONSTANT of each candidate state, binarised at its own expanding median
+state                                           n  years  raw tr/yr  21d dwell  63d dwell
+NFCI level > expanding median (weekly)       1913  27.00      1.222      0.852      0.481
+NFCI 13w change > 0 (weekly)                 1900  26.75      2.355      1.831      0.710
+BAA-AAA quality spread (daily)               9171  34.67      4.500      1.558      1.154
+xs_dispersion_szbm (daily, on disk)          9300  33.71      5.428      3.174      1.691
+xs_dispersion_ind (daily, on disk)           9300  33.71      4.301      2.759      1.572
+xs_avg_corr (daily, on disk)                 9259  33.56      3.338      2.026      1.550
+value spread, price-updated (daily)          9065  34.01      2.558      0.912      0.500
+[placebo] vol_rv_63 (daily)                  9257  33.55      2.504      1.669      1.431
+
+CORRELATION of the candidate LEVEL with log realised volatility (63d), daily overlap
+  NFCI level > expanding median (weekly)     rho=+0.343  n=749
+  NFCI 13w change > 0 (weekly)               rho=+0.229  n=749
+  BAA-AAA quality spread (daily)             rho=+0.249  n=3566
+  xs_dispersion_szbm (daily, on disk)        rho=+0.448  n=3720
+  xs_dispersion_ind (daily, on disk)         rho=+0.524  n=3720
+  xs_avg_corr (daily, on disk)               rho=+0.272  n=3720
+  value spread, price-updated (daily)        rho=-0.118  n=3591
+  [placebo] vol_rv_63 (daily)                rho=+0.785  n=3720
+
+AGREEMENT with A' sparse jump (share of sessions in the same bucket)
+  NFCI level > expanding median (weekly)     agree=0.524 n=1274
+  NFCI 13w change > 0 (weekly)               agree=0.560 n=1274
+  BAA-AAA quality spread (daily)             agree=0.501 n=6110
+  xs_dispersion_szbm (daily, on disk)        agree=0.609 n=6377
+  xs_dispersion_ind (daily, on disk)         agree=0.643 n=6377
+  xs_avg_corr (daily, on disk)               agree=0.504 n=6377
+  value spread, price-updated (daily)        agree=0.678 n=6124
+  [placebo] vol_rv_63 (daily)                agree=0.734 n=6377

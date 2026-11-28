@@ -1,0 +1,21 @@
+library sample: 7946 sessions  1995-01-04 -> 2026-07-31  = 31.57 years, 11 signals, 49 legs
+
+signal          annual turnover (x gross)   cost at 5bp RT   at 10bp RT
+  IND_MOM_12_1      21.8                    1.09%/yr        2.18%/yr
+  IND_MOM_6_1       33.4                    1.67%/yr        3.34%/yr
+  IND_REV_1M        76.1                    3.81%/yr        7.61%/yr
+  IND_REV_1W       156.7                    7.83%/yr       15.67%/yr
+  IND_LTREV         10.5                    0.52%/yr        1.05%/yr
+  IND_LOWVOL        10.4                    0.52%/yr        1.04%/yr
+  IND_VOLMOM        23.3                    1.16%/yr        2.33%/yr
+  IND_SKEW          31.0                    1.55%/yr        3.10%/yr
+  IND_LOWBETA        3.9                    0.19%/yr        0.39%/yr
+  IND_LOWCORR        7.5                    0.37%/yr        0.75%/yr
+  IND_SEASON        16.6                    0.83%/yr        1.66%/yr
+
+  EQUAL-WEIGHT BLEND (the control): 21.6 x/yr -> 1.08%/yr at 5bp, 2.16%/yr at 10bp
+
+  extra turnover from a state-driven tilt (random map, 4 states, 11 signals):
+     tilt sd 0.25 : 20.6 x/yr  (+-1.0 vs control) -> +-0.049%/yr at 5bp
+     tilt sd 0.50 : 24.2 x/yr  (+2.6 vs control) -> +0.129%/yr at 5bp
+     tilt sd 1.00 : 31.8 x/yr  (+10.2 vs control) -> +0.512%/yr at 5bp

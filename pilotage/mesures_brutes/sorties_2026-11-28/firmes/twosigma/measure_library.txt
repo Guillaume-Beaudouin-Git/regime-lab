@@ -1,0 +1,33 @@
+industries (9212, 49) 1990-01-02 2026-07-31
+common sample after warmup: 7946 1995-01-04 -> 2026-07-31 = 31.57 years
+
+--- mean daily cross-sectional correlation of POSITION vectors (49 industries) ---
+              IND_MOM_12_1  IND_MOM_6_1  IND_REV_1M  IND_REV_1W  IND_LTREV  IND_LOWVOL  IND_VOLMOM  IND_ACCEL  IND_SKEW  IND_LOWBETA  IND_LOWCORR  IND_SEASON
+IND_MOM_12_1          1.00         0.67       -0.05       -0.04      -0.06        0.04       -0.03      -0.91      0.06        -0.05        -0.08        0.04
+IND_MOM_6_1           0.67         1.00       -0.03       -0.03      -0.04        0.05        0.09      -0.47      0.01        -0.03        -0.06        0.00
+IND_REV_1M           -0.05        -0.03        1.00        0.47       0.02       -0.02       -0.06       0.05      0.11         0.02         0.03       -0.02
+IND_REV_1W           -0.04        -0.03        0.47        1.00       0.01       -0.00       -0.01       0.04      0.05         0.02         0.02       -0.01
+IND_LTREV            -0.06        -0.04        0.02        0.01       1.00       -0.02        0.04       0.06     -0.03         0.13         0.06       -0.20
+IND_LOWVOL            0.04         0.05       -0.02       -0.00      -0.02        1.00        0.28      -0.01      0.01         0.55        -0.18        0.04
+IND_VOLMOM           -0.03         0.09       -0.06       -0.01       0.04        0.28        1.00       0.10     -0.08        -0.06        -0.03       -0.01
+IND_ACCEL            -0.91        -0.47        0.05        0.04       0.06       -0.01        0.10       1.00     -0.13         0.06         0.08       -0.04
+IND_SKEW              0.06         0.01        0.11        0.05      -0.03        0.01       -0.08      -0.13      1.00         0.02        -0.01        0.00
+IND_LOWBETA          -0.05        -0.03        0.02        0.02       0.13        0.55       -0.06       0.06      0.02         1.00         0.52       -0.04
+IND_LOWCORR          -0.08        -0.06        0.03        0.02       0.06       -0.18       -0.03       0.08     -0.01         0.52         1.00       -0.03
+IND_SEASON            0.04         0.00       -0.02       -0.01      -0.20        0.04       -0.01      -0.04      0.00        -0.04        -0.03        1.00
+
+mean pairwise corr        : +0.013
+mean |pairwise corr|      : 0.101
+max |pairwise corr|       : 0.912
+signals counted           : 12
+effective rank (part.ratio): 8.37
+eigenvalues (desc)        : [2.45 1.7  1.52 1.32 1.18 1.   0.84 0.8  0.54 0.5  0.1  0.05]
+PCs to reach 90% of trace : 8
+
+top 6 |corr| pairs:
+   IND_MOM_12_1   IND_ACCEL      -0.912
+   IND_MOM_12_1   IND_MOM_6_1    +0.673
+   IND_LOWVOL     IND_LOWBETA    +0.547
+   IND_LOWBETA    IND_LOWCORR    +0.522
+   IND_MOM_6_1    IND_ACCEL      -0.474
+   IND_REV_1M     IND_REV_1W     +0.466

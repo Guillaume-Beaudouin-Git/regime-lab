@@ -1,0 +1,10 @@
+TILT pairing (weights 1/n -> 1/n*(1+d), d random, renormalised):
+   tilt sd 0.25 : SE 0.0524  MDE 0.147
+   tilt sd 0.50 : SE 0.0848  MDE 0.238
+   tilt sd 1.00 : SE 0.1136  MDE 0.318
+
+on the library's own sample 1994-12-23 -> 2026-07-31 (31.60 y):
+   episodes 215 | per state {0: 46, 1: 71, 2: 20, 3: 78}
+   median episode 8 sessions, mean 37.0, p90 97
+   sessions per state: {0: 2270, 1: 3048, 2: 787, 3: 1847}
+   cells = 11 signals x 4 states = 44 ; min episodes per cell = 20

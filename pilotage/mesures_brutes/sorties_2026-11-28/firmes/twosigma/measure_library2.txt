@@ -1,0 +1,22 @@
+universe (6822, 46) 2000-07-17 2026-09-10
+instruments with <90%% coverage: ['AGG', 'AUDUSD=X', 'BWX', 'CAD=X', 'CHF=X', 'EMB', 'EURUSD=X', 'GBPUSD=X', 'HYG', 'MXN=X', 'NZDUSD=X', 'TIP', '^STOXX50E']
+days with >=30 instruments across all 11 signals: 5787  2004-07-05 -> 2026-09-10 = 22.18 years
+
+--- mean daily cross-sectional correlation of POSITION vectors (46 instruments) ---
+             TSMOM_12_1  TSMOM_3M  TSMOM_1M  TSREV_5D  TSREV_1D  BRKOUT_100  BRKOUT_20  XSMOM_12_1  XSREV_1M  XS_LOWVOL  XS_CARRY_PX
+TSMOM_12_1         1.00      0.38      0.07     -0.04     -0.02        0.37       0.06        0.93     -0.06       0.15        -0.57
+TSMOM_3M           0.38      1.00      0.58     -0.29     -0.13        0.84       0.45        0.39     -0.58       0.12        -0.61
+TSMOM_1M           0.07      0.58      1.00     -0.47     -0.21        0.68       0.76        0.08     -0.99       0.06        -0.41
+TSREV_5D          -0.04     -0.29     -0.47      1.00      0.43       -0.39      -0.70       -0.04      0.47      -0.02         0.21
+TSREV_1D          -0.02     -0.13     -0.21      0.43      1.00       -0.19      -0.38       -0.02      0.21      -0.01         0.10
+BRKOUT_100         0.37      0.84      0.68     -0.39     -0.19        1.00       0.61        0.37     -0.68       0.15        -0.64
+BRKOUT_20          0.06      0.45      0.76     -0.70     -0.38        0.61       1.00        0.07     -0.76       0.06        -0.33
+XSMOM_12_1         0.93      0.39      0.08     -0.04     -0.02        0.37       0.07        1.00     -0.07       0.22        -0.57
+XSREV_1M          -0.06     -0.58     -0.99      0.47      0.21       -0.68      -0.76       -0.07      1.00      -0.06         0.41
+XS_LOWVOL          0.15      0.12      0.06     -0.02     -0.01        0.15       0.06        0.22     -0.06       1.00         0.00
+XS_CARRY_PX       -0.57     -0.61     -0.41      0.21      0.10       -0.64      -0.33       -0.57      0.41       0.00         1.00
+
+signals 11 | mean corr -0.001 | mean |corr| 0.336 | max |corr| 0.990
+effective rank 3.86 | eigenvalues [4.82 2.28 1.1  1.   0.6  0.47 0.33 0.21 0.13 0.07 0.01]
+PCs for 90% of trace: 6
+top 5: [('TSMOM_1M', 'XSREV_1M', np.float64(-0.99)), ('TSMOM_12_1', 'XSMOM_12_1', np.float64(0.93)), ('TSMOM_3M', 'BRKOUT_100', np.float64(0.84)), ('BRKOUT_20', 'XSREV_1M', np.float64(-0.76)), ('TSMOM_1M', 'BRKOUT_20', np.float64(0.76))]

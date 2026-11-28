@@ -1,0 +1,45 @@
+======================================================================
+data/raw/panels/industry_49.parquet (451388, 4)
+  series_id     period available_at  value
+0  ind_aero 1990-01-02   1990-01-02   2.37
+1  ind_aero 1990-01-03   1990-01-03   0.92
+2  ind_aero 1990-01-04   1990-01-04   0.45
+n series 49 ['ind_aero', 'ind_agric', 'ind_autos', 'ind_banks', 'ind_beer', 'ind_bldmt', 'ind_books', 'ind_boxes', 'ind_bussv', 'ind_chems', 'ind_chips', 'ind_clths', 'ind_cnstr', 'ind_coal', 'ind_drugs', 'ind_elceq', 'ind_fabpr', 'ind_fin', 'ind_food', 'ind_fun', 'ind_gold', 'ind_guns', 'ind_hardw', 'ind_hlth', 'ind_hshld', 'ind_insur', 'ind_labeq', 'ind_mach', 'ind_meals', 'ind_medeq', 'ind_mines', 'ind_oil', 'ind_other', 'ind_paper', 'ind_persv', 'ind_rlest', 'ind_rtail', 'ind_rubbr', 'ind_ships', 'ind_smoke', 'ind_soda', 'ind_softw', 'ind_steel', 'ind_telcm', 'ind_toys', 'ind_trans', 'ind_txtls', 'ind_util', 'ind_whlsl']
+period range 1990-01-02 00:00:00 2026-07-31 00:00:00 dtype datetime64[us]
+obs per series: min 9212 max 9212
+======================================================================
+data/raw/panels/size_bm_25.parquet (230300, 4)
+       series_id     period available_at  value
+0  szbm_big_hibm 1990-01-02   1990-01-02   1.92
+1  szbm_big_hibm 1990-01-03   1990-01-03  -0.69
+2  szbm_big_hibm 1990-01-04   1990-01-04  -0.95
+n series 25 ['szbm_big_hibm', 'szbm_big_lobm', 'szbm_me1_bm2', 'szbm_me1_bm3', 'szbm_me1_bm4', 'szbm_me2_bm1', 'szbm_me2_bm2', 'szbm_me2_bm3', 'szbm_me2_bm4', 'szbm_me2_bm5', 'szbm_me3_bm1', 'szbm_me3_bm2', 'szbm_me3_bm3', 'szbm_me3_bm4', 'szbm_me3_bm5', 'szbm_me4_bm1', 'szbm_me4_bm2', 'szbm_me4_bm3', 'szbm_me4_bm4', 'szbm_me4_bm5', 'szbm_me5_bm2', 'szbm_me5_bm3', 'szbm_me5_bm4', 'szbm_small_hibm', 'szbm_small_lobm']
+period range 1990-01-02 00:00:00 2026-07-31 00:00:00 dtype datetime64[us]
+obs per series: min 9212 max 9212
+======================================================================
+data/raw/panels/factors_5.parquet (55272, 4)
+  series_id     period available_at  value
+0    ff_cma 1990-01-02   1990-01-02  -0.44
+1    ff_cma 1990-01-03   1990-01-03  -0.45
+2    ff_cma 1990-01-04   1990-01-04  -0.04
+n series 6 ['ff_cma', 'ff_hml', 'ff_mkt-rf', 'ff_rf', 'ff_rmw', 'ff_smb']
+period range 1990-01-02 00:00:00 2026-07-31 00:00:00 dtype datetime64[us]
+obs per series: min 9212 max 9212
+======================================================================
+data/raw/prices/cross_asset.parquet (73716, 4)
+     series_id     period available_at  value
+0  bond_us_10y 1990-01-02   1990-01-02   7.94
+1  bond_us_10y 1990-01-03   1990-01-03   7.99
+2  bond_us_10y 1990-01-04   1990-01-04   7.98
+n series 8 ['bond_us_10y', 'bond_us_long', 'eq_jp', 'eq_us_large', 'eq_us_small', 'eq_us_tech', 'fx_dollar', 'vol_vix']
+period range 1990-01-01 00:00:00 2026-09-08 00:00:00 dtype datetime64[ns]
+obs per series: min 9002 max 9347
+======================================================================
+data/raw/references/ref_nber.parquet (440, 4)
+  series_id     period available_at  value
+0  ref_nber 1990-01-01   1990-01-01      0
+1  ref_nber 1990-02-01   1990-02-01      0
+2  ref_nber 1990-03-01   1990-03-01      0
+n series 1 ['ref_nber']
+period range 1990-01-01 00:00:00 2026-08-01 00:00:00 dtype datetime64[ns]
+obs per series: min 440 max 440

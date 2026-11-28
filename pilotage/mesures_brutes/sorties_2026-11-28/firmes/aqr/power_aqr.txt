@@ -1,0 +1,18 @@
+MDE on the paired Sharpe difference, mean_block = 63 sessions, alpha = 0.05, power = 0.80
+sample                                       rho=0.00  rho=0.90  rho=0.95  rho=0.98  rho=0.99 
+23.2 y (programme reference)                     0.829     0.284     0.203     0.129     0.092
+36.0 y (our sample, 1990-08 -> 2026-07)          0.676     0.210     0.149     0.094     0.067
+36.6 y (full panels, 1990-01 -> 2026-07)         0.666     0.203     0.143     0.090     0.064
+
+Sidak over the WHOLE tree: n_tests = 4, alpha_1 = 0.012741, z+z_beta = 3.3325 against 2.8016, MDE inflation = 1.1895 (+19.0 %)
+
+MDE after the tree-wide Sidak inflation, 36.0 years
+  rho=0.90  raw 0.210  adjusted 0.250   UNDERPOWERED for a +0.15 target
+  rho=0.95  raw 0.149  adjusted 0.177   UNDERPOWERED for a +0.15 target
+  rho=0.98  raw 0.094  adjusted 0.112   POWERED for a +0.15 target
+  rho=0.99  raw 0.067  adjusted 0.079   POWERED for a +0.15 target
+
+How many years to resolve a +0.15 paired increment, by leg correlation
+  rho=0.95  adjusted MDE at 36.0 y = 0.177 -> needs 50.1 years
+  rho=0.98  adjusted MDE at 36.0 y = 0.112 -> needs 20.1 years
+  rho=0.99  adjusted MDE at 36.0 y = 0.079 -> needs 10.0 years

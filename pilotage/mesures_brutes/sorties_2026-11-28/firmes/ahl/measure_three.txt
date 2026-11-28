@@ -1,0 +1,10 @@
+
+mean_corr: raw corr with VOL63 pearson +0.580 spearman +0.559
+mean_corr residualised: corr pearson +0.190 spearman +0.209 n=4969
+   CUSUM k=0.5 h=5.0: alarms=281 per_year=15.33
+   CUSUM k=1.0 h=5.0: alarms=101 per_year=5.51
+
+frob: raw corr with VOL63 pearson +0.070 spearman +0.118
+frob residualised: corr pearson +0.009 spearman +0.075 n=4780
+   CUSUM k=0.5 h=5.0: alarms=287 per_year=15.66
+   CUSUM k=1.0 h=5.0: alarms=133 per_year=7.26

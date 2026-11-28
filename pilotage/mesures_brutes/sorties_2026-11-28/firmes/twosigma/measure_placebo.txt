@@ -1,0 +1,5 @@
+real   : 223 transitions = 6.46/yr | occupancy [0.261 0.427 0.091 0.221] | 224 episodes
+placebo: 300 draws accepted of 300
+         transitions 223.0 +/- 0.0 = 6.46/yr
+         occupancy max abs deviation 0.0000
+         clock error 0.00%  <- matched on axis 2 as well as on occupancy

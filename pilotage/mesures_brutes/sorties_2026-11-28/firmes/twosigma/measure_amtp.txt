@@ -1,0 +1,9 @@
+MDE at family-wise corrected alpha (tilt sd 0.50, mean_block 63, n=7889):
+   alpha = 0.05/1  = 0.05000  ->  MDE 0.272   (uncorrected)
+   alpha = 0.05/6  = 0.00833  ->  MDE 0.338   (6 primary tests)
+   alpha = 0.05/21 = 0.00238  ->  MDE 0.376   (21 evaluations)
+
+real partition: 215 episodes, occupancy [0.285 0.383 0.099 0.232], mean dwell 37.0
+200 matched placebos: transitions mean 151.4 (real 214) -> 4.79/yr (real 6.77/yr)
+   occupancy drift: max abs deviation 0.0000
+   -> the matched placebo preserves BOTH the dwell-time law and the occupancy. Feasible.

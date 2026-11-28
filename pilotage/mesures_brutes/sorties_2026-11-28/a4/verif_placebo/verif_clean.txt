@@ -1,0 +1,84 @@
+------------------------------------------------------------------------------
+panel (6039, 46), active 2004-07-07..2026-09-10, 5785 sessions
+M3 net excess SR +0.4029   pinned +0.2719   gap +0.1310
+M3 gross exposure  mean 3.202  median 3.080 p95 5.296  max 43.77 on 2004-07-07
+pinned gross       mean 1.000000 sd 2.73e-16
+raw (unpinned, multiplier=1) gross mean 42.220 median 42.290
+
+------------------------------------------------------------------------------
+C5  constant-exposure books at M3's own gross, several definitions
+   pinned (gross=1) x k -> mean 3.20                    k=  3.2022  SR +0.2719  mean gross  3.202 median  3.202 sd  0.000
+   pinned (gross=1) x k -> median 3.08                  k=  3.0802  SR +0.2719  mean gross  3.080 median  3.080 sd  0.000
+   raw weights x constant multiplier -> mean gross 3.20 k=  0.0758  SR +0.3345  mean gross  3.202 median  3.207 sd  0.759
+   raw weights x constant multiplier -> median gross 3.08 k=  0.0730  SR +0.3345  mean gross  3.080 median  3.085 sd  0.730
+   raw x mean(multiplier) (script's r_const)            k=  0.0755  SR +0.3345  mean gross  3.188 median  3.193 sd  0.756
+
+   decomposition of the +0.131 K3 gap:
+     pinned +0.2719  ->  raw at CONSTANT leverage +0.3345   (+0.0626 : de-pinning alone, no vol targeting)
+     raw at constant +0.3345  ->  M3 +0.4029   (+0.0684 : the time variation of the leverage, i.e. M3 proper)
+
+   scale-invariance residual, max over 8 rescalings: 1.110e-16
+
+------------------------------------------------------------------------------
+C1  does the placebo at k=0 reproduce the real arm?  (exchangeability)
+   k=0, script convention (prepend=0, opening charged)   SR +0.400783   delta vs real -0.002132
+   k=0, charge_by_instrument convention (first diff = 0) SR +0.402914   delta vs real -0.000000
+
+------------------------------------------------------------------------------
+C2  the 400 draws
+   unique rotations among 400 draws: 388
+   reproduced   mean +0.2646  sd 0.1215  p95 +0.4491  real +0.4029  pctile 88.5%
+
+------------------------------------------------------------------------------
+C3  does the rotation preserve the autocorrelation of the leverage path?
+   linear sample ACF lags 1..20, max |deviation| over 50 rotations: 0.0148
+   (ACF(1) of the real path = 0.8216; a rotation preserves the CIRCULAR ACF
+    exactly, the linear one only up to the seam)
+   marginal preserved exactly: sorted values identical for k=1 -> True
+
+------------------------------------------------------------------------------
+C4  is every draw really exposure-matched?  (the report says it is)
+   real arm mean gross                 3.2022
+   draws mean gross: min 3.0887  p05 3.1234  median 3.1920  p95 3.2365  max 3.2570
+   sd across draws 0.0324  = 1.01% of the real level
+   share of draws within 1% of the real mean gross: 70.2%
+   mean multiplier is preserved exactly: 0.075506 vs 0.075506
+
+------------------------------------------------------------------------------
+C6  percentile in SHARPE vs in MEAN vs in VOL  (the split that felled T3)
+   M3 real: SR +0.4029  mean +4.3923%/yr  vol 10.9014%
+   percentile in sharpe     88.5%   (placebo mean +0.2646, sd 0.1215)
+   percentile in mean_ann   72.0%   (placebo mean +0.0344, sd 0.0166)
+   percentile in vol_ann     0.2%   (placebo mean +0.1345, sd 0.0204)
+   turnover  real 58.92/yr, placebo mean 62.89, cost real vs placebo 0
+
+------------------------------------------------------------------------------
+C7  where does the placebo's downward bias come from?
+   constant-leverage book: gross SR +0.5101, net excess SR +0.3345
+   placebo, no cost/funding: mean +0.4447  -> bias vs constant book -0.0654
+   placebo, net:             mean +0.2646  -> bias vs constant book -0.0699
+   so of the -0.0699 bias, -0.0654 is the variance a random leverage adds and -0.0045 is cost/funding.
+   placebo turnover mean 62.89/yr vs real 58.92/yr vs constant-leverage 49.44/yr
+
+------------------------------------------------------------------------------
+C8  is the percentile stable?  cost convention, seeds, draw count, first session
+   consistent cost convention (draws also exempt on the opening): pctile 88.5%
+   seed 1      400 draws  mean +0.2647 sd 0.1200 pctile 89.0%
+   seed 7      400 draws  mean +0.2609 sd 0.1254 pctile 89.0%
+   seed 12345  400 draws  mean +0.2616 sd 0.1254 pctile 88.8%
+   4000 draws           mean +0.2632 sd 0.1235 pctile 89.0%
+   drop the first session (gross 43.8 artefact): real +0.3829, placebo mean +0.2697 sd 0.1079 pctile 86.0%
+   drop the first 63 sessions:                  real +0.4510, placebo mean +0.2991 sd 0.0520 pctile 99.5%
+
+   written verif_part1.json
+==============================================================================
+C15  burn-in-free sample 2004-10-04..2026-09-10, 5722 sessions
+   M3 gross: mean 3.159 median 3.058 max 7.96
+   pinned +0.2613  ->  raw at constant leverage +0.3253 (+0.0640)  ->  M3 +0.4510 (+0.1257)
+   K3 gap on this sample: +0.1896  (full sample +0.1310)
+   real: SR +0.4510 mean +4.7733% vol 10.5844%
+   pctile in sharpe     99.8%  (placebo mean +0.29699 sd 0.04850)
+   pctile in mean_ann  100.0%  (placebo mean +0.03393 sd 0.00533)
+   pctile in vol_ann     1.0%  (placebo mean +0.11436 sd 0.00208)
+   placebo Sharpe mean +0.2970 vs constant-leverage book +0.3253 -> bias -0.0283
+   written verif_part4.json

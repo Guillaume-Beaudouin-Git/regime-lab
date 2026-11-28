@@ -1,0 +1,11 @@
+mean |corr| of context cols with log-rv : raw 0.381 | residualised 0.000
+
+K  transitions  /yr   /yr(smooth21)  eta2_rv  occupancy
+3    200        5.79     1.71        0.008   {0: 0.34, 1: 0.312, 2: 0.347}
+4    287        8.31     2.64        0.048   {0: 0.351, 1: 0.305, 2: 0.082, 3: 0.262}
+   K=4 episode lengths: n=288  median=4  mean=31.3  p90=76 sessions
+   K=4 episodes per state: {0: 102, 1: 82, 2: 44, 3: 60}
+5    266        7.71     2.84        0.098   {0: 0.249, 1: 0.058, 2: 0.258, 3: 0.284, 4: 0.151}
+6    264        7.65     2.46        0.143   {0: 0.229, 1: 0.15, 2: 0.287, 3: 0.052, 4: 0.252, 5: 0.031}
+
+span 34.52 years, n=9007

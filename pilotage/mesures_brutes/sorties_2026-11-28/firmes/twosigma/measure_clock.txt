@@ -1,0 +1,22 @@
+context features: 20 | vol_* features EXCLUDED: 9
+missing: []
+context panel: (9007, 20) 1992-03-02 -> 2026-09-08
+span 34.52 years
+ K  model  transitions  per_year  tpy_smooth5  tpy_smooth21  eta2_rv
+ 3 kmeans          141      4.08         2.06          1.25    0.371
+ 3    gmm           31      0.90         0.43          0.32    0.258
+ 4 kmeans          223      6.46         3.39          2.38    0.421
+ 4    gmm           84      2.43         1.22          0.87    0.276
+ 5 kmeans          290      8.40         4.29          2.49    0.487
+ 5    gmm           49      1.42         1.01          0.84    0.357
+ 6 kmeans          293      8.49         4.35          2.61    0.466
+ 6    gmm           69      2.00         1.13          0.98    0.335
+
+3 kmeans occupancy {0: 0.288, 1: 0.57, 2: 0.142}
+3 gmm occupancy {0: 0.51, 1: 0.306, 2: 0.184}
+4 kmeans occupancy {0: 0.261, 1: 0.427, 2: 0.091, 3: 0.221}
+4 gmm occupancy {0: 0.418, 1: 0.17, 2: 0.2, 3: 0.212}
+5 kmeans occupancy {0: 0.226, 1: 0.18, 2: 0.281, 3: 0.28, 4: 0.033}
+5 gmm occupancy {0: 0.072, 1: 0.319, 2: 0.168, 3: 0.098, 4: 0.343}
+6 kmeans occupancy {0: 0.213, 1: 0.274, 2: 0.231, 3: 0.034, 4: 0.091, 5: 0.157}
+6 gmm occupancy {0: 0.06, 1: 0.267, 2: 0.055, 3: 0.113, 4: 0.228, 5: 0.277}

@@ -1,0 +1,43 @@
+==============================================================================
+F9  THE REGIME PLACEBO — is the rotated object the arm's own multiplier?
+==============================================================================
+
+  the arm's multiplier   V / (sigma_63 * ratio)   , clipped at 3.0
+  the placebo builds     roll(ratio) * clip(V / sigma_63)
+  at k = 0 that is       ratio * clip(V / sigma_63)  -- ratio MULTIPLIES leverage,
+  where in the arm a ratio above 1 DIVIDES it. The two are not the same function.
+
+                              mean    median        sd  corr w/ arm
+  arm                       0.0727    0.0720    0.0199       1.0000
+  placebo_k0                0.0718    0.0716    0.0176       0.8164
+  inverse                   0.0727    0.0720    0.0199       1.0000
+
+  max|arm - placebo_k0|  0.0391
+  max|arm - inverse_form| 0.0000   <- 0 would mean the placebo has the ratio upside down
+
+  ratio > 1 on 11.9% of sessions (turbulent bucket more volatile than pooled)
+  On those sessions the arm CUTS leverage and the placebo RAISES it.
+
+  cap binds on the REGIME arm's multiplier on 0.00% of its sessions
+  cap binds inside the placebo's `other` term on 0.00%
+  (K6's frozen 0.00% was measured on M3's multiplier, not on this one.)
+
+==============================================================================
+  A P1 that rotates only the ratio, inside the arm's own functional form
+
+                                         mean      sd      p95     real   pctile
+  ratio rotated INSIDE V/(sigma*ratio)    0.363   0.016    0.391    0.379   81.8%
+  as reported (ratio * clip(V/sigma))    0.359   0.020    0.390    0.379   84.2%
+
+  The reported placebo mean is +0.359; the one built in the arm's
+  own form is +0.363. The unbiasedness check §11 asks for — 'the placebo
+  mean lands on the unconditional book' — reads against M3 on the same dates
+  (+0.364).
+
+==============================================================================
+  The M3 placebo rotates the multiplier itself, with `other = None`:
+
+  rebuilt through the evaluation's own net_excess: mean +0.231, sd 0.119, real +0.359, pctile 86.2%
+  as reported (numpy pipeline):                   mean +0.231, sd 0.119, real +0.359, pctile 86.2%
+
+  written pilotage/mesures_brutes/a4/verif_fuite/placebo_form.json

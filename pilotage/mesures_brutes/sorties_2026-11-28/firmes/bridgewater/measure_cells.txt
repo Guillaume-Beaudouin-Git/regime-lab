@@ -1,0 +1,10 @@
+sessions on the asset sample: 5938  (23.6 years)
+  (growth-, inflation-)        841 sessions   14.2%  ~3.3 years   13 quarters
+  (growth-, inflation+)       1792 sessions   30.2%  ~7.1 years   28 quarters
+  (growth+, inflation-)       1630 sessions   27.5%  ~6.5 years   25 quarters
+  (growth+, inflation+)       1675 sessions   28.2%  ~6.6 years   25 quarters
+
+blocks of independent information = quarters = 91, i.e. 22.8 per cell on average
+  5 walk-forward folds -> 18.2 quarters (4.5 years) per fold, 1187 sessions per fold
+  6 walk-forward folds -> 15.2 quarters (3.8 years) per fold, 989 sessions per fold
+  8 walk-forward folds -> 11.4 quarters (2.8 years) per fold, 742 sessions per fold

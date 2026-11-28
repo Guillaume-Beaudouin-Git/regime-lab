@@ -1,0 +1,24 @@
+SPF surprise panel: 180 quarters, 1981-07 to 2026-04
+  available_at from 1981-11-15 to 2026-08-15
+  growth surprise: mean +5.053 sd 35.481 pts annualised
+  inflation surprise: mean +0.040 sd 1.333 pts
+
+full SPF history: 180 quarters, 44.7 years
+  quadrant transitions 132  ->  2.95 per year
+  median spell 1.0 quarters, max 5 quarters
+  occupancy (g-,i-) (g-,i+) (g+,i-) (g+,i+) = [0.178, 0.211, 0.333, 0.278]
+  cell counts = [32, 38, 60, 50]
+
+asset sample (TIP, 2003-12-05): 91 quarters, 22.5 years
+  quadrant transitions 70  ->  3.11 per year
+  median spell 1.0 quarters, max 3 quarters
+  occupancy (g-,i-) (g-,i+) (g+,i-) (g+,i+) = [0.143, 0.308, 0.275, 0.275]
+  cell counts = [13, 28, 25, 25]
+
+credit sample (2007-12-19): 75 quarters, 18.5 years
+  quadrant transitions 57  ->  3.08 per year
+  median spell 1.0 quarters, max 3 quarters
+  occupancy (g-,i-) (g-,i+) (g+,i-) (g+,i+) = [0.147, 0.267, 0.28, 0.307]
+  cell counts = [11, 20, 21, 23]
+
+persistence on the asset sample: P(same quadrant as last quarter) = 0.220   (independent draws with this occupancy would give 0.266)

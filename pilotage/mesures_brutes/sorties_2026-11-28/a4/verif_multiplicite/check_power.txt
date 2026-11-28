@@ -1,0 +1,75 @@
+A. headline M3 net excess Sharpe +0.3588 on 5,785 sessions = 22.96 years
+
+B. K1 bootstrap interval, stationary block (Politis-Romano), 2000 draws
+    block   IC95 low  IC95 high  P(draw>0.50)  P(draw>0.70)  P(draw<0)
+       21     -0.083      0.807         0.262         0.072      0.060
+       63     -0.059      0.760         0.248         0.052      0.048
+      126     -0.048      0.722         0.235         0.032      0.042
+
+C. smallest standalone Sharpe this sample can resolve against zero, Lo (2002) SE,
+   80% power, alpha 5%:
+   prespec 23.2 y     T = 23.20 y   smallest resolvable SR = 0.638
+   active sample      T = 22.96 y   smallest resolvable SR = 0.642
+   Lo SE at the observed SR 0.359: 0.215
+   distance from observed to the 0.70 gate in SE: 1.58   to the 0.50 line: 0.66
+
+D. the pool V[SR] is estimated on
+   rows 1480, distinct config_hash 758, with a Sharpe 398
+   family x stage of the 57 Sharpes actually pooled:
+family                       stage      
+longhist_calibration         calibration    115
+longhist_calibration_indpro  calibration    113
+jump                         calibration     50
+sparse_jump                  calibration      2
+   pooled existing Sharpes: mean 0.496  sd 0.3051  min -0.526  max 1.558
+   pooled with the 4 own arms: n 402  sd 0.3039  V[SR] 0.09235
+
+E. K5 — what the deflation is actually sensitive to
+   (i) N, holding V[SR] at the value the evaluation uses (0.00222):
+       N =     87   SR0 +0.754   deflated excess -0.395
+       N =     91   SR0 +0.759   deflated excess -0.400
+       N =     93   SR0 +0.761   deflated excess -0.402
+       N =    120   SR0 +0.788   deflated excess -0.429
+       N =    200   SR0 +0.840   deflated excess -0.482
+       N =   1000   SR0 +0.989   deflated excess -0.630
+       N =  10000   SR0 +1.173   deflated excess -0.814
+   (ii) V[SR], holding N at 87:
+       sd[SR] = 0.0460   SR0 +0.114   deflated excess +0.245
+       sd[SR] = 0.0800   SR0 +0.198   deflated excess +0.160
+       sd[SR] = 0.1000   SR0 +0.248   deflated excess +0.111
+       sd[SR] = 0.1447   SR0 +0.359   deflated excess -0.000
+       sd[SR] = 0.1500   SR0 +0.372   deflated excess -0.013
+       sd[SR] = 0.1800   SR0 +0.447   deflated excess -0.088
+       sd[SR] = 0.2000   SR0 +0.496   deflated excess -0.137
+       sd[SR] = 0.2500   SR0 +0.620   deflated excess -0.261
+   breakeven: K5 flips to KILL at sd[SR] = 0.1446 (V[SR] = 0.02092),
+   i.e. 0.48x the dispersion the evaluation imports.
+
+   (iii) V[SR] from the prespec's own D2 table (8 net Sharpes of this book):
+       sd 0.1611   V 0.02594   SR0 +0.400   deflated excess -0.041
+   (iv) V[SR] from this study's own 10 headline arms:
+       sd 0.0638   SR0 +0.158   deflated excess +0.200
+
+F. multiple-testing correction on the reported t-statistics
+   token 'bonferroni'     present in run_m3_evaluation.py: False
+   token 'holm'           present in run_m3_evaluation.py: False
+   token 'benjamini'      present in run_m3_evaluation.py: False
+   token 'fdr'            present in run_m3_evaluation.py: False
+   token 'amtp'           present in run_m3_evaluation.py: False
+   token 'multipletests'  present in run_m3_evaluation.py: False
+   token 'p_adjust'       present in run_m3_evaluation.py: False
+   token 'block_shuffle'  present in run_m3_evaluation.py: False
+   token 'shuffle'        present in run_m3_evaluation.py: False
+   token 'p2'             present in run_m3_evaluation.py: True
+   reported HAC(6) t-statistics and what a Bonferroni over 3 primary tests demands:
+     K1 level         t +1.73   |t| > 2.39 required   fails
+     K3 sizing gap    t +1.86   |t| > 2.39 required   fails
+     K4 regime gap    t +0.97   |t| > 2.39 required   fails
+
+G. K2's size. A 'sign flip' is a fold of opposite sign to the full sample, so with a
+   positive full-sample Sharpe every negative fold is a flip: '>=3 positive AND <2
+   flips' collapses to '>=4 of 5 positive'.
+   P(>=4 of 5 positive | fold Sharpes symmetric about zero) = 0.1875
+   P(>=3 of 5 positive) = 0.5000  (the rule as the report states it)
+
+written pilotage/mesures_brutes/a4/verif_multiplicite/check_power.json

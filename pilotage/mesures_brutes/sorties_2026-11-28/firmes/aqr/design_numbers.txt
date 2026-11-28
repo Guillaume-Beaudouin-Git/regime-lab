@@ -1,0 +1,31 @@
+CALIBRATION against the programme's published reference
+  23.2 years, alpha 0.05, power 0.80 -> 0.638   (programme quotes 0.639)
+  19.9 years, alpha 0.05, power 0.80 -> 0.701   (programme quotes 0.7)
+
+SIDAK over the declared tree
+  n_tests=1  alpha_1=0.050000  z+z_beta=2.8016
+  n_tests=4  alpha_1=0.012741  z+z_beta=3.3325
+  n_tests=5  alpha_1=0.010206  z+z_beta=3.4104
+  n_tests=6  alpha_1=0.008512  z+z_beta=3.4727
+
+SMALLEST RESOLVABLE STANDALONE SHARPE of the timing overlay (n_tests=5)
+  1995-01 -> 2026-07, stored panels, 60m formation      unadjusted 0.533   Sidak-adjusted 0.672
+  1990-01 -> 2026-07, stored panels                     unadjusted 0.490   Sidak-adjusted 0.615
+  1971-04 -> 2026-07, panels extended to NFCI's start   unadjusted 0.391   Sidak-adjusted 0.485
+
+COST: level at which the conditional branch dies
+  delta=0.25 -> incremental gross traded 0.92/yr; equals an MDE of 0.112 at a round trip of 1.22 %
+  delta=0.25 -> incremental gross traded 0.92/yr; equals an MDE of 0.177 at a round trip of 1.92 %
+  delta=0.50 -> incremental gross traded 1.84/yr; equals an MDE of 0.112 at a round trip of 0.61 %
+  delta=0.50 -> incremental gross traded 1.84/yr; equals an MDE of 0.177 at a round trip of 0.96 %
+  equity round trip assumed by the programme: 0.05 % to 0.10 %
+  delta=0.25, cost 0.05 % RT -> drag 0.046 %/yr = 0.0046 of Sharpe at a 10 % vol target
+  delta=0.25, cost 0.10 % RT -> drag 0.092 %/yr = 0.0092 of Sharpe at a 10 % vol target
+  delta=0.25, cost 0.20 % RT -> drag 0.184 %/yr = 0.0184 of Sharpe at a 10 % vol target
+
+EPISODE COUNT, the quantity that actually governs the power
+  A' sparse jump (the refuted object)         0.53/yr x  24.4 y =  13.0 transitions, ~  6.5 complete episodes
+  NFCI 13-week change                         2.42/yr x  36.3 y =  87.8 transitions, ~ 43.9 complete episodes
+  NFCI 13-week change, extended to 1971       2.42/yr x  55.3 y = 133.8 transitions, ~ 66.9 complete episodes
+  NFCI level                                  1.27/yr x  36.6 y =  46.5 transitions, ~ 23.2 complete episodes
+  value spread, +/-0.5 z band                 0.12/yr x  36.0 y =   4.3 transitions, ~  2.2 complete episodes

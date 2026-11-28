@@ -1,0 +1,38 @@
+COUNT OF COMPARISONS ACTUALLY COMPUTED IN ONE RUN OF run_m3_evaluation.py
+   calls to sharpe()                           156
+   of which inside the bootstrap loops           0   (bootstrap draws compute Sharpe inline)
+   Sharpes computed inside the two placebos    800
+   calls to hac_t()                             12
+   calls to minimum_detectable_sharpe_diff       6
+   bootstrap Sharpe evaluations (K1 CI)       2000
+   bootstrap paired evaluations (6 MDEs)     24000
+
+   configurations the deflation counts as trials of this study: 4 (N = 87)
+   configurations the 'conservative' count uses: 8 (N = 91)
+   configurations the run actually built and read a Sharpe on:
+      1. pinned
+      2. M3
+      3. M3 M1-sensitivity
+      4. M3 stored panel
+      5. M3 + regime (blend)
+      6. M3 + regime (replacement)
+      7. M3 + regime (online states)
+      8. M3 + regime (truncated, defective)
+      9. sec.9(k) signal on the whole panel
+     10. sec.9(k) first 21 sessions dropped
+     11. P1 constant-multiplier reference
+     12. P3 matched control for M3
+     13. P3 matched control for the regime arm
+     14. lag integrity: same-session
+     15. lag integrity: one extra session
+     16. pinned x3 (scale-invariance probe)
+   total distinct constructions: 16
+
+WHAT V[SR] DECIDES K5
+   pool                                            n   sd[SR]     SR0   SR-SR0     K5
+   trials.parquet + 4 own (what K5 uses)          61   0.0471   0.117    0.286   PASS
+   prespec §1 D2, 8 net Sharpes of this book       8   0.1611   0.400    0.003   PASS
+   prespec §1 D1+D2, 13 Sharpes of this book      13   0.1561   0.387    0.016   PASS
+   the 16 constructions this run built            15   0.0796   0.197    0.205   PASS
+
+written pilotage/mesures_brutes/a4/verif_multiplicite/check_count.json
