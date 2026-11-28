@@ -31,6 +31,7 @@ historique complet.
 
 > **Vous venez du dossier PDF ?** Vous êtes au bon endroit.
 > - Le dossier lui-même : [`docs/presentation/dossier_regimes.pdf`](docs/presentation/dossier_regimes.pdf).
+> - Ce qui a été corrigé depuis sa remise, phrase par phrase : [`docs/ERRATA.md`](docs/ERRATA.md).
 > - La version exacte du code qui l'accompagne : l'étiquette
 >   [`dossier-2026-09-25`](https://github.com/Guillaume-Beaudouin-Git/regime-lab/tree/dossier-2026-09-25).
 > - Pour **lire** le code, un navigateur suffit : cliquez sur les fichiers cités

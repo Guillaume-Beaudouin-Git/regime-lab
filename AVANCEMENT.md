@@ -396,8 +396,12 @@ constat a été vérifié contre le code, les sorties commitées ou le registre 
   calculée à travers les changements de base de l'indice ; les rendements Ken French sont
   reportés sur les 27 dernières séances ; la référence de drawdown de
   `run_evaluation.py` est aveugle sur sa première année.
-- **Non touché** : les textes du dossier et des deux présentations, qui portent
-  plusieurs de ces phrases et le 0,61. C'est une décision de Guillaume.
+- **Le dossier, les deux présentations et les decks restent tels que remis** (décision de
+  Guillaume, 28/11). Ce qui a été corrigé depuis est listé, avec les numéros de page,
+  dans `docs/ERRATA.md`. Les verdicts trop forts des chantiers et de la barrière sont
+  alignés sur la règle de puissance par une note datée qui garde l'ancien mot. Les
+  pages du dépôt ne donnent plus le Sharpe de chaque stratégie privée, seulement leur
+  agrégat.
 
 ### Le 24 septembre : les cinq pistes du conseiller, lancées en parallèle
 

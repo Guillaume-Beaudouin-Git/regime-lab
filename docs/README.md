@@ -18,4 +18,5 @@ Forty-odd files live here. Four of them carry the study; the rest is the record.
 - [`COMMIT_MAP.md`](COMMIT_MAP.md) — commit identifiers before and after the history rewrite of 29 October 2026. Read any identifier cited in a locked document through it.
 - [`artifacts/`](artifacts/) — raw outputs every number in a results file points to.
 - [`presentation/`](presentation/) — the course deliverable (French).
+- [`ERRATA.md`](ERRATA.md) — what has been corrected since the deliverable was handed in, passage by passage with page numbers (French). The handed-in documents themselves are left as they were.
 - [`DATA_NOTES.md`](DATA_NOTES.md), [`FEATURE_NOTES.md`](FEATURE_NOTES.md), [`CALIBRATION_NOTES.md`](CALIBRATION_NOTES.md) — working notes.
