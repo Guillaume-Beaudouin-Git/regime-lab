@@ -2,8 +2,8 @@
 
 `docs/PRESPEC_AHL.md`, locked at `6a3e41b` (`92e4e9e` before the history rewrite of
 2026-10-29, `docs/COMMIT_MAP.md`). This is level D of the tree, the closure §14 asks for.
-It is written with one reading still owed, A1 on the headline leg, and says so wherever
-that reading would change a sentence.
+It was first written on 2026-11-28 with one reading still owed, A1 on the headline leg.
+That reading was ordered and made the same day; the sentences it changes are marked.
 
 **The tree asked** whether a change-point state built on a latent that is *not*
 volatility (the directional efficiency of prices, ER63), changing state several times a
@@ -19,7 +19,7 @@ costs, of a device the lock had already voided, and says nothing about the mecha
 
 | level | test | what happened | what it establishes |
 |---|---|---|---|
-| **A1** | panel: does the state shift the hit rate of the fast signal against the slow one? | **read on the sensitivity leg F′ = (63, 5)**: Δ = −0.068 points against a threshold of 2.12, wrong sign. **Not read on the headline leg F = (126, 10)**; its threshold is measured at 1.59 points and the question is decidable | on F′, a resolved negative: the instrument sees 2.12 points and the effect is 3% of that, wrong-signed. On the leg the lock names, nothing yet |
+| **A1** | panel: does the state shift the hit rate of the fast signal against the slow one? | **read on both legs.** Headline leg F = (126, 10), 2026-11-28: Δ = **−0.191 points** against a threshold of 1.59, wrong sign. Sensitivity leg F′ = (63, 5), 2026-09-22: Δ = −0.068 against 2.12, wrong sign | a resolved negative on the leg the lock names and on its sensitivity: the instrument sees 1.6 to 2.1 points and the effect is a tenth of that or less, wrong-signed |
 | A2 | portfolio, speed switch | not built: A1 fell on the leg that was read, and §9 lists A2 as reported, never decisive | nothing |
 | **B1** | does a correlation break predict the book's volatility miss? | **undecidable, not read**: the threshold is 49.6% of the mean miss against a limit of 25% written beforehand | nothing about the effect. The book-level test cannot see it |
 | B2 | portfolio, reset covariance | not built | nothing |
@@ -39,15 +39,18 @@ Documents: `RESULTS_AHL_LEVEL_A.md`, `RESULTS_AHL_LEVEL_B.md`, `RESULTS_AHL_LEVE
    against 13 in 24 for the programme's classifier; the level-C device is gross-neutral
    by construction, though its β on the base is 0.572, which KX counts as a change of
    exposure; the object is a library and not one book. But a
-   qualifier only "drops off" where a test with power said no, and that happened once:
-   A1, on F′. The honest sentence is narrower than §14 hoped:
+   qualifier only "drops off" where a test with power said no, and that happened at one
+   level: A1, now on both legs. The honest sentence is narrower than §14 hoped:
 
    > On 46 instruments over 2007-2026, a change-point state on path efficiency does not
-   > move the relative accuracy of a (63, 5) trend signal against a (252, 21) one: the
-   > test resolves 2.12 points and reads −0.068. The same question on the (126, 10) leg
-   > the pre-registration names is decidable and unread. The two other mechanisms the
-   > tree proposed could not be tested on this sample: one is undecidable at book level,
-   > and the other is a device the lock's own rules void.
+   > move the relative accuracy of a faster trend signal against a (252, 21) one. On the
+   > (126, 10) leg the pre-registration names, the test resolves 1.59 points and reads
+   > −0.191; on (63, 5), it resolves 2.12 and reads −0.068. Both have the wrong sign. The
+   > two other mechanisms the tree proposed could not be tested on this sample: one is
+   > undecidable at book level, and the other is a device the lock's own rules void.
+
+   *(Rewritten after the headline reading of 2026-11-28. The first version said the
+   headline leg was "decidable and unread".)*
 
 2. *"`EXTENSIONS.md` §1 gets the measured cause of its own failure."* **Yes**, from §1
    of the lock: the correlation *level* that device used is +0.594 / +0.633 correlated
@@ -62,13 +65,12 @@ Documents: `RESULTS_AHL_LEVEL_A.md`, `RESULTS_AHL_LEVEL_B.md`, `RESULTS_AHL_LEVE
    line before it earns anything. The line is the locked 0.331; measured against the
    pair's own resolution it would sit near 4.2 bp, above what the device pays.
 
-4. *"A signal-level denominator of 138 audited legs."* **No: 92.** The panel that was
-   read holds the slow leg and F′ on 46 instruments. The 46 legs of F enter only if the
-   headline A1 is read.
+4. *"A signal-level denominator of 138 audited legs."* **Yes, since 2026-11-28**: the
+   slow leg, F′ and F on 46 instruments. Before the headline reading it was 92.
 
 5. *"The methodological result that a panel test with ~50× the effective sample still
-   sees nothing — meaning the effect is absent, not hidden."* **Yes for A1 on F′, and
-   only there.** That is the tree's one real finding, and it is a finding about method
+   sees nothing — meaning the effect is absent, not hidden."* **Yes for A1, on both
+   legs, and only there.** That is the tree's one real finding, and it is a finding about method
    as much as about markets: the same sample that cannot resolve 0.33 of portfolio
    Sharpe resolves 2 points of hit rate. It must not be stretched over levels B and C.
    B1 is undecidable, **which is not a failure**. C1 resolves 0.865 of Sharpe, so
@@ -99,8 +101,8 @@ what it identifies a trend regime.
   lock was committed.
 - **Its gate had no code.** The sixth published figure of the programme without its
   script, and the first inside a locked tree.
-- **A1 was read on the leg the lock had discarded.** The code fixed (63, 5) while §4
-  named (126, 10).
+- **A1 was first read on the leg the lock had discarded.** The code fixed (63, 5) while
+  §4 named (126, 10). The headline reading came two months later, on a written order.
 - **Its exposure rules were written for one level and applied to three.** KX cannot
   be met by a device that replaces the leg; P-E and daily volatility targeting pull
   apart for a demeaned leg, and this construction kept the first exactly and gave up
@@ -112,10 +114,11 @@ what it identifies a trend regime.
 
 ## Accounting
 
-Six primaries were declared (§11). Read: A1 (on the wrong leg, logged with
-`fast=[63, 5]` and annotated), C0 (first by uncommitted code and never logged; now
-logged from committed code), C1. Not read: B1, undecidable. Not built: A2, B2. The
-register holds four rows for the tree, in families `ahl_level_a` and `ahl_level_c`.
+Six primaries were declared (§11). Read: A1 (first on the wrong leg, logged with
+`fast=[63, 5]` and annotated, then on the headline leg, logged with `fast=[126, 10]`
+and the text of the order), C0 (first by uncommitted code and never logged; now logged
+from committed code), C1. Not read: B1, undecidable. Not built: A2, B2. The register
+holds five rows for the tree, in families `ahl_level_a` and `ahl_level_c`.
 Holm over the six rejects nothing in the stated direction: the gate reads positive at
 t 0.84 and nothing else is positive. In the opposite direction C1 does reject: its
 daily difference has a HAC t of −3.63 against the tree-corrected 2.638. That is a net
@@ -126,12 +129,10 @@ agent of another model, with its own implementation; every figure matches.
 
 ## What stays open
 
-- **A1 on the headline leg (126, 10).** Instrument and criterion committed, threshold
-  1.59 points, nothing read (`scripts/run_ahl_level_a_headline.py`,
-  `docs/artifacts/ahl/a1_headline_instrument.txt`). Reading it is one trial and it is
-  Guillaume's decision. If it is read and falls, sentence 1 above loses its last
-  reservation and line 4 becomes 138. If it survives, this closure is wrong about
-  level A and says so here.
+- ~~A1 on the headline leg (126, 10).~~ **Read on 2026-11-28, on Guillaume's written
+  order, and refuted on the sign**: Δ = −0.191 points for a threshold of 1.59
+  (`docs/artifacts/ahl/a1_headline_reading.txt`, `RESULTS_AHL_LEVEL_A.md`). Nothing of
+  the pre-registered tree is owed any more.
 - The panel version of B (do pairwise covariance forecasts fail after a break, across
   378 pairs) would have power. It was not pre-registered; it is a new study and is not
   opened here.

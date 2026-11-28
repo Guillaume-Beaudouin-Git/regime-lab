@@ -267,7 +267,7 @@ logged, and C1.
 ## Where the tree goes
 
 Nowhere further. `docs/RESULTS_AHL.md` is the closure, and it says what the tree
-does and does not establish, level by level. One reading is still owed: A1 on the
-headline leg (126, 10), whose instrument and criterion are committed
-(`scripts/run_ahl_level_a_headline.py`, threshold 1.59 points) and which is
-Guillaume's to order.
+does and does not establish, level by level. The one reading that was still owed when
+this document was written, A1 on the headline leg (126, 10), was ordered and made on
+2026-11-28: −0.191 points for a threshold of 1.59, wrong sign
+(`RESULTS_AHL_LEVEL_A.md`).

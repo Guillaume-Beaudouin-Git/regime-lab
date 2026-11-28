@@ -3,6 +3,11 @@
 `docs/PRESPEC_AHL.md`, locked 2026-09-23 before any statistic of the tree existed.
 A1 spent one trial; the register now holds 84 distinct configurations.
 
+> **Update, 2026-11-28.** The headline leg has now been read: see the last section,
+> "The headline leg (126, 10)". Two statements of the line above are also corrected
+> elsewhere: the lock is of 2026-09-22, and the gate C0 was read twelve minutes before
+> it was committed (`docs/PROTOCOL_FREEZE.md`). A1 was not.
+
 ```bash
 .venv/bin/python scripts/run_ahl_level_a.py          # the instrument, reads nothing
 .venv/bin/python scripts/run_ahl_level_a.py --read   # A1, a trial
@@ -99,3 +104,38 @@ nor the 23-session episode length bears on it.
 B1 is a **variance** claim — does a correlation break predict a rise in the gap between
 the book's predicted and realised volatility — and variance is the one channel where this
 programme already holds positive evidence.
+
+## The headline leg (126, 10), read on 2026-11-28
+
+```bash
+.venv/bin/python scripts/run_ahl_level_a_headline.py          # the instrument
+.venv/bin/python scripts/run_ahl_level_a_headline.py --read --order "<text>"   # refused a second time
+```
+
+The reading this document said was owed. Its instrument and criterion were committed
+before its threshold was measured (`897f040`), the threshold was measured without
+reading the statistic (`7757e1a`: 1.59 points, under the 4.5-point decidability
+criterion), and the reading was made once, on Guillaume's written order, which is stored
+with the trial. Output: `docs/artifacts/ahl/a1_headline_reading.txt`. (The stored text
+dates the order 16:58; it arrived at 16:48:56. The entry is left as written.)
+
+**A1 is refuted on the headline leg, on the sign.** Δ = **−0.191 points** of hit rate
+against a tree-corrected threshold of **1.587**, and the stated direction was positive.
+The reading sits at the 30.5th percentile of the rotation null.
+
+| | fast **F** (126, 10) — the headline | slow S (252, 21) | F − S |
+|---|---|---|---|
+| consolidating, 2,607 sessions | 49.554% | 49.805% | **−0.251%** |
+| trending, 2,362 sessions | 49.387% | 49.447% | **−0.061%** |
+
+The same picture as on the sensitivity leg, a little sharper. The slow signal beats the
+fast one in both states. Where the thesis wants the fast signal to gain, in
+consolidation, it loses the most. Δ is 12% of what the instrument resolves, with the
+wrong sign.
+
+What changes: the refutation of A1 no longer rests on the leg §6 had discarded on cost.
+It holds on the leg the lock names. `RESULTS_AHL.md` is updated accordingly: the
+closure's main sentence loses its reservation and the audited legs are 138.
+
+What does not change: this is still one level of three. B1 is undecidable and C1 is a
+device the lock voids.

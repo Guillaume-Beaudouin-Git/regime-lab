@@ -352,9 +352,15 @@ moins chère (1,5 j), mais ses données sont dans le dépôt privé voisin : Gui
   Sharpe. C1 a été lu une fois, comme le §9 le demande : −0,825 de Sharpe net. Critère
   commité avant le chiffre, instrument relu par un agent indépendant avant sa première
   exécution, deux essais journalisés (C0, C1).
-- **Reste due : la lecture d'A1 sur la jambe principale (126,10).** L'instrument et le
-  critère sont commités (`scripts/run_ahl_level_a_headline.py`), le seuil mesuré vaut
-  1,59 point, la question est décidable, rien n'est lu. C'est un essai et une décision
-  de Guillaume ; le script refuse `--read` sans le texte de son ordre.
+- **A1 lu sur la jambe principale (126,10) le 28/11, sur l'ordre écrit de Guillaume :
+  réfuté sur le signe**, Δ −0,191 point pour un seuil de 1,59 mesuré avant lecture
+  (`docs/RESULTS_AHL_LEVEL_A.md`, dernière section). Plus rien de l'arbre n'est dû.
+- **Deux lectures adverses de tout le dépôt le 28/11** : aucune fuite, tous les chiffres
+  de tête se reproduisent, mais les deux résultats « positifs » de l'étude principale
+  dépendent de leur adversaire (`docs/RESULTS_AUDIT_BASELINES.md`), et plusieurs
+  affirmations des documents étaient fausses ou invérifiables (lignes du 28/11 de
+  `docs/PROTOCOL_FREEZE.md`). Défauts déclarés et non corrigés : production industrielle,
+  données Ken French, référence de drawdown. Voir `AVANCEMENT.md`, « Le 28 novembre,
+  suite ».
 - **`pilotage/mesures_brutes/` est dans git**, chemins absolus et privés retirés ; les
   données d'entrée sont dans `data/raw/plans/`. Voir son `README.md` et `RELANCE.md`.

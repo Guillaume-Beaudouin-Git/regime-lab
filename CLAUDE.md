@@ -19,8 +19,8 @@ fichier ne garde que ce que le dépôt ne dit pas de lui-même.
   nettoyé de ses signatures le 29/10 : les trailers « Co-Authored-By: Claude » en ont été retirés et `origin/main`
   a été force-poussé (voir la fin d'`AVANCEMENT.md` pour réaligner un clone).
   Il reste 35 commits publiés (du 08/09 au 21/09) qui portent une ligne `Claude-Session` : la réécriture du 29/10
-  n'a retiré que les `Co-Authored-By`. Guillaume a écrit le 28/11 « On supprime tout les "Claude-Session" » ; pour
-  l'historique déjà publié, la réécriture est une décision à part, qu'il n'a pas encore prise.
+  n'a retiré que les `Co-Authored-By`. Guillaume a écrit le 28/11 « On supprime tout les "Claude-Session" » pour
+  les nouveaux commits, et, pour l'historique déjà publié, « on garde tel quel » : pas de réécriture.
 
 ## Deux sessions en parallèle
 
@@ -59,11 +59,9 @@ Les priorités sont dans `AVANCEMENT.md` §4 et §5, et c'est Guillaume qui les 
 - L'arbre AHL est fermé depuis le 28/11 (`docs/RESULTS_AHL.md`, niveau C dans `docs/RESULTS_AHL_LEVEL_C.md`). Le
   pré-enregistrement verrouillé est `docs/PRESPEC_AHL.md` (commit `6a3e41b`, `92e4e9e` avant la réécriture du
   29/10) ; ne le modifie pas. C1 a été lu une fois et `scripts/run_ahl_level_c.py` refuse toute seconde lecture.
-- Un point à ne pas trancher seul. A1 a été lu sur la jambe (63,5), alors que le §4 verrouillé désigne (126,10)
-  comme jambe principale : la lecture principale reste due. Son instrument et son critère sont commités
-  (`scripts/run_ahl_level_a_headline.py`), son seuil est mesuré (1,59 point, décidable), rien n'est lu. C'est un
-  essai et une décision sur l'arbre : le script refuse `--read` sans `--order "<texte de l'ordre de Guillaume>"`.
-  Si elle est lue, `docs/RESULTS_AHL.md` dit quelles phrases changent.
+- A1 d'AHL a été lu sur la jambe principale (126,10) le 28/11, sur l'ordre écrit de Guillaume : réfuté sur le
+  signe (Δ −0,191 point pour un seuil de 1,59). `scripts/run_ahl_level_a_headline.py` refuse toute seconde
+  lecture. Plus rien de l'arbre AHL n'est dû.
 - `pilotage/mesures_brutes/` est versionné depuis le 28/11, sans chemin absolu ni privé. Quatre de ses scripts
   lisent des données du dépôt privé voisin par une variable d'environnement et ne se relancent pas d'ici.
 
@@ -91,8 +89,8 @@ citer.
 - 54 essais (couplages, bascules refuge sur neuf stratégies, budget de risque) ont été pré-enregistrés dans le dépôt
   privé voisin : dis-le chaque fois que tu écris « critère écrit avant la lecture » à leur sujet. Le registre
   d'essais est un minorant : dix scripts et les deux chantiers n'y écrivent pas.
-- L'arbre AHL ne contient qu'un négatif résolu : A1, sur la jambe de sensibilité (63,5), Δ −0,068 point pour un
-  seuil de 2,12. Ne dis pas « A1 réfuté » sans la jambe. C1 est mort sur les coûts et nul par KX, deux verdicts
+- L'arbre AHL ne contient qu'un négatif résolu : A1, sur ses deux jambes (Δ −0,191 point pour un seuil de 1,59 sur
+  (126,10) ; −0,068 pour 2,12 sur (63,5)). B1 est indécidable. C1 est mort sur les coûts et nul par KX, deux verdicts
   fixés avant sa lecture (−0,825 de Sharpe net sous un seuil de 0,865) : cela ne dit pas que « l'effet est absent ».
   La porte C0 vaut +0,253 de Sharpe brut (t 0,84), jamais +0,067 : ce chiffre du 22/09 n'avait pas de code.
 - Le livre de 9 stratégies à 1,52 de Sharpe brut (2005-2026) n'est pas un résultat de régime, et c'est un plafond :

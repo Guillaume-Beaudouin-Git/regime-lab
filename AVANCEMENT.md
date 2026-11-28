@@ -105,13 +105,13 @@ pré-enregistrements ne changent pas.
 | Réplication Shu (2024) | partielle, une ligne retirée | `docs/REPLICATION_SHU2024.md` |
 | Barrière propfirm | nul sur les nuls | `docs/RESULTS_BARRIER.md`, `NOTE_BARRIER_FR.md` |
 | Véhicule de tendance, 46 instruments | **KILL** : Sharpe net en excess +0,359 | `docs/RESULTS_TREND_VEHICLE.md` |
-| AHL niveau A — sélection de vitesse | **réfuté sur le signe**, Δ −0,068 contre un seuil de 2,12, **sur la jambe de sensibilité (63,5)** ; la jambe principale (126,10) n'est pas lue (seuil mesuré 1,59 point, décidable) | `docs/RESULTS_AHL_LEVEL_A.md` |
+| AHL niveau A — sélection de vitesse | **réfuté sur le signe, sur les deux jambes** : jambe principale (126,10), Δ −0,191 point pour un seuil de 1,59 (lue le 28/11) ; jambe de sensibilité (63,5), Δ −0,068 pour 2,12 (lue le 22/09) | `docs/RESULTS_AHL_LEVEL_A.md` |
 | AHL niveau B — rupture de corrélation | **indécidable**, non lu, aucun essai dépensé (22/09 au soir) | `docs/RESULTS_AHL_LEVEL_B.md` |
 | AHL niveau C — retournement en consolidation | porte C0 **passée à la lettre** (+0,253 brut, t 0,84) ; C1 **mort sur les coûts et nul par KX** avant lecture, lu une fois : −0,825 de Sharpe net sous un seuil de 0,865 (28/11) | `docs/RESULTS_AHL_LEVEL_C.md` |
-| AHL — fermeture de l'arbre | **fermé sans résultat positif** : un négatif résolu (A1 sur la jambe de sensibilité), un indécidable, un dispositif que le verrou annule | `docs/RESULTS_AHL.md` |
+| AHL — fermeture de l'arbre | **fermé sans résultat positif** : un négatif résolu (A1, sur les deux jambes), un indécidable, un dispositif que le verrou annule | `docs/RESULTS_AHL.md` |
 
 Les 12 points d'hygiène sont faits. `ruff` est propre, et le registre d'essais compte
-760 configurations distinctes pour 1 482 lignes au 28/11 (`data/trials.parquet` ; il en
+761 configurations distinctes pour 1 483 lignes au 28/11 (`data/trials.parquet` ; il en
 comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrations).
 
 ### Les chantiers dérivés — `chantiers/`
@@ -339,12 +339,15 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
     0,331 insuffisant. Lu une fois, comme le §9 le demande : **−0,825 de Sharpe net**,
     aucun pli positif sur cinq. Deux essais journalisés (C0 et C1).
   - **Ce que la fermeture écrit, et ce qu'elle n'écrit pas.** L'arbre contient un seul
-    négatif résolu : A1 sur la jambe (63,5). B1 est indécidable, ce qui n'est pas un
+    négatif résolu : A1, désormais sur ses deux jambes. B1 est indécidable, ce qui n'est pas un
     échec ; C1 est un test qui ne peut pas voir un effet ordinaire. La phrase « l'effet
-    est absent » ne vaut donc que pour A1 sur cette jambe.
-- **La lecture d'A1 sur la jambe principale (126,10) reste due.** Son instrument et son
-  critère sont commités (`scripts/run_ahl_level_a_headline.py`) et son seuil est mesuré :
-  1,59 point, décidable. Rien n'est lu. C'est un essai et une décision de Guillaume.
+    est absent » ne vaut donc que pour A1.
+- **A1 a été lu sur la jambe principale (126,10) le 28/11, sur l'ordre écrit de
+  Guillaume, et il est réfuté sur le signe** : Δ −0,191 point de taux de réussite pour un
+  seuil de 1,59 mesuré avant lecture. Le signal lent bat le rapide dans les deux états,
+  de 0,25 point en consolidation et de 0,06 en tendance. Un essai, journalisé avec le
+  texte de l'ordre (`docs/artifacts/ahl/a1_headline_reading.txt`). Plus rien de l'arbre
+  pré-enregistré n'est dû.
 - **`pilotage/mesures_brutes/` est dans git** : 89 fichiers, chemins absolus et privés
   retirés, données d'entrée déplacées dans `data/raw/plans/`. 42 scripts sur 42 se
   relancent sans erreur ; le détail de ce qui se reproduit à l'identique est dans
@@ -508,7 +511,7 @@ Toutes les données macro sont stockées en **point-in-time** : chaque ligne por
 | `trend_universe_m1.parquet` | le même, avec 8 devises recalées d'une séance — **panneau de référence** | `apply_m1_realignment.py` | idem |
 | `trend_universe_m1_verified.parquet` | sensibilité : 3 devises recalées seulement | idem | idem |
 | `shu_*.parquet` | S&P 500 depuis 1970 (données Shiller) pour la réplication Shu | `replicate_shu2024.py` | 1970 → 2026-09-09 |
-| `../trials.parquet` | **le registre d'essais** : 1 482 lignes, 760 configurations au 28/11 | chaque script de décision | — |
+| `../trials.parquet` | **le registre d'essais** : 1 483 lignes, 761 configurations au 28/11 | chaque script de décision | — |
 
 Échantillon de référence de toutes les études sur le livre de tendance : **2003-07-17 →
 2026-09-10, 6 039 séances**. C'est la première séance où au moins 30 instruments ont 252
@@ -571,7 +574,7 @@ critère de fin.
 | ~~1~~ | **FAIT le 25/09 : oral, deck de 14 diapositives et dossier `docs/presentation/dossier_regimes.pdf`.** Ancien énoncé : **Construire la présentation de 10 minutes**, au format entreprise, en 8 à 10 diapositives. Le fil : la question → la méthode (données point-in-time, critère écrit avant le chiffre) → ce qui marche (classifieur à 93,2 %, qui prédit la variance et pas la direction) → ce que ça implique (un outil de dimensionnement, pas de timing ; 13 changements d'état en 25 ans) → ce qu'on a testé sans succès (7 dispositifs, 4 hypothèses) → la suite, vers des stratégies dépendantes du régime. Trois figures : **(a)** R² sur la volatilité contre R² sur les rendements, un point par famille ; **(b)** la frise des 13 transitions ; **(c)** les dispositifs face à la règle d'une ligne | 1-2 j | `data/cache/*` et `docs/RESULTS_*.md`, déjà calculés | les diapositives et un texte oral de 10 minutes, répétés une fois |
 | ~~2~~ | ~~**Plan Two Sigma**~~ **FAIT et FERMÉ le 23/09** : A FAIL, B sous-puissant, C non montré (`docs/RESULTS_TWOSIGMA.md`). Ce qui suit est l'ancien énoncé : ~~descendre l'arbre A → B → C** (le verrou est commité).~~ C'est la piste la plus proche de l'objectif de fond : le régime choisit entre dix signaux. Le verrou impose d'abord d'écrire et de commiter **les trois instruments** (A, B, C), leurs seuils et les empreintes des données (§13.1). Ensuite viennent les lectures dans l'ordre A, B, C, **quel que soit le résultat de chacune** ; chaque lecture compte comme un essai. Le verdict alimente la dernière diapositive | ~2 j pour les instruments, puis quelques heures par lecture | `industry_49`, `factors_5`, `features` (§3.1) | verdicts écrits dans `docs/RESULTS_TWOSIGMA*.md` |
 | ~~3~~ | ~~Fermer l'arbre AHL~~ **FAIT le 28/11** : porte C0 recalculée, C1 mort sur les coûts et nul par KX, lu une fois, fermeture écrite (`docs/RESULTS_AHL_LEVEL_C.md`, `docs/RESULTS_AHL.md`) | — | — | — |
-| **3 bis** | **Décider de la lecture d'A1 sur la jambe principale (126,10)** : instrument et critère commités, seuil 1,59 point, décidable, rien lu. Une commande, un essai : `.venv/bin/python scripts/run_ahl_level_a_headline.py --read --order "<texte de l'ordre>"` | 10 min de calcul | `trend_universe_m1.parquet` | Guillaume ordonne la lecture, ou écrit qu'elle reste due |
+| ~~3 bis~~ | ~~Décider de la lecture d'A1 sur la jambe principale (126,10)~~ **FAIT le 28/11** : lue sur ordre écrit, réfutée sur le signe (Δ −0,191 point pour un seuil de 1,59) | — | — | — |
 | ~~4~~ | ~~Nettoyer et commiter `pilotage/mesures_brutes/`~~ **FAIT le 28/11** : scripts dans git, données dans `data/raw/plans/`, relance dans `pilotage/mesures_brutes/RELANCE.md` | — | — | — |
 | 5 | **Plan Bridgewater** : le régime dans la construction du portefeuille, l'autre axe jamais testé (8,5 j). Porte G0 de Rentec (1,5 j, Guillaume seul, données privées) | plusieurs jours | §3.4 | — |
 | 6 | Les notes écrites sur H3 et sur la dispersion **ne sont plus prioritaires** sans mémoire. Elles restent utiles comme diapositives de réserve | ½ j | aucune | — |
