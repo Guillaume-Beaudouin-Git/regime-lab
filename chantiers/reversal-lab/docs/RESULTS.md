@@ -11,6 +11,8 @@
 > - "Arbitraged away" and "mechanical kill" say more than was measured. One formation
 >   period was measured, on six years of the current decade, and no interval is given for
 >   a Sharpe of −0.2 on that span. "Gone" is a description of the point estimate.
+> - **Verdict aligned on the power rule, same day:** the premium is **NOT SHOWN since
+>   2020**. The title and the classification "mechanical kill" below are kept as written.
 
 Measured on Ken French's CRSP-universe portfolios, which include every company
 that later delisted. That matters more here than in almost any other study: the

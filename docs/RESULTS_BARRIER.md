@@ -193,6 +193,14 @@ this can be checked.
 **NULL on the nulls, UNDERPOWERED on the magnitude — both, and not one standing
 in for the other.**
 
+> **Verdict aligned on the power rule, 2026-11-28.** The line above is kept. What goes
+> beyond it elsewhere in this document does not stand: the section "Why it is a
+> non-effect and not merely an underpowered one" and the sentence that calls the result
+> an absence. The 95% interval is [−3.5, +5.0] points and the effect is far below what
+> the sample resolves: by the programme's rule the verdict is **UNDERPOWERED**, and an
+> absence is not shown. The 89% quoted in this document is the share of 90-session
+> windows that contain no change of state, not a share of failing accounts.
+
 Fifth independent arrival, and the last the programme had in reserve. The
 classifier measured it directly; the Shu et al. (2024) replication found it; the
 Carver attenuator found it; T1, T3 and T5 found it; and the barrier geometry — the

@@ -48,8 +48,10 @@ pour tests multiples ?
    réestimations semestrielles l'y replacent (1/10/2009, 1/10/2020, 1/4/2021 : 153 des
    1 013 jours de stress). Le chiffre qui explique tout : l'état change
    **13 fois en 6 377 séances**, soit treize décisions en 24 ans.
-4. **Quatre hypothèses dérivées ont été falsifiées** : H1, H2, H3 et la prime de
-   retournement.
+4. **Aucune des quatre hypothèses dérivées n'est soutenue** : H1, H2, H3 et la prime de
+   retournement. Leurs documents disent « falsifiées ». Alignés le 28/11 sur la règle de
+   puissance : H1 est falsifiée (Sharpe net −0,38) ; H2 est sous-puissante sur ses neuf
+   cellules ; H3 et la prime de retournement depuis 2020 ne sont pas montrées.
 
 **Le livrable du cours.** C'est un projet de cours de M2, **pas un mémoire**. Il se
 conclut par une **présentation d'une dizaine de minutes** des résultats, au format d'une
@@ -101,9 +103,9 @@ pré-enregistrements ne changent pas.
 | Couche 2 — il sépare la variance, et seulement elle | ✅ +3,93 pts R² vol, t −3,40 | `docs/RESULTS_FINAL.md` |
 | Couche 3 — règle de timing contre règle de taille | ❌ aucune règle ne bat le témoin d'une ligne | `docs/RESULTS_FINAL.md`, `RESULTS_T2.md` |
 | Contrôles T1, T3, T5, les cinq plis | publiés, ils affaiblissent l'étude | `docs/RESULTS_FALSIFICATION.md`, `RESULTS_FOLDS.md` |
-| Décomposition de la valeur | le ciblage de vol vaut +0,44 %, le régime −0,04 % | `docs/RESULTS_DECOMPOSITION.md` |
+| Décomposition de la valeur | le ciblage de vol vaut +0,44 %, le régime −0,04 % (estimations ponctuelles, sans incertitude mesurée : **non montré**, aligné le 28/11) | `docs/RESULTS_DECOMPOSITION.md` |
 | Réplication Shu (2024) | partielle, une ligne retirée | `docs/REPLICATION_SHU2024.md` |
-| Barrière propfirm | nul sur les nuls | `docs/RESULTS_BARRIER.md`, `NOTE_BARRIER_FR.md` |
+| Barrière propfirm | nul sur les nuls ; **sous-puissant** sur l'ampleur (aligné le 28/11 : une absence n'est pas montrée) | `docs/RESULTS_BARRIER.md`, `NOTE_BARRIER_FR.md` |
 | Véhicule de tendance, 46 instruments | **KILL** : Sharpe net en excess +0,359 | `docs/RESULTS_TREND_VEHICLE.md` |
 | AHL niveau A — sélection de vitesse | **réfuté par KA1 sur les deux jambes (écart négatif et très sous le seuil : l'instrument ne voit rien)** : jambe principale (126,10), Δ −0,191 point pour un seuil de 1,59 (lue le 28/11) ; jambe de sensibilité (63,5), Δ −0,068 pour 2,12 (lue le 22/09) | `docs/RESULTS_AHL_LEVEL_A.md` |
 | AHL niveau B — rupture de corrélation | **indécidable**, non lu, aucun essai dépensé (22/09 au soir) | `docs/RESULTS_AHL_LEVEL_B.md` |
@@ -119,9 +121,9 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
 | chantier | question | verdict | document |
 |---|---|---|---|
 | `macro-momentum` H1 | le momentum macro absolu prédit-il la direction ? | falsifiée, Sharpe −0,38 | `chantiers/macro-momentum/docs/RESULTS_H1.md` |
-| `macro-momentum` H2 | le transversal entre 19 pays ? | falsifiée, 0 cellule sur 9 ; la dispersion des taux courts de la zone euro est **nulle depuis mars 1999** | `RESULTS_H2.md`, `RESULT_DISPERSION.md`, `NOTE_DISPERSION_FR.md` |
-| `macro-momentum` H3 | les surprises macro, à la Dedale ? | falsifiée, le placebo bat le signal | `RESULTS_H3.md` |
-| `reversal-lab` | le retour à la moyenne court terme est-il exploitable ? | prime passée de 3,64 de Sharpe (années 90) à −0,18 (depuis 2020) | `chantiers/reversal-lab/docs/RESULTS.md` |
+| `macro-momentum` H2 | le transversal entre 19 pays ? | « falsifiée », 0 cellule sur 9 ; aligné le 28/11 : **sous-puissante sur les neuf cellules**. La dispersion du taux interbancaire à 3 mois de la zone euro est nulle depuis mars 1999, par construction de ce taux | `RESULTS_H2.md`, `RESULT_DISPERSION.md`, `NOTE_DISPERSION_FR.md` |
+| `macro-momentum` H3 | les surprises macro, à la Dedale ? | « falsifiée » ; aligné le 28/11 : **non montrée**, le MDE et la porte de coût pré-enregistrés n'ayant pas été rapportés | `RESULTS_H3.md` |
+| `reversal-lab` | le retour à la moyenne court terme est-il exploitable ? | prime passée de 3,64 de Sharpe (années 90) à −0,18 (depuis 2020) ; 3,55 et −0,21 sur les vraies dates ; aligné le 28/11 : **non montrée depuis 2020**, étude descriptive | `chantiers/reversal-lab/docs/RESULTS.md` |
 
 ### Le 22 septembre au soir
 

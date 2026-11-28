@@ -1,5 +1,16 @@
 # Hypothesis 2 — falsified, and the raw material is measurably gone
 
+> **Verdict aligned on the power rule, 2026-11-28.** The title's "falsified" and the
+> classification "mechanical kill, closed" below are the labels of September and are kept
+> as written. By the programme's own rule, that a gap below its minimum detectable effect
+> is UNDERPOWERED and never a verdict, hypothesis 2 is **UNDERPOWERED in all nine cells**:
+> the minimum detectable information coefficient per cell is 0.032 to 0.098 (median
+> 0.064), against a largest observed |IC| of 0.028 (`RESULT_DISPERSION.md`, where that
+> MDE was computed after the cells were read, not before). What the post-1999 argument
+> does establish is narrower than "the raw material is gone": the 3-month interbank rate
+> the code used has no dispersion inside the euro area, which is true by construction of
+> that rate (correction of 2026-11-28 in `RESULT_DISPERSION.md`).
+
 Cross-country macro momentum on market-based state variables, nineteen
 sovereigns, monthly, 1990 to 2026. Nine theme-by-asset-class cells tested
 separately **before** any book was assembled, which is the discipline hypothesis

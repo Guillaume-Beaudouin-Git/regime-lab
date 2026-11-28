@@ -1,5 +1,14 @@
 # Hypothesis 3 — falsified, and the placebo says how
 
+> **Verdict aligned on the power rule, 2026-11-28.** The title's "falsified" is the label
+> of September and is kept as written. The aligned verdict is **NOT SHOWN**.
+> `PRESPEC_H3.md` asked for the minimum detectable effect "reported before the
+> coefficient" and for a cost gate "before anything else"; this document reports
+> neither. The real |t| run from 0.02 to 0.82: nothing is shown, and without the MDE the
+> sample's ability to show anything is not known. "The placebo beats the signal"
+> describes a real |t| at the 2nd percentile of a sign-randomised score; it is not
+> evidence of an effect of the opposite sign.
+
 Modelled macro surprises from 4,819 United States releases across thirteen
 indicators, 1998 to 2026 — about **169 releases a year**, more than twice the
 density the source model works with. Exponential kernel at a ten-day half-life,

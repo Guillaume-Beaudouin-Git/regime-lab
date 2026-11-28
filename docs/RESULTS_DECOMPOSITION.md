@@ -1,5 +1,14 @@
 # Where the value of a regime overlay comes from
 
+> **Read with this, added 2026-11-28.** Every figure below is a point estimate. The
+> script computes no standard error, no interval and no minimum detectable effect for
+> any rung or any gap between rungs. By the programme's own rule, a gap whose uncertainty
+> was not measured shows nothing about its sign: "the regime's own contribution is
+> −0.04%" reads **not shown**, and so does "+0.44% from volatility timing". An
+> adversarial reading of the same day also reports that the rungs are not nested (two of
+> them differ in mean leverage as well as in the effect they are named for); that was
+> not re-verified here.
+
 The charter names four attributions. `scripts/run_decomposition.py` computed them,
 ran cleanly, and was published nowhere; this is that result, recovered rather than
 produced. 6,377 out-of-sample days, 2002-04 to 2026-09, in excess of cash, certainty

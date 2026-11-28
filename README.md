@@ -200,5 +200,6 @@ rule; the state changes only 13 times in 24 years. An audit of 28 November 2026
 (`docs/RESULTS_AUDIT_BASELINES.md`) shows that the two positive figures depend on their
 opponent: other one-line rules reach 89 to 93% against NBER, and beyond the level of
 volatility, not its rank, the state adds 0.9 point of R².
-Four derived hypotheses are falsified in `chantiers/`. The English description of the
+None of four derived hypotheses in `chantiers/` is supported: one is falsified, one is
+underpowered in every cell and two are not shown. The English description of the
 main study is in `docs/OVERVIEW_EN.md`.
