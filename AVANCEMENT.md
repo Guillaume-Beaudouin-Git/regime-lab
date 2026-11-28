@@ -461,7 +461,7 @@ le dossier `3_Litterature/`, à côté du dépôt.
 git clone https://github.com/Guillaume-Beaudouin-Git/regime-lab.git
 cd regime-lab
 uv sync --all-packages --extra dev          # un seul .venv pour les trois études
-.venv/bin/python -m pytest -q               # 878 tests au 28/11, environ 5 minutes
+.venv/bin/python -m pytest -q               # environ 880 tests au 28/11, environ 5 minutes
 ```
 
 Les tests passent sans aucune donnée. Les scripts, eux, en ont besoin (§3).

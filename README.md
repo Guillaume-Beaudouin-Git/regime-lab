@@ -100,7 +100,7 @@ git clone https://github.com/Guillaume-Beaudouin-Git/regime-lab.git
 cd regime-lab
 # facultatif : `git checkout dossier-2026-09-25` donne la version remise avec le dossier
 uv sync --all-packages --extra dev           # un seul environnement pour tout le dépôt
-.venv/bin/python -m pytest -q                # 5 minutes ; 878 tests le 28/11 : sans données, 870 réussis et 8 sautés
+.venv/bin/python -m pytest -q                # 5 minutes ; environ 880 tests au 28/11, dont 8 sautés sans données
 ```
 
 Utilisez toujours `.venv/bin/python`, jamais le Python du système.
