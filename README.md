@@ -7,8 +7,9 @@
 > (FRED/ALFRED vintages, features standardised on past data only) and with the decision
 > criteria written down before the results. Five models (Sparse Jump Model, Jump Model, HMM,
 > gradient boosting, HAR-RV) are re-estimated 49 times walk-forward over 6,377 out-of-sample
-> days. The classifier recognises NBER recessions (93.2 % balanced accuracy, against 84.0 %
-> for the best one-line volatility rule), but that window holds two recessions only, and a
+> days (April 2002 to September 2026). The classifier recognises NBER recessions (93.2 %
+> balanced accuracy, against 84.0 % for the best one-line volatility rule), but that
+> window holds two recessions only, and a
 > reduced version re-estimated over 1926-2026 recognises 6 of 14, no better than a volatility
 > rule. It predicts volatility, not returns; none of the trading uses tested beats a
 > one-line volatility filter. The negative result is the result.
@@ -82,7 +83,8 @@ Pour comprendre le projet de bout en bout, dans l'ordre :
 
 La tendance crypto et sept des neuf stratégies du livre de la partie application viennent
 d'un dépôt privé : le dossier n'en publie que des chiffres agrégés, et elles ne sont pas
-ici. Tout le reste se relance depuis ce dépôt.
+ici. Tout le reste se relance depuis ce dépôt, à une exception près : `scripts/run_barrier.py`
+demande un simulateur qui vit lui aussi dans ce dépôt privé.
 
 ## Relancer les calculs
 
@@ -91,16 +93,22 @@ Il faut Python 3.12 et [uv](https://docs.astral.sh/uv/).
 ```bash
 git clone https://github.com/Guillaume-Beaudouin-Git/regime-lab.git
 cd regime-lab
-git checkout dossier-2026-09-25              # la version qui accompagne le dossier
+# facultatif : `git checkout dossier-2026-09-25` donne la version remise avec le dossier
 uv sync --all-packages --extra dev           # un seul environnement pour tout le dépôt
-.venv/bin/python -m pytest -q                # 851 tests, tous réussis le 25/09 ; sans données, ceux qui en ont besoin sont sautés
+.venv/bin/python -m pytest -q                # 5 minutes ; 878 tests le 28/11 : sans données, 870 réussis et 8 sautés
 ```
 
 Utilisez toujours `.venv/bin/python`, jamais le Python du système.
 
 **Les données ne sont pas dans git** (environ 50 Mo, régénérables). Une clé API FRED
 gratuite suffit pour les télécharger : copiez `.env.example` vers `.env`, renseignez
-`FRED_API_KEY`, puis lancez `scripts/fetch_data.py` et `scripts/build_features.py`.
+`FRED_API_KEY`, puis lancez dans l'ordre `scripts/fetch_data.py`,
+`scripts/build_features.py` et `scripts/run_phase2.py`. Ce dernier estime les cinq modèles
+(15 à 20 minutes) et écrit `data/cache/states.parquet`, que presque tous les scripts de
+résultat lisent : sans lui ils s'arrêtent sur un fichier manquant. Les études sur le livre
+de tendance demandent en plus `scripts/fetch_trend_universe.py` puis
+`scripts/apply_m1_realignment.py`. Un nouveau téléchargement ne rend pas forcément les
+chiffres publiés au dernier chiffre : Yahoo révise ses prix ajustés.
 L'inventaire exact, fichier par fichier, est dans [`AVANCEMENT.md`](AVANCEMENT.md) §3.
 Les lectures des études n'ont été faites qu'une fois : leurs sorties complètes sont
 commitées dans [`docs/artifacts/`](docs/artifacts/).

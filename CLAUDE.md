@@ -135,7 +135,7 @@ Pour une étude qui teste un usage en trading (dimensionnement, interrupteur), e
 
 ```bash
 uv sync --all-packages --extra dev     # un seul .venv à la racine, les trois paquets en éditable
-.venv/bin/python -m pytest -q          # 851 tests au 25/09, 15 à 25 min
+.venv/bin/python -m pytest -q          # 878 tests au 28/11, 5 à 6 min (15 à 25 si la machine est chargée)
 .venv/bin/ruff check .                 # doit rester propre ; la CI (tests.yml) lance ruff sur regime_lab, scripts, tests
 ```
 

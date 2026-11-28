@@ -6,7 +6,7 @@ dépôt. Le détail complet des tâches est dans `pilotage/feuille_de_route/TACH
 
 > **28/11/2026.** L'arbre AHL est fermé et `pilotage/mesures_brutes/` est dans git
 > (§1, « Le 28 novembre »). Les identifiants de commit cités dans ce dépôt avant le
-> 29/10 ne résolvaient plus depuis la réécriture d'historique : la table de
+> 29/10 ne sont plus sur `main` depuis la réécriture d'historique : la table de
 > correspondance est `docs/COMMIT_MAP.md`.
 
 ---
@@ -337,7 +337,10 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
   relancent sans erreur ; le détail de ce qui se reproduit à l'identique est dans
   `pilotage/mesures_brutes/RELANCE.md`.
 - **Les identifiants de commit.** La réécriture d'historique du 29/10 avait changé tous
-  les identifiants : les 212 citations du dépôt ne résolvaient plus. `docs/COMMIT_MAP.md`
+  les identifiants : les 212 citations du dépôt ne désignaient plus aucun commit de
+  `main`. Sur GitHub, les deux étiquettes n'ont pas été repoussées et pointent encore sur
+  l'ancien historique : 133 des 141 anciens identifiants y résolvent toujours, à côté de
+  `main`, et les anciens messages de commit y restent publics. `docs/COMMIT_MAP.md`
   donne la correspondance, et les documents non verrouillés citent désormais les
   identifiants d'aujourd'hui.
 
@@ -403,7 +406,7 @@ le dossier `3_Litterature/`, à côté du dépôt.
 git clone https://github.com/Guillaume-Beaudouin-Git/regime-lab.git
 cd regime-lab
 uv sync --all-packages --extra dev          # un seul .venv pour les trois études
-.venv/bin/python -m pytest -q               # 851 tests au 25/09, 15 à 25 min
+.venv/bin/python -m pytest -q               # 878 tests au 28/11, environ 5 minutes
 ```
 
 Les tests passent sans aucune donnée. Les scripts, eux, en ont besoin (§3).

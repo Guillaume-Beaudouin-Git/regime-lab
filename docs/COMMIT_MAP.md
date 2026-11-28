@@ -4,17 +4,26 @@ On 2026-10-29 the history of this repository was rewritten to remove a trailer l
 every commit message, and `origin/main` was force-pushed (`AVANCEMENT.md`, last
 paragraph). A rewrite changes every commit identifier. **The identifiers this repository
 cites as proof that a criterion was committed before its result was read were written
-before that date, and none of them resolves any more.** This table restores the link.
+before that date, and none of them is on `main` any more.** This table restores the link.
 
 - Column *before* is the identifier a document may cite; column *after* is the commit
-  that carries the same tree, author date and message today. `git show <after>` shows it.
-- Author dates were preserved by the rewrite, so the order "criterion, then reading" can
-  still be read from `git log`. What the rewrite destroyed is the independent record:
-  GitHub's push dates are now all 2026-10-29 or later. The SHA-256 of
-  `docs/CHARTER.html` in `docs/PROTOCOL_FREEZE.md` is a property of the file and is
-  unaffected.
-- The two tags, `charter-v2` and `dossier-2026-09-25`, were moved by the same rewrite to
-  the rewritten commits.
+  on `main` that carries the same tree, author date and message today. `git show <after>`
+  shows it.
+- **Where the old identifiers still resolve, and where they do not** (checked on a
+  fresh clone, 2026-11-28). `main` was force-pushed, but the two tags, `charter-v2` and
+  `dossier-2026-09-25`, were not pushed again: on the hosting side they still point at
+  the commits of before the rewrite. A fresh clone therefore holds two histories, and
+  133 of the 141 identifiers of column *before* resolve in it, through the tags, as
+  commits that are not ancestors of `main`. The eight written after the tag of
+  2026-09-25 resolve nowhere. In a repository where the rewrite was run locally and
+  the tags were moved with it, none of the 141 resolves.
+- What this means for a third party. The original commits up to 2026-09-25, and the
+  original tag objects, are still there to be checked against, with the dates the
+  hosting side recorded for the tags. For `main` itself, the hosting side's push dates
+  are 2026-10-29 or later; author dates were preserved, so the order "criterion, then
+  reading" can still be read from `git log`. The SHA-256 of `docs/CHARTER.html` in
+  `docs/PROTOCOL_FREEZE.md` is a property of the file and is unaffected. If the tags
+  are ever moved to the rewritten commits, this table becomes the only bridge.
 - The hand-off documents and the hand-written results files (72 citations in 15
   Markdown files) were updated to the identifiers of column *after* on 2026-11-28. What
   is a record is not edited, and its identifiers are read through this table: the
