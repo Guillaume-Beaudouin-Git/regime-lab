@@ -15,7 +15,7 @@ AUDIT OF THE HEADLINE CLAIMS — what the classifier is measured against
 
    Points of R2 added by the state, then its HAC t at four lags, each control on
    every session where it exists. The published lag is 21; the state's mean run is
-   456 sessions. Sidak over the five families asks for |t| >= 2.57. Last
+   456 sessions (14 runs, 7 of them in stress). Sidak over the five families asks for |t| >= 2.57. Last
    column: the same increment on the 6,084 sessions common to all six.
 
    control                                   n  R2 ctrl    state     t21     t63    t126    t252    common

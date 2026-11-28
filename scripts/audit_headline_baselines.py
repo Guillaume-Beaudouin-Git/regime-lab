@@ -29,6 +29,7 @@ Sections
     3  one-line rules against NBER, on the models' own days
     4  the classifier since April 2022
     5  the drawdown reference, as committed and as it should be computed
+    6  three defects of the inputs, measured
 
 Usage:
     .venv/bin/python scripts/audit_headline_baselines.py > docs/artifacts/audit_baselines.txt
@@ -146,8 +147,12 @@ def main() -> None:
     }
     print(f"\n{RULE}\n1.  THE STATE'S INCREMENT ON FORWARD VOLATILITY, BY CONTROL\n")
     print("   Points of R2 added by the state, then its HAC t at four lags, each control on")
+    runs = int((state != state.shift()).sum())
+    in_stress = state == state.min()
+    episodes = int((in_stress & ~in_stress.shift(fill_value=False)).sum())
     print("   every session where it exists. The published lag is 21; the state's mean run is")
-    print(f"   456 sessions. Sidak over the five families asks for |t| >= {SIDAK_FIVE}. Last")
+    print(f"   {len(state) / runs:.0f} sessions ({runs} runs, {episodes} of them in stress)."
+          f" Sidak over the five families asks for |t| >= {SIDAK_FIVE}. Last")
     print(f"   column: the same increment on the {len(frame):,} sessions common to all six.\n")
     header = "".join(f"{'t' + str(k):>8}" for k in LAGS)
     print(f"   {'control':<36}{'n':>7}{'R2 ctrl':>9}{'state':>9}{header}{'common':>10}")
