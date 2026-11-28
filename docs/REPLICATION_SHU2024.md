@@ -77,6 +77,17 @@ Same data, same harness, same period:
 | volatility target, matched to the model's volatility | 10.3% | 13.4% | **0.61** | −35.4% |
 | volatility target, at the training-period volatility | 11.9% | 15.9% | **0.62** | −41.8% |
 
+> **Declared, 2026-11-28: the two volatility-target rows have no committed code.**
+> `scripts/replicate_shu2024.py` and `regime_lab/extensions/shu2024.py` define the jump
+> model, its penalty selection and a buy-and-hold benchmark, and nothing that builds a
+> volatility-targeted strategy. No script in this repository prints 0.61 or 0.62. This is
+> the same defect as the row struck through above, found by an adversarial reading, and
+> the seventh time the programme has published a figure without its code. The rows are
+> left visible and are **not to be cited**: every sentence below that leans on "0.61" is
+> unsupported until a committed script produces it. What stands without them: the
+> buy-and-hold benchmark reproduces to the decimal, and the conclusion rests on the
+> eight-penalty sweep.
+
 
 > ### ⚠ Correction, 2026-09-22 — the cross-validation row is withdrawn
 >

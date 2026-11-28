@@ -293,7 +293,7 @@ def main() -> None:
               f"t HAC6 {res['t_hac']:>+5.2f}  "
               f"{'DETECTED' if res['detected'] else 'inside the noise'}")
 
-    print("\n   5.2  states_offline (detection latency) instead of states\n")
+    print("\n   5.2  states_offline (each block relabelled WITH HINDSIGHT) instead of states\n")
     for family in offline.columns:
         leg_off, _ = legs(base, offline[family], oos)
         res = compare(leg_off, placebo_leg, draws=DRAWS_FOLD)

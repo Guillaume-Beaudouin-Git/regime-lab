@@ -13,6 +13,13 @@ explanation rather than an `ImportError` if that checkout is absent. The French
 write-up, with the full parameter citations and the sensitivity tables, is
 `docs/NOTE_BARRIER_FR.md`.
 
+> **Correction, 2026-11-28.** The study reads `states_offline.parquet`, which the script
+> prints as "states with latency, the only honest version". It is the opposite: each
+> six-month block relabelled with hindsight (`regime_lab/models/base.py`). The barrier
+> was therefore tested with look-ahead in the regime's favour. The result is a null, so
+> it stands a fortiori; the label does not. Not re-run on the online states: the
+> simulator it needs is not in this repository.
+
 ## Why the thesis was worth testing
 
 The study established that regime classification carries **variance, not mean**.

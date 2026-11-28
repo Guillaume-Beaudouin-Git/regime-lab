@@ -1,5 +1,17 @@
 # The short-term reversal premium has been arbitraged away
 
+> **Three reservations, added 2026-11-28 after an adversarial reading.**
+> - This document is **descriptive, not pre-registered**: it entered the repository in
+>   its first commit, with no criterion written before it.
+> - Its figures sit on a padded calendar. `scripts/run_premium.py` lays the series on
+>   every weekday and carries the last value forward, so 332 holidays repeat the previous
+>   day's return. On the dates the source holds, the decade Sharpes of the loser-minus-
+>   winner spread are 3.55, 1.23, 0.55 and −0.21 where this document prints 3.64, 1.23,
+>   0.54 and −0.18 (`scripts/check_calendar.py`). The sign and the story do not change.
+> - "Arbitraged away" and "mechanical kill" say more than was measured. One formation
+>   period was measured, on six years of the current decade, and no interval is given for
+>   a Sharpe of −0.2 on that span. "Gone" is a description of the point estimate.
+
 Measured on Ken French's CRSP-universe portfolios, which include every company
 that later delisted. That matters more here than in almost any other study: the
 names absent from a retail listing are the ones that fell and never recovered,

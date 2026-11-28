@@ -149,6 +149,17 @@ parameters. Every input is a price, quoted monthly, never revised: the one-year
 change in the 2-year yield, in the 10s-2s slope, and in the nominal exchange
 rate against the dollar. Nineteen sovereigns, January 1990 to June 2026.
 
+> **Correction, 2026-11-28.** The code does not use a 2-year yield. Its short rate is the
+> OECD 3-month interbank rate (`IR3TIB01`, `macro_momentum/countries.py`), so the
+> "policy" theme is the change in a 3-month rate and the slope is 10-year minus 3-month.
+> `PRESPEC_H2.md` pre-registered the 2-year government yield and the 10s-2s slope, and a
+> *real* exchange rate where this paragraph says nominal. Neither substitution was
+> declared. It bears on the finding itself: members of the euro area share one 3-month
+> interbank rate by construction, so "the dispersion of euro-area short rates has been
+> zero since March 1999" is a property of that series. It says nothing about 2-year
+> government yields, which the pre-registration named and which this study never
+> measured.
+
 The nine theme-by-asset-class cells were tested **before any book was
 assembled**, which is what H1 lacked: H1 buried sixteen relationships inside one
 Sharpe.

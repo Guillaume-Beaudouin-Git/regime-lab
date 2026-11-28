@@ -47,6 +47,13 @@ commitée dans `docs/PRESPEC.md` avant tout résultat, et la pré-spécification
 la seconde hypothèse est commitée **avant même le téléchargement des données**
 qu'elle utilise.
 
+> **Correction du 28/11/2026.** La première moitié de cette phrase ne se vérifie pas
+> dans git. `docs/PRESPEC.md` (la table de H1) et `docs/RESULTS_H1.md` sont entrés dans
+> le dépôt par le même commit, le premier de l'historique (`8d1e2bc`) : l'ordre « table,
+> puis résultat » repose sur la parole de l'auteur. La seconde moitié tient : la
+> pré-spécification de H2 est dans ce même premier commit, avant ses données et ses
+> résultats.
+
 J'ai vérifié à la main que les seize signes du code correspondent aux seize
 signes du document gelé. Ils correspondent. Cette vérification a dû être faite à
 la main parce que le code affirme dans un commentaire qu'un test automatique s'en

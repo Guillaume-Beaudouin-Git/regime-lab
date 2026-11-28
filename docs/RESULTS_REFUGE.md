@@ -96,7 +96,8 @@ stratégie seule avec la stratégie + filtre + jambe refuge.
 - 9 stratégies × 3 jambes = 27 tests, à 0,05/27, avec le même critère que ci-dessus.
 - Chaque jambe refuge est ciblée à 10 % de volatilité. Aucun coût.
 - Le protocole a été commité avant lecture dans l'étude du dépôt privé voisin, qui
-  contient sept des stratégies. Il y a eu une seule lecture : 27 essais
+  contient sept des stratégies ; cela ne se vérifie donc pas depuis ce dépôt *(précisé
+  le 28/11)*. Il y a eu une seule lecture : 27 essais
   `sjm_haven_switch` dans `data/trials.parquet`.
 - Les séries « seules » reproduisent exactement les Sharpe déjà publiés. Seul le
   momentum passe de 0,52 à 0,47, parce que son échantillon commence en octobre 2002,

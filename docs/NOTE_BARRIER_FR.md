@@ -148,6 +148,16 @@ elle-même, les payouts sont laissés à `no_payout`, et la latence n'est pas
 balayée — je prends `states_offline.parquet` tel quel, la version avec recul, la
 seule honnête.
 
+> **Correction du 28/11/2026.** C'est l'inverse. `states_offline.parquet` est la
+> version où chaque bloc de six mois est réétiqueté **avec recul**, le bloc entier étant
+> connu (`regime_lab/models/base.py`) : ce n'est pas la version « avec latence », et ce
+> n'est pas la plus honnête, c'est celle qui regarde le futur. La série utilisable en
+> temps réel est `states.parquet`. Toute cette étude a donc tourné avec un avantage
+> pour la thèse. Son résultat étant un nul, il vaut a fortiori ; mais la phrase
+> ci-dessus et l'intitulé « états avec latence » du script sont faux. L'étude n'a pas
+> été relancée sur les états en ligne : le simulateur qu'elle demande n'est pas dans ce
+> dépôt.
+
 Un premier passage complet de bout en bout a tourné à **un quart de ces tirages**
 (34 s) avant le passage complet (260 s). Les deux sorties sont conservées et les
 verdicts sont identiques dans chaque direction, ce qui est vérifiable et non

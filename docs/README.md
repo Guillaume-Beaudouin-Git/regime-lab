@@ -11,8 +11,8 @@ Forty-odd files live here. Four of them carry the study; the rest is the record.
 
 **The rest**
 
-- [`CHARTER.html`](CHARTER.html), [`PROTOCOL_FREEZE.md`](PROTOCOL_FREEZE.md) — the pre-registered framing, frozen by SHA-256 before any result.
-- `PRESPEC_*.md` / `RESULTS_*.md` pairs — one pre-specification and one results file per secondary study (`LONGHIST` 1926–2026, `CRISE`, `TREND_VEHICLE`, `TWOSIGMA`, `AHL`, …; `RESULTS_BARRIER.md` has results only). The names after the underscore are internal labels for the research plan each study follows, not affiliations.
+- [`CHARTER.html`](CHARTER.html), [`PROTOCOL_FREEZE.md`](PROTOCOL_FREEZE.md) — the pre-registered framing and its amendment log. The SHA-256 shows the charter has not changed since it was hashed; its date rests on the author date of its commit (see the note at the top of `PROTOCOL_FREEZE.md`).
+- `PRESPEC_*.md` / `RESULTS_*.md` pairs — one pre-specification and one results file per secondary study (`LONGHIST` 1926–2026, `CRISE`, `TREND_VEHICLE`, `TWOSIGMA`, `AHL`, …; nine results files have no pre-specification file here: `BARRIER`, `B1_COUPLAGE`, `COUPLAGE_STRATEGIES`, `REFUGE`, `BUDGET_RISQUE`, `FALSIFICATION`, `FOLDS`, `DECOMPOSITION` and `REPLICATION_SHU2024`; for three of them the protocol lives in a private repository). The names after the underscore are internal labels for the research plan each study follows, not affiliations.
 - The `AHL` tree is closed: [`RESULTS_AHL.md`](RESULTS_AHL.md) is its closure, over [`RESULTS_AHL_LEVEL_A.md`](RESULTS_AHL_LEVEL_A.md), [`RESULTS_AHL_LEVEL_B.md`](RESULTS_AHL_LEVEL_B.md) and [`RESULTS_AHL_LEVEL_C.md`](RESULTS_AHL_LEVEL_C.md).
 - [`RESULTS_AUDIT_BASELINES.md`](RESULTS_AUDIT_BASELINES.md) — the adversarial audit of 28 November 2026: what the two headline figures of the main study owe to the opponent they were given. Read it with `RESULTS_FINAL.md`.
 - [`COMMIT_MAP.md`](COMMIT_MAP.md) — commit identifiers before and after the history rewrite of 29 October 2026. Read any identifier cited in a locked document through it.

@@ -68,6 +68,14 @@ enough to say the effect is smaller than anything it can see. It fails under the
 *lagged* states, which favour H-b, and under both sensitivities. **Sixth independent
 refutation.**
 
+> **Correction, 2026-11-28, after an adversarial reading.** Three words above say too
+> much. *"Refutation"*: the locked §10 fixes the MDE of K3 and K4 at 0.246 and says no
+> claim will be made below it. Against that bar, +0.014 is UNDERPOWERED. The "resolution
+> of its own pairing" (0.043) is a diagnostic that entered the code with this result; it
+> is not in the lock. *"Lagged"*: the states used are `states_offline.parquet`, each
+> block relabelled with hindsight; they favour H-b because they look ahead, not because
+> they lag. *"Independent"*: the six devices share one state series and one sample.
+
 ---
 
 ## 3. What four adversarial passes found, including one of mine

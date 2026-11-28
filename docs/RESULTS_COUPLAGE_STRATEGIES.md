@@ -74,3 +74,6 @@ non à couper.
   pourquoi les verdicts et le placebo sont montrés avec les écarts.
 - Le détail des sept stratégies privées, leur construction et leurs 21 lectures sont
   dans une étude du dépôt privé voisin, qui n'est pas publiée ici.
+- **« Figées avant chaque lecture » et « écrit avant la lecture » ne se vérifient pas
+  depuis ce dépôt** *(précisé le 28/11)*. Le critère a été déposé dans le dépôt privé ;
+  ici, le premier commit qui parle de ces 21 lectures est ce document de résultats.

@@ -7,6 +7,11 @@ a hash of its configuration and a timestamp, and the deflation reads the file.
 
 The log is also the honest record of how much searching happened, which is the
 part of a backtest that is usually invisible.
+
+It records what calls it, and not every script of this repository does: the trend
+vehicle, the T1/T3/T5 controls, the decomposition, the barrier and the Shu replication
+never write here (``docs/PROTOCOL_FREEZE.md``, 2026-11-28). A count read from this file
+is a lower bound on the searching.
 """
 
 from __future__ import annotations

@@ -115,8 +115,11 @@ de tendance demandent en plus `scripts/fetch_trend_universe.py` puis
 `scripts/apply_m1_realignment.py`. Un nouveau téléchargement ne rend pas forcément les
 chiffres publiés au dernier chiffre : Yahoo révise ses prix ajustés.
 L'inventaire exact, fichier par fichier, est dans [`AVANCEMENT.md`](AVANCEMENT.md) §3.
-Les lectures des études n'ont été faites qu'une fois : leurs sorties complètes sont
-commitées dans [`docs/artifacts/`](docs/artifacts/).
+Les lectures des études n'ont été faites qu'une fois. Leurs sorties complètes sont
+commitées dans [`docs/artifacts/`](docs/artifacts/) pour les études lues dans ce dépôt
+depuis le 23 septembre. N'y ont pas leur sortie : le rebond obligataire, le véhicule de
+tendance (dans `pilotage/mesures_brutes/a4/`), la barrière, et les trois études lues dans
+le dépôt privé (couplages, six des neuf bascules refuge, budget de risque).
 
 ## Organisation du dépôt
 
@@ -153,7 +156,7 @@ AVANCEMENT.md    l'état du projet, l'inventaire des données, ce qui reste
    publié est le *rang* de la volatilité, qui efface l'ampleur des crises : au-delà de son
    *niveau*, l'état n'ajoute que +0,91 point (t −2,28, et −1,98 avec un retard d'un an), et
    une règle de drawdown d'une ligne en ajoute davantage que lui (même audit).
-3. **Aucun usage de trading n'en tire un gain démontré** (décompte dans `AVANCEMENT.md` §0 et §1). Sur 62 usages et 13 stratégies,
+3. **Aucun usage de trading n'en tire un gain démontré** (décompte dans `docs/presentation/PISTES_AMELIORATION.md`, « F1, l'entonnoir »). Sur 62 usages et 13 stratégies,
    aucun n'est jugé utile, et une règle d'une ligne (« la volatilité récente est-elle sous sa
    médiane ? ») fait aussi bien. Le régime ne change que **13 fois en 24 ans**, entre en
    stress tard et reste en stress pendant une grande partie des reprises, en partie à
@@ -165,16 +168,21 @@ l'avance** pour pouvoir dire non.
 ## Les règles de méthode
 
 - Le signal est calculé en T−1 et la position prise en T.
-- On juge sur des rendements **nets de coûts et en excès du taux sans risque**. Seule
-  exception, déclarée : les couplages aux stratégies de la partie application sont
-  calculés sans coût, par hypothèse du cours.
+- On juge sur des rendements **nets de coûts et en excès du taux sans risque** dans
+  l'étude principale et dans celles du livre de tendance. Exception, déclarée : les
+  études des 23 et 24 septembre (couplages, stratégies de crise, valeurs refuges, budget
+  de risque, corrélation, SJM par facteur, 90 ans) sont calculées sans coût, par
+  hypothèse du cours.
 - Erreurs-types robustes (HAC), correction dès qu'il y a plusieurs tests, bootstrap par
   blocs.
 - **Le critère de décision est écrit et commité avant de produire le chiffre.** Un effet
   plus petit que ce que l'échantillon peut détecter est déclaré « sous-puissant », jamais
   « validé ».
-- Chaque configuration évaluée est journalisée, pour qu'on puisse corriger du nombre
-  d'essais.
+- Les configurations évaluées sont journalisées par les études qui appellent le
+  registre d'essais, pour qu'on puisse corriger du nombre d'essais. Toutes ne le font
+  pas : le véhicule de tendance, les contrôles T1, T3 et T5, la décomposition, la
+  barrière, la réplication de Shu et les deux chantiers n'y écrivent rien
+  (`docs/PROTOCOL_FREEZE.md`, 28/11). Le registre lui-même n'est pas versionné.
 
 ## English summary
 

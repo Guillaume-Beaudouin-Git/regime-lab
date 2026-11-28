@@ -362,7 +362,8 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
 
 ### Le 24 septembre : les cinq pistes du conseiller, lancées en parallèle
 
-Guillaume a dit « lance tout ». Cinq études, chacune pré-enregistrée, une lecture chacune,
+Guillaume a dit « lance tout ». Cinq études, chacune pré-enregistrée (celle du budget de
+risque dans le dépôt privé voisin, donc sans vérification possible d'ici), une lecture chacune,
 coût nul. **Aucune ne trouve un usage utile du régime.**
 - **Budget de risque multi-stratégies** (`docs/RESULTS_BUDGET_RISQUE.md`, étude dans le
   dépôt privé voisin, 6 essais `sjm_risk_budget`). Le **socle** non conditionné (9

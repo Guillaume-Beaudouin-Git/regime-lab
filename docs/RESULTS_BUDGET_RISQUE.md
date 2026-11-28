@@ -9,7 +9,9 @@ livre sans régime, le **socle**. Ensuite seulement, on demande si le régime, u
 **Où.** Sept des neuf stratégies sont privées. L'étude vit donc dans le dépôt privé
 voisin, comme `docs/RESULTS_COUPLAGE_STRATEGIES.md`. Ce fichier en est la synthèse
 anonymisée.
-- Le protocole, avec le critère et les seuils, a été commité **avant toute lecture**.
+- Le protocole, avec le critère et les seuils, a été commité **avant toute lecture**, dans
+  le dépôt privé. Cela ne se vérifie pas depuis ce dépôt, où le premier commit qui parle de
+  cette étude est ce document *(précisé le 28/11)*.
 - Il y a eu une seule lecture, qui compte **6 essais `sjm_risk_budget`** dans
   `data/trials.parquet` : 3 lignes descriptives et 3 tests.
 - Un incident a interrompu la première tentative dans une sensibilité descriptive,

@@ -100,6 +100,15 @@ it."
   +0.06 to +0.08, A′ reaching t 1.81. Lagging the signal does not hurt it, which
   is what a variance signal with 0-13 day latency should do and a timing signal
   should not.
+
+  > **Correction, 2026-11-28.** This bullet has the series backwards.
+  > `states_offline.parquet` is not the state *with* latency: it is each six-month
+  > block relabelled **with hindsight**, the whole block seen at once
+  > (`regime_lab/models/base.py`: "the same block assigned with hindsight, used only to
+  > price latency"). It breaks "signal at T−1" in the classifier's favour. The gaps rise
+  > because hindsight helps, not because lagging does no harm, and the sentence about a
+  > variance signal does not follow. The headline of T1 uses the online states and is
+  > unaffected.
 - **Placebo matched on realised exposure** rather than on the median. A′ falls to
   −0.02, A to −0.11. This construction reads the quantile from the family's own
   realised exposure and therefore uses hindsight; it is deliberately generous to
