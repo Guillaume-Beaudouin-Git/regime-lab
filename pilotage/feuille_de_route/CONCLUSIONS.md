@@ -11,7 +11,9 @@ et sont cités comme tels.
 
 **Le classifieur de régimes marche, comme classifieur.** A′ sparse jump : 93,2 %
 d'exactitude équilibrée contre les récessions NBER, kappa 0,53, sur 6 377 jours
-hors échantillon. Cinq méthodes s'accordent (kappa 0,28-0,83). Partitions stables
+hors échantillon. (Ajout du 28/11 : ces jours ne contiennent que deux récessions, et
+la même méthode réduite à 30 variables sur 1926-2026 n'en reconnaît que 6 sur 14, pas
+mieux qu'une règle de volatilité, `docs/RESULTS_LONGHIST.md`.) Cinq méthodes s'accordent (kappa 0,28-0,83). Partitions stables
 entre réestimations à 73-137 fois le nul. Latence réelle 0-13 jours. Un audit
 indépendant a rejoué chaque script sans trouver de fuite, et `run_phase2.py`
 relancé depuis un clone frais rend un `states.parquet` bit-identique.

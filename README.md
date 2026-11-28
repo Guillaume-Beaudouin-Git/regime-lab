@@ -8,8 +8,10 @@
 > criteria written down before the results. Five models (Sparse Jump Model, Jump Model, HMM,
 > gradient boosting, HAR-RV) are re-estimated 49 times walk-forward over 6,377 out-of-sample
 > days. The classifier recognises NBER recessions (93.2 % balanced accuracy, against 84.0 %
-> for the best one-line volatility rule) and predicts volatility, not returns; none of the
-> trading uses tested beats a one-line volatility filter. The negative result is the result.
+> for the best one-line volatility rule), but that window holds two recessions only, and a
+> reduced version re-estimated over 1926-2026 recognises 6 of 14, no better than a volatility
+> rule. It predicts volatility, not returns; none of the trading uses tested beats a
+> one-line volatility filter. The negative result is the result.
 > Full English description of the main study: [`docs/OVERVIEW_EN.md`](docs/OVERVIEW_EN.md);
 > results: [`docs/RESULTS_FINAL.md`](docs/RESULTS_FINAL.md). Code and comments are in English.
 
@@ -125,8 +127,8 @@ AVANCEMENT.md    l'état du projet, l'inventaire des données, ce qui reste
    officielles (NBER), sur 6 377 jours jamais vus à l'entraînement, contre 84,0 % pour la
    meilleure règle de volatilité d'une ligne (`docs/artifacts/temoin_nber.txt`). ⚠ La
    période de test ne contient que **deux récessions** (2008-09 et 2020) ; réestimée sur
-   1926-2026 (hors échantillon : 1937-2026), une version réduite n'en reconnaît que 6 sur 14
-   (`docs/RESULTS_LONGHIST.md`).
+   1926-2026 (hors échantillon : 1937-2026), une version réduite n'en reconnaît que 6 sur 14,
+   pas mieux qu'une règle de volatilité (`docs/RESULTS_LONGHIST.md`).
 2. **Il prédit la volatilité, pas la direction.** Il ajoute +3,93 points de R² sur la
    volatilité future au-delà d'une règle de volatilité passée, et rien sur les
    rendements futurs (+0,03 point, t 0,27). ⚠ Dans un test séparé sur le S&P 500 (test P,
@@ -162,7 +164,9 @@ classifier works (93.2% balanced accuracy against NBER recessions, out of sample
 carries information about **variance, not mean**: +3.93 points of incremental R² on
 forward volatility beyond a past-volatility rule (in a separate test on the S&P 500, +4.48
 points beyond a volatility rank but only +0.20 once the VIX is added), nothing on forward
-returns. The test period holds two recessions only. No use of it as a trading filter beats
-a one-line volatility rule; the state changes only 13 times in 24 years.
+returns. The test period holds two recessions only, and a reduced version of the method
+re-estimated over 1926-2026 recognises 6 recessions of 14, no better than a volatility rule
+(`docs/RESULTS_LONGHIST.md`). No use of it as a trading filter beats a one-line volatility
+rule; the state changes only 13 times in 24 years.
 Four derived hypotheses are falsified in `chantiers/`. The English description of the
 main study is in `docs/OVERVIEW_EN.md`.

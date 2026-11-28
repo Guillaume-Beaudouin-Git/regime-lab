@@ -103,7 +103,10 @@ threshold measured in T2. **At the portfolio layer nothing here is decidable.**
 
 1. **The classification is reliable and measurable.** 93% balanced accuracy
    against NBER, kappa 0.53, persistence 83–97× chance, five methods in
-   agreement, real-time latency of 0–13 days.
+   agreement, real-time latency of 0–13 days. *Added 2026-11-28, so that this figure is
+   not read alone:* the test window holds two recessions only (2008-09 and 2020), and the
+   same method reduced to the 30 variables available since 1926 recognises 6 recessions
+   of 14 over 1937-2026, no better than a volatility rule (`RESULTS_LONGHIST.md`).
 2. **What it carries is variance, not mean** — and it carries variance *beyond a
    volatility quantile*, which the placebo does not. Two to four points of
    incremental R² on forward volatility, t between −3.4 and −6.3.

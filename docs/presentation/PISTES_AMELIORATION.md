@@ -441,8 +441,8 @@ admissible comme mesure, pas comme stratégie.**
 **Probabilité.** ≈ 0,35 pour un gain QLIKE significatif ; ≈ 0,05 pour qu'il devienne du
 Sharpe (le barreau « régime » de la décomposition est négatif).
 
-**Risque.** Le niveau B d'AHL, un test de panneau sur la corrélation, s'est révélé
-indécidable (MDE à 49,6 % de l'erreur moyenne). Le MDE doit être mesuré sous le nul avant
+**Risque.** Le niveau B d'AHL, un test sur la corrélation au niveau du livre (une seule
+série, pas un panneau), s'est révélé indécidable (MDE à 49,6 % de l'erreur moyenne). Le MDE doit être mesuré sous le nul avant
 toute lecture.
 
 ---
