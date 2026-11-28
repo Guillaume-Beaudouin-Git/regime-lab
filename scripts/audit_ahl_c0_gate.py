@@ -19,10 +19,13 @@ stored panels, and prints the three periods for each. Every one is unconditional
 gross of costs; nothing here touches a regime state. It was written while looking for
 the lost construction, so the list is the search, in full, and not a selection from it.
 
-What it shows is in `docs/RESULTS_AHL_LEVEL_C.md`. In one line: no construction returns
-the published triple, the sign of the 2016-2026 cell depends on the construction and on
-the panel, and no cell of that window is distinguishable from zero where the leg is the
-one §4 defines. The gate of record is the one `scripts/run_ahl_level_c.py` computes.
+What it shows is in `docs/RESULTS_AHL_LEVEL_C.md`, and its output is stored in
+`docs/artifacts/ahl/c0_gate_audit.txt`. The gate of record is the one
+`scripts/run_ahl_level_c.py` computes; its row is imported from that file and printed
+first, so the two cannot drift apart. Two of the cells tried are not admissible and are
+labelled as such: one multiplies weights by log returns, which is not a P&L, and one
+scales by a volatility that contains the session's own return, which is look-ahead. They
+stay in the list because the list is the search, and they are left out of every count.
 
 Usage:
     .venv/bin/python scripts/audit_ahl_c0_gate.py
@@ -30,11 +33,17 @@ Usage:
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
 from regime_lab.config import CACHE
 from regime_lab.extensions.vehicle import portfolio_scalar
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from run_ahl_level_c import GATE_OF_RECORD, gate_books  # noqa: E402
 
 RULE = "=" * 78
 SAMPLE_START = pd.Timestamp("2003-07-17")
@@ -60,7 +69,8 @@ def pinned(weights: pd.DataFrame) -> pd.DataFrame:
 
 def constructions(prices: pd.DataFrame) -> dict[str, pd.Series]:
     """Every construction tried. A leading '§4' marks those the locked text admits: the
-    demeaned sign, risk-scaled, lagged one session."""
+    demeaned sign, risk-scaled, lagged one session. 'INADMISSIBLE' marks the two that
+    are not a causal P&L."""
     r = prices.pct_change()
     log_r = np.log(prices.where(prices > 0)).diff()
     r5 = prices / prices.shift(5) - 1.0
@@ -72,11 +82,14 @@ def constructions(prices: pd.DataFrame) -> dict[str, pd.Series]:
     unscaled = (risk.shift(1).fillna(0.0) * r).sum(axis=1)
     own_target, _ = portfolio_scalar(unscaled)
     out = {
+        "§4 THE GATE OF RECORD": gate_books(prices)[GATE_OF_RECORD],
         "§4 own 10% target": (risk.shift(1).fillna(0.0).mul(own_target, axis=0) * r).sum(axis=1),
         "§4 gross pinned to one": (pinned(risk).shift(1) * r).sum(axis=1),
         "§4 no portfolio scaling": unscaled,
-        "§4 pinned, on log returns": (pinned(risk).shift(1) * log_r).sum(axis=1),
-        "§4 pinned, sigma not lagged": (pinned(demeaned.shift(1) * scale) * r).sum(axis=1),
+        "INADMISSIBLE pinned, on log returns": (pinned(risk).shift(1) * log_r).sum(axis=1),
+        "INADMISSIBLE pinned, sigma not lagged": (
+            pinned(demeaned.shift(1) * scale) * r
+        ).sum(axis=1),
     }
     after = sign * scale
     after = after.sub(after.mean(axis=1), axis=0)
@@ -146,6 +159,8 @@ def main() -> None:
                     f"{values[k]:>+8.3f} {plain_t(parts[k]):>+6.2f}" for k in parts
                 )
                 print(f"   {name:<40}{cells}")
+                if name.startswith("INADMISSIBLE"):
+                    continue
                 gate_cells.append((panel, name, values["2016-2026"]))
                 if all(abs(values[k] - PUBLISHED[k]) < 0.0015 for k in PUBLISHED):
                     matches += 1
@@ -156,8 +171,8 @@ def main() -> None:
     headline = np.array([v for panel, name, v in gate_cells
                          if name.startswith("§4") and panel == PANELS[0]])
     print(RULE)
-    print(f"   cells run: {len(gate)}; cells returning the published triple to the third "
-          f"decimal: {matches}")
+    print(f"   admissible cells run: {len(gate)}; cells returning the published triple to "
+          f"the third decimal: {matches}")
     print(f"   the 2016-2026 cell: {int((gate > 0).sum())} positive of {len(gate)}, from "
           f"{gate.min():+.3f} to {gate.max():+.3f}")
     print(f"   constructions §4 admits: {int((admitted > 0).sum())} positive of "
