@@ -94,7 +94,12 @@ the sample cannot check, and the tree does not ask for it.
 ## Where the tree goes
 
 To **level C**: in a detected consolidation, the instrument's own 5-day move is faded
-instead of followed. Gate C0 passed **to the letter only**: +0.067 of gross Sharpe,
-t 0.22, 2016-2026. This is the weakest branch of the tree and is flagged as such. C1
-comes next, following the same order: instrument, MDE, criterion written in advance,
-then the reading.
+instead of followed. Gate C0 passed **to the letter only**. This is the weakest branch
+of the tree and is flagged as such. C1 comes next, following the same order:
+instrument, MDE, criterion written in advance, then the reading.
+
+> **Correction, 2026-11-28.** This paragraph first gave the gate as +0.067 of gross
+> Sharpe, t 0.22. That figure had no committed code and cannot be reconstructed. The
+> gate recomputed from the frozen text reads **+0.253, t 0.84**, over 2016-2026: the
+> same verdict, a different number. Level C is done and the tree is closed:
+> `RESULTS_AHL_LEVEL_C.md`, `RESULTS_AHL.md`.

@@ -1,8 +1,13 @@
-# Avancement du projet — état au 25 septembre 2026
+# Avancement du projet — état au 25 septembre 2026, mis à jour le 28 novembre 2026
 
 Ce document sert à partir du même point : **ce qui est fait, où sont les données, ce qui
 reste et par quoi commencer.** Chaque chiffre renvoie à un document ou à un script du
 dépôt. Le détail complet des tâches est dans `pilotage/feuille_de_route/TACHES.md`.
+
+> **28/11/2026.** L'arbre AHL est fermé et `pilotage/mesures_brutes/` est dans git
+> (§1, « Le 28 novembre »). Les identifiants de commit cités dans ce dépôt avant le
+> 29/10 ne résolvaient plus depuis la réécriture d'historique : la table de
+> correspondance est `docs/COMMIT_MAP.md`.
 
 ---
 
@@ -88,11 +93,14 @@ pré-enregistrements ne changent pas.
 | Réplication Shu (2024) | partielle, une ligne retirée | `docs/REPLICATION_SHU2024.md` |
 | Barrière propfirm | nul sur les nuls | `docs/RESULTS_BARRIER.md`, `NOTE_BARRIER_FR.md` |
 | Véhicule de tendance, 46 instruments | **KILL** : Sharpe net en excess +0,359 | `docs/RESULTS_TREND_VEHICLE.md` |
-| AHL niveau A — sélection de vitesse | **réfuté sur le signe**, Δ −0,068 contre un seuil de 2,12 | `docs/RESULTS_AHL_LEVEL_A.md` |
+| AHL niveau A — sélection de vitesse | **réfuté sur le signe**, Δ −0,068 contre un seuil de 2,12, **sur la jambe de sensibilité (63,5)** ; la jambe principale (126,10) n'est pas lue (seuil mesuré 1,59 point, décidable) | `docs/RESULTS_AHL_LEVEL_A.md` |
 | AHL niveau B — rupture de corrélation | **indécidable**, non lu, aucun essai dépensé (22/09 au soir) | `docs/RESULTS_AHL_LEVEL_B.md` |
+| AHL niveau C — retournement en consolidation | porte C0 **passée à la lettre** (+0,253 brut, t 0,84) ; C1 **mort sur les coûts et nul par KX** avant lecture, lu une fois : −0,825 de Sharpe net sous un seuil de 0,865 (28/11) | `docs/RESULTS_AHL_LEVEL_C.md` |
+| AHL — fermeture de l'arbre | **fermé sans résultat positif** : un négatif résolu (A1 sur la jambe de sensibilité), un indécidable, un dispositif que le verrou annule | `docs/RESULTS_AHL.md` |
 
-Les 12 points d'hygiène sont faits. 122 tests passent, `ruff` est propre, et le registre
-d'essais compte 84 configurations distinctes (`data/trials.parquet`).
+Les 12 points d'hygiène sont faits. `ruff` est propre, et le registre d'essais compte
+760 configurations distinctes pour 1 482 lignes au 28/11 (`data/trials.parquet` ; il en
+comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrations).
 
 ### Les chantiers dérivés — `chantiers/`
 
@@ -299,6 +307,40 @@ d'essais compte 84 configurations distinctes (`data/trials.parquet`).
   - les stratégies présentées, choisies après les lectures ;
   - des pré-enregistrements faits dans le dépôt privé.
 
+### Le 28 novembre : l'arbre AHL fermé, les mesures brutes commitées
+
+- **Le niveau C d'AHL est fait et l'arbre est fermé** (`docs/RESULTS_AHL_LEVEL_C.md`,
+  `docs/RESULTS_AHL.md`). Le critère a été commité avant le chiffre, et l'instrument relu
+  par un agent indépendant avant sa première exécution ; la relecture a trouvé un
+  désalignement de l'état qui aurait fait planter la mesure.
+  - **La porte C0.** Le +0,067 publié le 22/09 n'avait pas de code et ne se reconstruit
+    pas (138 constructions essayées, `scripts/audit_ahl_c0_gate.py`). Recalculée depuis le
+    texte verrouillé, la prime de retournement à 5 jours vaut **+0,253 de Sharpe brut sur
+    2016-2026, t 0,84** : la porte passe à la lettre. Son signe dépend du panneau (+0,069
+    sur le panneau de sensibilité). Cette porte avait été lue douze minutes avant le
+    commit du verrou ; c'est déclaré dans `docs/PROTOCOL_FREEZE.md`.
+  - **C1.** Avant toute lecture, l'instrument montre que le dispositif est **mort sur les
+    coûts** (+6,07 % par an de traînée contre une ligne de mort écrite d'avance à
+    3,31 % : il tourne 267 fois par an contre 58) et **nul par KX** (bêta 0,572 contre
+    1 ± 0,05), sur une paire qui ne résout que 0,865 de Sharpe là où le §9 déclarait déjà
+    0,331 insuffisant. Lu une fois, comme le §9 le demande : **−0,825 de Sharpe net**,
+    aucun pli positif sur cinq. Deux essais journalisés (C0 et C1).
+  - **Ce que la fermeture écrit, et ce qu'elle n'écrit pas.** L'arbre contient un seul
+    négatif résolu : A1 sur la jambe (63,5). B1 est indécidable, ce qui n'est pas un
+    échec ; C1 est un test qui ne peut pas voir un effet ordinaire. La phrase « l'effet
+    est absent » ne vaut donc que pour A1 sur cette jambe.
+- **La lecture d'A1 sur la jambe principale (126,10) reste due.** Son instrument et son
+  critère sont commités (`scripts/run_ahl_level_a_headline.py`) et son seuil est mesuré :
+  1,59 point, décidable. Rien n'est lu. C'est un essai et une décision de Guillaume.
+- **`pilotage/mesures_brutes/` est dans git** : 89 fichiers, chemins absolus et privés
+  retirés, données d'entrée déplacées dans `data/raw/plans/`. 42 scripts sur 42 se
+  relancent sans erreur ; le détail de ce qui se reproduit à l'identique est dans
+  `pilotage/mesures_brutes/RELANCE.md`.
+- **Les identifiants de commit.** La réécriture d'historique du 29/10 avait changé tous
+  les identifiants : les 212 citations du dépôt ne résolvaient plus. `docs/COMMIT_MAP.md`
+  donne la correspondance, et les documents non verrouillés citent désormais les
+  identifiants d'aujourd'hui.
+
 ### Le 24 septembre : les cinq pistes du conseiller, lancées en parallèle
 
 Guillaume a dit « lance tout ». Cinq études, chacune pré-enregistrée, une lecture chacune,
@@ -348,7 +390,7 @@ regime-lab/                         UN SEUL dépôt, public
 │   ├── feuille_de_route/           TACHES, CONCLUSIONS, PISTES, synthèse A4
 │   ├── plans_de_recherche/         cinq plans (AHL, AQR, Bridgewater, Rentec, Two Sigma) + ARBITRAGE
 │   ├── REPRISE_PROJET.md           ancienne passation (historique ; §8bis encore utile)
-│   └── mesures_brutes/             ⚠ NON versionné — voir §3.4
+│   └── mesures_brutes/             scripts de mesure des plans, versionnés le 28/11 — voir §3.4
 └── data/                           ⚠ NON versionné — voir §3
 ```
 
@@ -412,7 +454,7 @@ Toutes les données macro sont stockées en **point-in-time** : chaque ligne por
 | `trend_universe_m1.parquet` | le même, avec 8 devises recalées d'une séance — **panneau de référence** | `apply_m1_realignment.py` | idem |
 | `trend_universe_m1_verified.parquet` | sensibilité : 3 devises recalées seulement | idem | idem |
 | `shu_*.parquet` | S&P 500 depuis 1970 (données Shiller) pour la réplication Shu | `replicate_shu2024.py` | 1970 → 2026-09-09 |
-| `../trials.parquet` | **le registre d'essais** : 806 lignes, 84 configurations | chaque script de décision | — |
+| `../trials.parquet` | **le registre d'essais** : 1 482 lignes, 760 configurations au 28/11 | chaque script de décision | — |
 
 Échantillon de référence de toutes les études sur le livre de tendance : **2003-07-17 →
 2026-09-10, 6 039 séances**. C'est la première séance où au moins 30 instruments ont 252
@@ -440,17 +482,20 @@ Produits par `chantiers/macro-momentum/scripts/fetch.py`, `fetch_h2.py` et `fetc
 
 Produits par `chantiers/reversal-lab/scripts/fetch.py`.
 
-### 3.4 Données des plans de recherche — sauvées, pas encore intégrées
+### 3.4 Données des plans de recherche
 
-Dans `pilotage/mesures_brutes/`, **non versionné**, avec une copie sur iCloud
-(`Sauvegardes_Recherche_Quant/mesures_brutes_2026-09-22/`) :
+Depuis le 28/11, dans `data/raw/plans/` (non versionné, comme toutes les données). Les
+scripts qui les lisent sont dans `pilotage/mesures_brutes/`, versionnés. L'ancienne copie
+de travail non versionnée et sa sauvegarde iCloud
+(`Sauvegardes_Recherche_Quant/mesures_brutes_2026-09-22/`) contiennent encore ces fichiers
+sous leurs anciens chemins :
 
 | fichier | contenu | source | période | sert à |
 |---|---|---|---|---|
-| `firmes/bridgewater/probe/median_{rgdp,cpi,indprod,unemp}_level.xlsx` | médianes des prévisionnistes, 4 variables, 232 enquêtes | Fed de Philadelphie, *Survey of Professional Forecasters* | 1968-T4 → 2026-T3 | plan Bridgewater |
-| `firmes/aqr/verif/49_Industry_Portfolios_Daily.csv` | 49 secteurs, **historique complet** (20 Mo) | Ken French | 1926-07-01 → 2026-07-31 | holdout scellé 1971-1989 (AQR / Two Sigma) |
-| `firmes/aqr/verif/F-F_Momentum_Factor_daily.csv` | le facteur momentum qui manque à `factors_5` | Ken French | 1926-11-03 → 2026-07-31 | AQR |
-| `firmes/aqr/verif/25_Portfolios_5x5.csv`, `nfci_full.csv`, `anfci_full.csv`, `baa_full.csv` | panneaux et séries complètes | Ken French, FRED | historiques complets | AQR |
+| `bridgewater_probe/median_{rgdp,cpi,indprod,unemp}_level.xlsx` | médianes des prévisionnistes, 4 variables, 232 enquêtes | Fed de Philadelphie, *Survey of Professional Forecasters* | 1968-T4 → 2026-T3 | plan Bridgewater |
+| `aqr/49_Industry_Portfolios_Daily.csv` | 49 secteurs, **historique complet** (20 Mo) | Ken French | 1926-07-01 → 2026-07-31 | holdout scellé 1971-1989 (AQR / Two Sigma) |
+| `aqr/F-F_Momentum_Factor_daily.csv` | le facteur momentum qui manque à `factors_5` | Ken French | 1926-11-03 → 2026-07-31 | AQR |
+| `aqr/25_Portfolios_5x5.csv`, `nfci_full.csv`, `anfci_full.csv`, `baa_full.csv` | panneaux et séries complètes | Ken French, FRED | historiques complets | AQR |
 
 ⚠ Les deux fichiers `/private/tmp/spf.xlsx` et `spf_cpi.xlsx` **ne sont pas des données**.
 Ils font 18 401 octets chacun : ce sont des pages HTML « 404 » servies avec un code
@@ -471,8 +516,9 @@ critère de fin.
 | ~~0~~ | ~~Fixer l'objectif final~~ **FAIT le 23/09** : une présentation de 10 minutes ; objectif de fond, des stratégies dépendantes du régime (§0). Note du 13/11 : objectif abandonné, voir §0 | — | — | — |
 | ~~1~~ | **FAIT le 25/09 : oral, deck de 14 diapositives et dossier `docs/presentation/dossier_regimes.pdf`.** Ancien énoncé : **Construire la présentation de 10 minutes**, au format entreprise, en 8 à 10 diapositives. Le fil : la question → la méthode (données point-in-time, critère écrit avant le chiffre) → ce qui marche (classifieur à 93,2 %, qui prédit la variance et pas la direction) → ce que ça implique (un outil de dimensionnement, pas de timing ; 13 changements d'état en 25 ans) → ce qu'on a testé sans succès (7 dispositifs, 4 hypothèses) → la suite, vers des stratégies dépendantes du régime. Trois figures : **(a)** R² sur la volatilité contre R² sur les rendements, un point par famille ; **(b)** la frise des 13 transitions ; **(c)** les dispositifs face à la règle d'une ligne | 1-2 j | `data/cache/*` et `docs/RESULTS_*.md`, déjà calculés | les diapositives et un texte oral de 10 minutes, répétés une fois |
 | ~~2~~ | ~~**Plan Two Sigma**~~ **FAIT et FERMÉ le 23/09** : A FAIL, B sous-puissant, C non montré (`docs/RESULTS_TWOSIGMA.md`). Ce qui suit est l'ancien énoncé : ~~descendre l'arbre A → B → C** (le verrou est commité).~~ C'est la piste la plus proche de l'objectif de fond : le régime choisit entre dix signaux. Le verrou impose d'abord d'écrire et de commiter **les trois instruments** (A, B, C), leurs seuils et les empreintes des données (§13.1). Ensuite viennent les lectures dans l'ordre A, B, C, **quel que soit le résultat de chacune** ; chaque lecture compte comme un essai. Le verdict alimente la dernière diapositive | ~2 j pour les instruments, puis quelques heures par lecture | `industry_49`, `factors_5`, `features` (§3.1) | verdicts écrits dans `docs/RESULTS_TWOSIGMA*.md` |
-| **3** | **Fermer l'arbre AHL** : le MDE de C1, que le pré-enregistrement déclare sous-puissant d'avance, la note de fermeture, et la décision sur la lecture A1 principale sur (126,10), qui reste due | ½-1 j | `trend_universe_m1.parquet` | `docs/RESULTS_AHL_LEVEL_C.md` et la fermeture |
-| **4** | **Nettoyer et commiter `pilotage/mesures_brutes/`** : retirer les chemins absolus et privés des scripts | 1-2 h | — | les scripts dans git, les données dans `data/` |
+| ~~3~~ | ~~Fermer l'arbre AHL~~ **FAIT le 28/11** : porte C0 recalculée, C1 mort sur les coûts et nul par KX, lu une fois, fermeture écrite (`docs/RESULTS_AHL_LEVEL_C.md`, `docs/RESULTS_AHL.md`) | — | — | — |
+| **3 bis** | **Décider de la lecture d'A1 sur la jambe principale (126,10)** : instrument et critère commités, seuil 1,59 point, décidable, rien lu. Une commande, un essai : `.venv/bin/python scripts/run_ahl_level_a_headline.py --read --order "<texte de l'ordre>"` | 10 min de calcul | `trend_universe_m1.parquet` | Guillaume ordonne la lecture, ou écrit qu'elle reste due |
+| ~~4~~ | ~~Nettoyer et commiter `pilotage/mesures_brutes/`~~ **FAIT le 28/11** : scripts dans git, données dans `data/raw/plans/`, relance dans `pilotage/mesures_brutes/RELANCE.md` | — | — | — |
 | 5 | **Plan Bridgewater** : le régime dans la construction du portefeuille, l'autre axe jamais testé (8,5 j). Porte G0 de Rentec (1,5 j, Guillaume seul, données privées) | plusieurs jours | §3.4 | — |
 | 6 | Les notes écrites sur H3 et sur la dispersion **ne sont plus prioritaires** sans mémoire. Elles restent utiles comme diapositives de réserve | ½ j | aucune | — |
 | 7 | Archiver sur GitHub les anciens dépôts privés `macro-momentum` et `reversal-lab` | 5 min | — | Guillaume |

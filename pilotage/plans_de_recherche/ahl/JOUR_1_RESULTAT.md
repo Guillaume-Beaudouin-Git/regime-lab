@@ -46,6 +46,13 @@ niveau A est un essai.
 
 ## Étape 4 — la porte C0
 
+> **Correction du 28/11/2026.** Les trois chiffres du tableau ci-dessous n'ont pas de
+> code : le script qui les a imprimés n'a jamais été commité et n'a pas été retrouvé.
+> Aucune des 138 constructions essayées ne les rend (`scripts/audit_ahl_c0_gate.py`).
+> La porte recalculée depuis le texte verrouillé lit **+0,253, t 0,84** sur 2016-2026 :
+> même verdict, autre chiffre. Le tableau est laissé pour mémoire ; le chiffre qui fait
+> foi est dans `docs/RESULTS_AHL_LEVEL_C.md`.
+
 Prime de retournement transversale à 5 jours, brute de coûts, 46 instruments :
 
 | période | Sharpe brut | t |

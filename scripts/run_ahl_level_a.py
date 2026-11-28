@@ -12,6 +12,12 @@ here is a choice made after seeing a result.
     dwell        no state change within 21 sessions of the previous one
     speeds       trending carries S = 12-minus-1; consolidating carries F = (63, 5)
 
+(63, 5) is the pre-registration's SENSITIVITY leg F', not its headline leg F = (126, 10):
+see the correction at the top of `docs/RESULTS_AHL_LEVEL_A.md`. This file is kept as it
+ran, because it is the record of the reading that was made. The headline leg has its own
+instrument, `scripts/run_ahl_level_a_headline.py`, which imports the state and the
+statistic from here.
+
 A1, which decides, asks whether the state shifts the relative directional accuracy of F
 over S, in the stated direction:
 

@@ -6,8 +6,9 @@ fichier ne garde que ce que le dépôt ne dit pas de lui-même.
 ## Le dépôt
 
 - Depuis le 22/09, tout le programme tient dans ce dépôt, qui est public. Les anciens dépôts `macro-momentum` et
-  `reversal-lab` sont dans `chantiers/` avec leur historique : les commits cités comme preuves de
-  pré-enregistrement existent toujours. Les anciens dossiers `1_Etude_principale/`, `2_Chantiers_derives/`,
+  `reversal-lab` sont dans `chantiers/` avec leur historique. Les identifiants de commit cités comme preuves de
+  pré-enregistrement ont tous changé à la réécriture d'historique du 29/10 : cite ceux d'aujourd'hui, et lis ceux
+  des documents verrouillés à travers `docs/COMMIT_MAP.md`. Les anciens dossiers `1_Etude_principale/`, `2_Chantiers_derives/`,
   `4_Feuille_de_route/` et `5_Plans_de_recherche/` n'existent plus ; les deux documents verrouillés qui les citent
   sont couverts par la correspondance de `docs/PROTOCOL_FREEZE.md`.
 - Rien sur les stratégies de trading personnelles de Guillaume, aucun chemin absolu, aucun nom ni chemin de son
@@ -52,18 +53,16 @@ fichier ne garde que ce que le dépôt ne dit pas de lui-même.
 Les priorités sont dans `AVANCEMENT.md` §4 et §5, et c'est Guillaume qui les fixe : ne choisis pas à sa place.
 - Le plan Two Sigma est fermé depuis le 23/09 (`docs/RESULTS_TWOSIGMA.md`) : il n'y a plus rien à lire, et
   `scripts/run_twosigma_tree.py` refuse toute seconde lecture.
-- Fermer l'arbre AHL. Le pré-enregistrement verrouillé est `docs/PRESPEC_AHL.md` (commit `92e4e9e`) ; ne le modifie
-  pas. A est réfuté sur le signe, B1 indécidable (MDE à 49,6 % de l'erreur moyenne contre une limite de 25 %, 52,2 %
-  en rendements log), C0 passé à la lettre seulement (+0,067 de Sharpe brut, t 0,22, 2016-2026). C1 est un test de
-  portefeuille que le §9 déclare sous-puissant d'avance (seuil 0,331). Prends `scripts/run_ahl_level_b.py` pour
-  modèle : instrument, MDE sous le nul, critère écrit et commité avant le chiffre, puis la lecture, qui est un essai
-  à journaliser avec `regime_lab.analysis.trials.log`. Garde le garde qui refuse un verdict sur une lecture non
-  finie. Si C tombe, écris la fermeture (§14, niveau D) : une mort propre sur tout l'arbre est un résultat valide.
-- Deux points à ne pas trancher seul. A1 a été lu sur la jambe (63,5), alors que le §4 verrouillé désigne (126,10)
-  comme jambe principale : la lecture principale reste due, c'est un essai et une décision sur l'arbre, demande à
-  Guillaume. `pilotage/mesures_brutes/` (non versionné) contient les scripts de mesure des cinq plans et des
-  contre-expertises A4, avec des chemins absolus et privés : les passer en configuration ou en `Path(__file__)`
-  avant de les commiter.
+- L'arbre AHL est fermé depuis le 28/11 (`docs/RESULTS_AHL.md`, niveau C dans `docs/RESULTS_AHL_LEVEL_C.md`). Le
+  pré-enregistrement verrouillé est `docs/PRESPEC_AHL.md` (commit `6a3e41b`, `92e4e9e` avant la réécriture du
+  29/10) ; ne le modifie pas. C1 a été lu une fois et `scripts/run_ahl_level_c.py` refuse toute seconde lecture.
+- Un point à ne pas trancher seul. A1 a été lu sur la jambe (63,5), alors que le §4 verrouillé désigne (126,10)
+  comme jambe principale : la lecture principale reste due. Son instrument et son critère sont commités
+  (`scripts/run_ahl_level_a_headline.py`), son seuil est mesuré (1,59 point, décidable), rien n'est lu. C'est un
+  essai et une décision sur l'arbre : le script refuse `--read` sans `--order "<texte de l'ordre de Guillaume>"`.
+  Si elle est lue, `docs/RESULTS_AHL.md` dit quelles phrases changent.
+- `pilotage/mesures_brutes/` est versionné depuis le 28/11, sans chemin absolu ni privé. Quatre de ses scripts
+  lisent des données du dépôt privé voisin par une variable d'environnement et ne se relancent pas d'ici.
 
 ## Citer les résultats sans les déformer
 
@@ -75,6 +74,10 @@ citer.
 - Le +3,93 points de R² sur la volatilité future est « au-delà d'une règle de volatilité passée », jamais « au-delà
   du VIX » : au-delà du VIX il n'ajoute que +0,20 point, t −1,34 (`docs/RESULTS_CRISE.md`, test P).
 - AHL niveau B est indécidable, ce qui n'est pas un échec.
+- L'arbre AHL ne contient qu'un négatif résolu : A1, sur la jambe de sensibilité (63,5), Δ −0,068 point pour un
+  seuil de 2,12. Ne dis pas « A1 réfuté » sans la jambe. C1 est mort sur les coûts et nul par KX, deux verdicts
+  fixés avant sa lecture (−0,825 de Sharpe net sous un seuil de 0,865) : cela ne dit pas que « l'effet est absent ».
+  La porte C0 vaut +0,253 de Sharpe brut (t 0,84), jamais +0,067 : ce chiffre du 22/09 n'avait pas de code.
 - Le livre de 9 stratégies à 1,52 de Sharpe brut (2005-2026) n'est pas un résultat de régime, et c'est un plafond :
   sans coût, stratégies choisies en connaissant ces années.
 - Le SJM entre en stress tard et y reste pendant les reprises, en partie à cause des réestimations : trois des six
@@ -113,9 +116,10 @@ Pour une étude qui teste un usage en trading (dimensionnement, interrupteur), e
 
 ## Les sept pièges qui se sont produits ici
 
-1. Un chiffre publié sans code commité, cinq fois ; la dernière, les scripts des mesures qui ont fondé les cinq
+1. Un chiffre publié sans code commité, six fois ; la cinquième, les scripts des mesures qui ont fondé les cinq
    plans vivaient dans un dossier temporaire. Relance le code avant d'écrire un nombre, et n'écris pas une mesure qui
-   compte dans un dossier temporaire.
+   compte dans un dossier temporaire. La sixième : la porte C0 d'AHL (+0,067), dont le script n'a jamais été
+   retrouvé et dont le chiffre ne se reconstruit pas.
 2. La troncature déguisée en signal, deux fois.
 3. Un NaN qui se lit comme un verdict : tout script de décision refuse de rendre un verdict sur une lecture non finie.
 4. Comparer des niveaux de prix à des rendements : `trend_universe*.parquet` stocke des prix.

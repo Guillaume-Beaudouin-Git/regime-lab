@@ -283,7 +283,8 @@ automatiquement par toute session ouverte ici. Ce fichier-ci en est le détail.
 5. ~~A4 — les six critères~~ **FAIT**, `588202a`. **KILL**, quatre contre-expertises.
 6. ~~B1 à B12 — l'hygiène~~ **FAITS**, `9e507f4` et `53cd23f`. Douze sur douze.
 7. ~~AHL jour 1 et niveau A~~ **FAITS**, `630ee16` et `f5b70c1`. **A1 réfuté sur le
-   signe**, et pas par manque de puissance.
+   signe**, et pas par manque de puissance, **mais sur la jambe de sensibilité (63,5)** :
+   la jambe principale (126,10) du verrou n'a pas été lue (voir l'item 12).
 
 8. ~~AHL niveau B~~ **FAIT le 22/09 au soir**, `9602526`, `6812bca`, `4dd0eb6`. **B1
    indécidable**, non lu, aucun essai dépensé : le MDE vaut 49,6 % de l'erreur moyenne
@@ -335,7 +336,25 @@ automatiquement par toute session ouverte ici. Ce fichier-ci en est le détail.
 ### ⟶ 12. ENSUITE — voir `AVANCEMENT.md` §4 et §5
 
 Dans l'ordre proposé : ~~la présentation de 10 minutes~~ (**FAITE le 25/09**, oral et dossier) ; ~~les instruments et les
-lectures Two Sigma~~ (**FAIT le 23/09**, arbre fermé, voir l'item 11) ; la fermeture de l'arbre AHL (le MDE de C1,
-et la décision sur la lecture A1 principale sur (126,10)) ; le nettoyage et le commit de
-`pilotage/mesures_brutes/` ; puis le plan Bridgewater. La porte G0 de Rentec reste la
+lectures Two Sigma~~ (**FAIT le 23/09**, arbre fermé, voir l'item 11) ; ~~la fermeture de l'arbre AHL~~
+(**FAITE le 28/11**, voir ci-dessous) ; ~~le nettoyage et le commit de `pilotage/mesures_brutes/`~~
+(**FAIT le 28/11**, voir ci-dessous) ; puis le plan Bridgewater. La porte G0 de Rentec reste la
 moins chère (1,5 j), mais ses données sont dans le dépôt privé voisin : Guillaume seul.
+
+**Fait le 28/11/2026.**
+
+- **L'arbre AHL est fermé** (`docs/RESULTS_AHL_LEVEL_C.md`, fermeture `docs/RESULTS_AHL.md`).
+  La porte C0 est recalculée depuis le texte verrouillé, parce que le +0,067 publié le
+  22/09 n'avait pas de code et ne se reconstruit pas : +0,253 de Sharpe brut sur
+  2016-2026, t 0,84, donc passée à la lettre seulement. C1 est **mort sur les coûts**
+  (+6,07 % par an de traînée contre une ligne de mort à 3,31 %) et **nul par KX** (bêta
+  0,572), les deux fixés avant toute lecture, sur une paire qui ne résout que 0,865 de
+  Sharpe. C1 a été lu une fois, comme le §9 le demande : −0,825 de Sharpe net. Critère
+  commité avant le chiffre, instrument relu par un agent indépendant avant sa première
+  exécution, deux essais journalisés (C0, C1).
+- **Reste due : la lecture d'A1 sur la jambe principale (126,10).** L'instrument et le
+  critère sont commités (`scripts/run_ahl_level_a_headline.py`), le seuil mesuré vaut
+  1,59 point, la question est décidable, rien n'est lu. C'est un essai et une décision
+  de Guillaume ; le script refuse `--read` sans le texte de son ordre.
+- **`pilotage/mesures_brutes/` est dans git**, chemins absolus et privés retirés ; les
+  données d'entrée sont dans `data/raw/plans/`. Voir son `README.md` et `RELANCE.md`.
