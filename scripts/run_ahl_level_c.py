@@ -23,7 +23,9 @@ its printed output survives, and that file is dated 12:50, twelve minutes BEFORE
 was committed at 13:02. The lock's sentence "no statistic of the tree has been read" is
 therefore not true of C0; its criterion, "gross and positive over 2016-2026", had been
 in the plan since the night before. `scripts/audit_ahl_c0_gate.py` runs the constructions
-the frozen text admits, and their neighbours, and none returns the published figure.
+the frozen text admits, and their neighbours. None returns the three published figures
+together; the 2016-2026 one alone is returned on the sensitivity panel (wording corrected
+after the reading, 2026-11-28: the first version said no construction returned it).
 
 The gate is therefore recomputed here from the frozen text. That is a deviation from the
 reading of record, declared in `docs/PROTOCOL_FREEZE.md`, and it is not blind: the audit
@@ -107,8 +109,8 @@ from exposures and second moments only, and printed before any mean:
                  0.02. Blocking: a violation is a construction defect, the run stops
                  there and nothing is concluded
     KZ, §12      the leverage cap binding on more than 5% of sessions is a design
-                 failure: the construction is to be rebuilt, the run stops, nothing is
-                 concluded
+                 failure: "the construction is rebuilt and the pre-cap result published
+                 alongside". This script stops there and concludes nothing
     cost, §6     "the hypothesis is dead on cost when the incremental drag reaches the
                  tree-corrected MDE of 0.331 Sharpe, i.e. 3.31%/year". The two figures
                  are the same thing only at a 10% volatility, which the arm does not
@@ -546,8 +548,8 @@ def main() -> None:
 
     # ------------------------------------------------------------------ C0
     print(f"\n{RULE}\n0.  THE GATE C0 — unconditional, gross of costs, read on 2026-09-22\n")
-    print("   The figure published that day (+0.067, t 0.22) has no committed code and is")
-    print("   not reproduced by any admissible construction: scripts/audit_ahl_c0_gate.py.")
+    print("   The figures published that day (+0.067, t 0.22 for the gate) have no committed")
+    print("   code and are not reproduced together: scripts/audit_ahl_c0_gate.py.")
     print("   The gate of record is the first row below. Gross Sharpe, then HAC lag 6 t.\n")
     gate = gate_table(PANEL)
     print(f"   {'leg R, gross of costs':<32}{'2016-2026':>16}{'before 2016':>16}"

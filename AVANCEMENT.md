@@ -316,8 +316,8 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
   - **La porte C0.** Le +0,067 publié le 22/09 n'avait pas de code et ne se reconstruit
     pas (138 constructions essayées, `scripts/audit_ahl_c0_gate.py`). Recalculée depuis le
     texte verrouillé, la prime de retournement à 5 jours vaut **+0,253 de Sharpe brut sur
-    2016-2026, t 0,84** : la porte passe à la lettre. Son signe dépend du panneau (+0,069
-    sur le panneau de sensibilité). Cette porte avait été lue douze minutes avant le
+    2016-2026, t 0,84** : la porte passe à la lettre. Sa taille dépend du panneau (+0,069
+    sur le panneau de sensibilité) et son signe de la construction. Cette porte avait été lue douze minutes avant le
     commit du verrou ; c'est déclaré dans `docs/PROTOCOL_FREEZE.md`.
   - **C1.** Avant toute lecture, l'instrument montre que le dispositif est **mort sur les
     coûts** (+6,07 % par an de traînée contre une ligne de mort écrite d'avance à

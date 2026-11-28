@@ -1,0 +1,27 @@
+==============================================================================
+AHL LEVEL C — POSITIONS OF LEG R IN NOTIONAL, BEFORE THE PORTFOLIO MULTIPLIER
+==============================================================================
+
+   the cap of §5 is on the scale 0.10 / sigma_63: 3.0
+
+   the base, leg S, on trending sessions
+      sessions 2,362; largest position: median 3.00, p95 3.00, max 3.00
+      sessions with a position above 3.0: 0; instrument-sessions above it: 0 of 107,425 held (0.0%)
+      most often: none
+   the base, leg S, on consolidating sessions (what the arm gives up)
+      sessions 2,607; largest position: median 3.00, p95 3.00, max 3.00
+      sessions with a position above 3.0: 0; instrument-sessions above it: 0 of 119,047 held (0.0%)
+      most often: none
+   leg R as the arm holds it, on consolidating sessions
+      sessions 2,607; largest position: median 3.32, p95 5.06, max 9.07
+      sessions with a position above 3.0: 1,729; instrument-sessions above it: 3,519 of 119,043 held (3.0%)
+      most often: SHY 1,111 (fixed_income), AGG 619 (cash_vehicle), TIP 289 (cash_vehicle), DX-Y.NYB 280 (currency), CAD=X 241 (currency), IEF 135 (fixed_income)
+   leg R of the gate C0, 2016-2026
+      sessions 2,788; largest position: median 3.13, p95 4.30, max 5.22
+      sessions with a position above 3.0: 1,503; instrument-sessions above it: 3,046 of 128,181 held (2.4%)
+      most often: SHY 1,074 (fixed_income), AGG 598 (cash_vehicle), TIP 418 (cash_vehicle), IEF 208 (fixed_income), CAD=X 173 (currency), HYG 169 (cash_vehicle)
+
+   leg R, consolidating sessions: 35.4% of held instrument-sessions carry
+   more than one times their own scale (the base never does)
+
+==============================================================================

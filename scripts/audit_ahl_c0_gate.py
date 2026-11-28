@@ -27,6 +27,12 @@ labelled as such: one multiplies weights by log returns, which is not a P&L, and
 scales by a volatility that contains the session's own return, which is look-ahead. They
 stay in the list because the list is the search, and they are left out of every count.
 
+Two differences from the instrument, so that the same label is not read as the same
+number: this script keeps the burn-in sessions of each book as zeros and prints the plain
+t of the mean, where `run_ahl_level_c.py` trims the burn-in and prints a HAC lag 6 t.
+The 2016-2026 cell is the same in both; the two other periods differ in the third
+decimal.
+
 Usage:
     .venv/bin/python scripts/audit_ahl_c0_gate.py
 """
@@ -141,6 +147,7 @@ def main() -> None:
 
     gate_cells: list[tuple[str, str, float]] = []
     matches = 0
+    gate_alone: list[str] = []
     for panel in PANELS:
         full = pd.read_parquet(CACHE / f"{panel}.parquet")
         for label, prices in (("signals on the whole history", full),
@@ -164,6 +171,8 @@ def main() -> None:
                 gate_cells.append((panel, name, values["2016-2026"]))
                 if all(abs(values[k] - PUBLISHED[k]) < 0.0015 for k in PUBLISHED):
                     matches += 1
+                elif abs(values["2016-2026"] - PUBLISHED["2016-2026"]) < 0.0005:
+                    gate_alone.append(f"{name} on {panel}, {label}")
             print()
 
     gate = np.array([v for _, _, v in gate_cells])
@@ -173,6 +182,9 @@ def main() -> None:
     print(RULE)
     print(f"   admissible cells run: {len(gate)}; cells returning the published triple to "
           f"the third decimal: {matches}")
+    print(f"   cells returning the published 2016-2026 figure alone: {len(gate_alone)}")
+    for cell in gate_alone:
+        print(f"      {cell}")
     print(f"   the 2016-2026 cell: {int((gate > 0).sum())} positive of {len(gate)}, from "
           f"{gate.min():+.3f} to {gate.max():+.3f}")
     print(f"   constructions §4 admits: {int((admitted > 0).sum())} positive of "

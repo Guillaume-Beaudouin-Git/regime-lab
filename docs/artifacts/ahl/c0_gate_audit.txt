@@ -175,6 +175,9 @@ AUDIT OF THE AHL GATE C0 — the unconditional 5-day reversal premium, gross
 
 ==============================================================================
    admissible cells run: 138; cells returning the published triple to the third decimal: 0
+   cells returning the published 2016-2026 figure alone: 2
+      §4 own 10% target on trend_universe_m1_verified, signals on the whole history
+      §4 own 10% target on trend_universe_m1_verified, history cut at 2003-07-17 first
    the 2016-2026 cell: 112 positive of 138, from -0.083 to +0.767
    constructions §4 admits: 22 positive of 24, from -0.083 to +0.266
    of which on the headline panel: 8 positive of 8, from +0.179 to +0.253

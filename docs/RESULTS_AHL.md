@@ -12,7 +12,8 @@ exposure. It was the first study of the programme to leave all four axes of the 
 earlier refutations at once.
 
 **It closes without a positive result.** No level passes. One level is a resolved
-negative; the other two are not results about the effect.
+negative about the mechanism. One is undecidable. The third is a resolved loss, net of
+costs, of a device the lock had already voided, and says nothing about the mechanism.
 
 ## Level by level
 
@@ -22,8 +23,8 @@ negative; the other two are not results about the effect.
 | A2 | portfolio, speed switch | not built: A1 fell on the leg that was read, and §9 lists A2 as reported, never decisive | nothing |
 | **B1** | does a correlation break predict the book's volatility miss? | **undecidable, not read**: the threshold is 49.6% of the mean miss against a limit of 25% written beforehand | nothing about the effect. The book-level test cannot see it |
 | B2 | portfolio, reset covariance | not built | nothing |
-| **C0** | is the unconditional 5-day reversal premium positive, gross, over 2016-2026? | **passes to the letter**: +0.253, t 0.84, recomputed from the frozen text because the figure first published (+0.067) had no code | the gate opens on a number indistinguishable from zero, whose sign depends on the panel |
-| **C1** | portfolio: trend when trending, reversal when consolidating | **dead on cost and void by KX before any mean was read**; read once all the same: −0.825 of net Sharpe under a threshold of 0.865 | the device cannot pass: its cost alone is 1.8 times the death line of §6. Nothing about a gross conditional effect, which the test cannot resolve |
+| **C0** | is the unconditional 5-day reversal premium positive, gross, over 2016-2026? | **passes to the letter**: +0.253, t 0.84, recomputed from the frozen text because the figure first published (+0.067) had no code | the gate opens on a number indistinguishable from zero, whose size depends on the panel (+0.069 on the sensitivity panel) and whose sign depends on the construction |
+| **C1** | portfolio: trend when trending, reversal when consolidating | **dead on cost and void by KX before any mean was read**; read once all the same: −0.825 of net Sharpe under a threshold of 0.865 | the device cannot pass, and it loses: net, the gap is 3.6 standard errors below zero, beyond the tree-corrected 2.638. Its cost alone is 1.8 times the locked death line of §6 (against the pair's own resolution, 0.865, the cost would not reach the line). Nothing about a gross conditional effect, which the test cannot resolve |
 
 Documents: `RESULTS_AHL_LEVEL_A.md`, `RESULTS_AHL_LEVEL_B.md`, `RESULTS_AHL_LEVEL_C.md`.
 
@@ -35,8 +36,9 @@ Documents: `RESULTS_AHL_LEVEL_A.md`, `RESULTS_AHL_LEVEL_B.md`, `RESULTS_AHL_LEVE
    **Partly.** The four axes were crossed, and the numbers exist: the latent is
    orthogonal to volatility (r = +0.096 Pearson, −0.044 Spearman against VOL63, §1); the
    detector fires 12.81 changepoints a year and the state changes 128 times in 19 years,
-   against 13 in 24 for the programme's classifier; the device is exposure-neutral
-   (P-E holds to 2 × 10⁻¹⁶ at level C); the object is a library and not one book. But a
+   against 13 in 24 for the programme's classifier; the level-C device is gross-neutral
+   by construction, though its β on the base is 0.572, which KX counts as a change of
+   exposure; the object is a library and not one book. But a
    qualifier only "drops off" where a test with power said no, and that happened once:
    A1, on F′. The honest sentence is narrower than §14 hoped:
 
@@ -54,9 +56,11 @@ Documents: `RESULTS_AHL_LEVEL_A.md`, `RESULTS_AHL_LEVEL_B.md`, `RESULTS_AHL_LEVE
 3. *"A pre-declared cost frontier at 13.5 bp for the whole switching family."* **Yes
    for the speed switch, and a measured one for the reversal switch.** §6 derived 13.5
    bp for F and 7.9 bp for F′ from flip rates. Level C measured its own: the reversal
-   switch dies at **1.58 bp** of blended round-trip cost and pays 2.90 at the headline
-   schedule. Any device that swaps a slow signal for a 5-session one on half the
-   sessions sits on the wrong side of that line before it earns anything.
+   switch dies at **1.58 bp** of blended round-trip cost (1.62 in Sharpe units; §6's
+   line has two) and pays 2.90 at the headline schedule. This device, which swaps a slow
+   signal for a 5-session one on half the sessions, sits on the wrong side of the locked
+   line before it earns anything. The line is the locked 0.331; measured against the
+   pair's own resolution it would sit near 4.2 bp, above what the device pays.
 
 4. *"A signal-level denominator of 138 audited legs."* **No: 92.** The panel that was
    read holds the slow leg and F′ on 46 instruments. The 46 legs of F enter only if the
@@ -98,9 +102,11 @@ what it identifies a trend regime.
 - **A1 was read on the leg the lock had discarded.** The code fixed (63, 5) while §4
   named (126, 10).
 - **Its exposure rules were written for one level and applied to three.** KX cannot
-  be met by a device that replaces the leg; P-E and daily volatility targeting cannot
-  both hold for a demeaned leg. A lock should run its own kill criteria against each
-  level's construction, on paper, before it is committed.
+  be met by a device that replaces the leg; P-E and daily volatility targeting pull
+  apart for a demeaned leg, and this construction kept the first exactly and gave up
+  the second; the cap on the risk scale stops capping the position once the sign is
+  demeaned. A lock should run its own kill criteria against each level's construction,
+  on paper, before it is committed.
 - **Its portfolio bar was one number for three arms.** 0.331 was derived for an arm
   correlated 0.9 with the base. The level-C arm is correlated 0.58 and resolves 0.865.
 
@@ -110,8 +116,13 @@ Six primaries were declared (§11). Read: A1 (on the wrong leg, logged with
 `fast=[63, 5]` and annotated), C0 (first by uncommitted code and never logged; now
 logged from committed code), C1. Not read: B1, undecidable. Not built: A2, B2. The
 register holds four rows for the tree, in families `ahl_level_a` and `ahl_level_c`.
-Holm over the six rejects nothing: no reading is in the stated direction except the
-gate, at t 0.84.
+Holm over the six rejects nothing in the stated direction: the gate reads positive at
+t 0.84 and nothing else is positive. In the opposite direction C1 does reject: its
+daily difference has a HAC t of −3.63 against the tree-corrected 2.638. That is a net
+loss, most of it cost, of a device the lock had voided.
+
+The C1 reading and the figures of its instrument were recomputed by an independent
+agent of another model, with its own implementation; every figure matches.
 
 ## What stays open
 
