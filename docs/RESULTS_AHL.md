@@ -19,7 +19,7 @@ costs, of a device the lock had already voided, and says nothing about the mecha
 
 | level | test | what happened | what it establishes |
 |---|---|---|---|
-| **A1** | panel: does the state shift the hit rate of the fast signal against the slow one? | **read on both legs.** Headline leg F = (126, 10), 2026-11-28: Δ = **−0.191 points** against a threshold of 1.59, wrong sign. Sensitivity leg F′ = (63, 5), 2026-09-22: Δ = −0.068 against 2.12, wrong sign | a resolved negative on the leg the lock names and on its sensitivity: the instrument sees 1.6 to 2.1 points and the effect is a tenth of that or less, wrong-signed |
+| **A1** | panel: does the state shift the hit rate of the fast signal against the slow one? | **read on both legs.** Headline leg F = (126, 10), 2026-11-28: Δ = **−0.191 points** against a threshold of 1.59. Sensitivity leg F′ = (63, 5), 2026-09-22: Δ = −0.068 against 2.12. KA1 on both: negative, and far below the threshold | a resolved absence on the leg the lock names and on its sensitivity: the instrument sees 1.6 to 2.1 points and reads a tenth of that or less. The sign of so small a gap is not itself resolved |
 | A2 | portfolio, speed switch | not built: A1 fell on the leg that was read, and §9 lists A2 as reported, never decisive | nothing |
 | **B1** | does a correlation break predict the book's volatility miss? | **undecidable, not read**: the threshold is 49.6% of the mean miss against a limit of 25% written beforehand | nothing about the effect. The book-level test cannot see it |
 | B2 | portfolio, reset covariance | not built | nothing |
@@ -45,7 +45,7 @@ Documents: `RESULTS_AHL_LEVEL_A.md`, `RESULTS_AHL_LEVEL_B.md`, `RESULTS_AHL_LEVE
    > On 46 instruments over 2007-2026, a change-point state on path efficiency does not
    > move the relative accuracy of a faster trend signal against a (252, 21) one. On the
    > (126, 10) leg the pre-registration names, the test resolves 1.59 points and reads
-   > −0.191; on (63, 5), it resolves 2.12 and reads −0.068. Both have the wrong sign. The
+   > −0.191; on (63, 5), it resolves 2.12 and reads −0.068. Both are inside their null. The
    > two other mechanisms the tree proposed could not be tested on this sample: one is
    > undecidable at book level, and the other is a device the lock's own rules void.
 
@@ -130,7 +130,8 @@ agent of another model, with its own implementation; every figure matches.
 ## What stays open
 
 - ~~A1 on the headline leg (126, 10).~~ **Read on 2026-11-28, on Guillaume's written
-  order, and refuted on the sign**: Δ = −0.191 points for a threshold of 1.59
+  order, and killed by KA1**: Δ = −0.191 points for a threshold of 1.59, recomputed
+  independently to the last digit
   (`docs/artifacts/ahl/a1_headline_reading.txt`, `RESULTS_AHL_LEVEL_A.md`). Nothing of
   the pre-registered tree is owed any more.
 - The panel version of B (do pairwise covariance forecasts fail after a break, across

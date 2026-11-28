@@ -269,5 +269,5 @@ logged, and C1.
 Nowhere further. `docs/RESULTS_AHL.md` is the closure, and it says what the tree
 does and does not establish, level by level. The one reading that was still owed when
 this document was written, A1 on the headline leg (126, 10), was ordered and made on
-2026-11-28: −0.191 points for a threshold of 1.59, wrong sign
+2026-11-28: −0.191 points for a threshold of 1.59, killed by KA1
 (`RESULTS_AHL_LEVEL_A.md`).

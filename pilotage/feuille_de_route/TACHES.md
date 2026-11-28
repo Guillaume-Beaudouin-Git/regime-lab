@@ -353,7 +353,8 @@ moins chère (1,5 j), mais ses données sont dans le dépôt privé voisin : Gui
   commité avant le chiffre, instrument relu par un agent indépendant avant sa première
   exécution, deux essais journalisés (C0, C1).
 - **A1 lu sur la jambe principale (126,10) le 28/11, sur l'ordre écrit de Guillaume :
-  réfuté sur le signe**, Δ −0,191 point pour un seuil de 1,59 mesuré avant lecture
+  il tombe sous KA1**, Δ −0,191 point pour un seuil de 1,59 mesuré avant lecture
+  (négatif et à 12 % du seuil : l'instrument ne voit rien)
   (`docs/RESULTS_AHL_LEVEL_A.md`, dernière section). Plus rien de l'arbre n'est dû.
 - **Deux lectures adverses de tout le dépôt le 28/11** : aucune fuite, tous les chiffres
   de tête se reproduisent, mais les deux résultats « positifs » de l'étude principale

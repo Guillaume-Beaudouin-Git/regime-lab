@@ -59,8 +59,8 @@ Les priorités sont dans `AVANCEMENT.md` §4 et §5, et c'est Guillaume qui les 
 - L'arbre AHL est fermé depuis le 28/11 (`docs/RESULTS_AHL.md`, niveau C dans `docs/RESULTS_AHL_LEVEL_C.md`). Le
   pré-enregistrement verrouillé est `docs/PRESPEC_AHL.md` (commit `6a3e41b`, `92e4e9e` avant la réécriture du
   29/10) ; ne le modifie pas. C1 a été lu une fois et `scripts/run_ahl_level_c.py` refuse toute seconde lecture.
-- A1 d'AHL a été lu sur la jambe principale (126,10) le 28/11, sur l'ordre écrit de Guillaume : réfuté sur le
-  signe (Δ −0,191 point pour un seuil de 1,59). `scripts/run_ahl_level_a_headline.py` refuse toute seconde
+- A1 d'AHL a été lu sur la jambe principale (126,10) le 28/11, sur l'ordre écrit de Guillaume : il tombe sous KA1
+  (Δ −0,191 point pour un seuil de 1,59). `scripts/run_ahl_level_a_headline.py` refuse toute seconde
   lecture. Plus rien de l'arbre AHL n'est dû.
 - `pilotage/mesures_brutes/` est versionné depuis le 28/11, sans chemin absolu ni privé. Quatre de ses scripts
   lisent des données du dépôt privé voisin par une variable d'environnement et ne se relancent pas d'ici.
@@ -90,7 +90,8 @@ citer.
   privé voisin : dis-le chaque fois que tu écris « critère écrit avant la lecture » à leur sujet. Le registre
   d'essais est un minorant : dix scripts et les deux chantiers n'y écrivent pas.
 - L'arbre AHL ne contient qu'un négatif résolu : A1, sur ses deux jambes (Δ −0,191 point pour un seuil de 1,59 sur
-  (126,10) ; −0,068 pour 2,12 sur (63,5)). B1 est indécidable. C1 est mort sur les coûts et nul par KX, deux verdicts
+  (126,10) ; −0,068 pour 2,12 sur (63,5)). Dis « l'instrument ne voit rien », pas « l'effet est de signe
+  contraire » : un écart à 12 % de son seuil n'a pas de signe résolu. B1 est indécidable. C1 est mort sur les coûts et nul par KX, deux verdicts
   fixés avant sa lecture (−0,825 de Sharpe net sous un seuil de 0,865) : cela ne dit pas que « l'effet est absent ».
   La porte C0 vaut +0,253 de Sharpe brut (t 0,84), jamais +0,067 : ce chiffre du 22/09 n'avait pas de code.
 - Le livre de 9 stratégies à 1,52 de Sharpe brut (2005-2026) n'est pas un résultat de régime, et c'est un plafond :

@@ -105,7 +105,7 @@ pré-enregistrements ne changent pas.
 | Réplication Shu (2024) | partielle, une ligne retirée | `docs/REPLICATION_SHU2024.md` |
 | Barrière propfirm | nul sur les nuls | `docs/RESULTS_BARRIER.md`, `NOTE_BARRIER_FR.md` |
 | Véhicule de tendance, 46 instruments | **KILL** : Sharpe net en excess +0,359 | `docs/RESULTS_TREND_VEHICLE.md` |
-| AHL niveau A — sélection de vitesse | **réfuté sur le signe, sur les deux jambes** : jambe principale (126,10), Δ −0,191 point pour un seuil de 1,59 (lue le 28/11) ; jambe de sensibilité (63,5), Δ −0,068 pour 2,12 (lue le 22/09) | `docs/RESULTS_AHL_LEVEL_A.md` |
+| AHL niveau A — sélection de vitesse | **réfuté par KA1 sur les deux jambes (écart négatif et très sous le seuil : l'instrument ne voit rien)** : jambe principale (126,10), Δ −0,191 point pour un seuil de 1,59 (lue le 28/11) ; jambe de sensibilité (63,5), Δ −0,068 pour 2,12 (lue le 22/09) | `docs/RESULTS_AHL_LEVEL_A.md` |
 | AHL niveau B — rupture de corrélation | **indécidable**, non lu, aucun essai dépensé (22/09 au soir) | `docs/RESULTS_AHL_LEVEL_B.md` |
 | AHL niveau C — retournement en consolidation | porte C0 **passée à la lettre** (+0,253 brut, t 0,84) ; C1 **mort sur les coûts et nul par KX** avant lecture, lu une fois : −0,825 de Sharpe net sous un seuil de 0,865 (28/11) | `docs/RESULTS_AHL_LEVEL_C.md` |
 | AHL — fermeture de l'arbre | **fermé sans résultat positif** : un négatif résolu (A1, sur les deux jambes), un indécidable, un dispositif que le verrou annule | `docs/RESULTS_AHL.md` |
@@ -343,9 +343,10 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
     échec ; C1 est un test qui ne peut pas voir un effet ordinaire. La phrase « l'effet
     est absent » ne vaut donc que pour A1.
 - **A1 a été lu sur la jambe principale (126,10) le 28/11, sur l'ordre écrit de
-  Guillaume, et il est réfuté sur le signe** : Δ −0,191 point de taux de réussite pour un
-  seuil de 1,59 mesuré avant lecture. Le signal lent bat le rapide dans les deux états,
-  de 0,25 point en consolidation et de 0,06 en tendance. Un essai, journalisé avec le
+  Guillaume, et il tombe sous KA1** : Δ −0,191 point de taux de réussite pour un seuil
+  de 1,59 mesuré avant lecture, soit 12 % de ce que l'instrument résout. C'est « ne rien
+  voir », pas « voir un effet négatif » : le signe d'un écart aussi petit n'est pas
+  résolu. Recalculé le même jour par un agent indépendant, au dernier chiffre. Un essai, journalisé avec le
   texte de l'ordre (`docs/artifacts/ahl/a1_headline_reading.txt`). Plus rien de l'arbre
   pré-enregistré n'est dû.
 - **`pilotage/mesures_brutes/` est dans git** : 89 fichiers, chemins absolus et privés

@@ -119,21 +119,44 @@ criterion), and the reading was made once, on Guillaume's written order, which i
 with the trial. Output: `docs/artifacts/ahl/a1_headline_reading.txt`. (The stored text
 dates the order 16:58; it arrived at 16:48:56. The entry is left as written.)
 
-**A1 is refuted on the headline leg, on the sign.** Δ = **−0.191 points** of hit rate
-against a tree-corrected threshold of **1.587**, and the stated direction was positive.
-The reading sits at the 30.5th percentile of the rotation null.
+**A1 falls under KA1 on the headline leg.** Δ = **−0.191 points** of hit rate against a
+tree-corrected threshold of **1.587**, and the stated direction was positive. KA1 kills
+A1 when Δ is negative or below the threshold; here it is both. The reading sits at the
+30.5th percentile of the rotation null.
 
 | | fast **F** (126, 10) — the headline | slow S (252, 21) | F − S |
 |---|---|---|---|
 | consolidating, 2,607 sessions | 49.554% | 49.805% | **−0.251%** |
 | trending, 2,362 sessions | 49.387% | 49.447% | **−0.061%** |
 
-The same picture as on the sensitivity leg, a little sharper. The slow signal beats the
-fast one in both states. Where the thesis wants the fast signal to gain, in
-consolidation, it loses the most. Δ is 12% of what the instrument resolves, with the
-wrong sign.
+The same picture as on the sensitivity leg. Δ is 12% of what the instrument resolves.
+**That is seeing nothing, not seeing a negative effect.** The script's label, "wrong
+sign", is the branch of KA1 that fires first; it does not mean a reversed effect was
+found. A gap this small has no resolved sign: it is inside its null, and the four hit
+rates above are descriptive, with no interval attached.
 
-What changes: the refutation of A1 no longer rests on the leg §6 had discarded on cost.
+**Independent recomputation** (another model, its own implementation, the same day,
+without reading the statistic through the script): the four hit rates and Δ match to
+the last printed digit, and the same code gives −0.068 on (63, 5), as the register
+holds. It also varied what the lock leaves open, and reports the following; these
+variants are its own and are not committed code:
+
+- the statistic weights each instrument-session by its risk scale, pooled over dates.
+  Normalising by each date's gross, as the book does, keeps Δ negative; **equal
+  weights make it positive**. The sign depends on the weighting, which is one more
+  reason not to read it;
+- a session with a return of exactly zero counts as a miss for both signals, which is
+  why every hit rate sits under 50%; the two signals are scored on slightly different
+  sets of instrument-sessions; the state uses the running mean of ER63 since the last
+  changepoint where §5 says "posterior mean". Level A's reading shares all three;
+- across every variant it tried, |Δ| stays under a quarter of a point, against a
+  threshold of 1.59. KA1 kills A1 in all of them.
+
+**Order of events.** The order arrived at 16:48:56 (Paris) and the trial was logged at
+16:52:22. The text stored with the trial says 16:58, an error of the relay, corrected
+in `docs/PROTOCOL_FREEZE.md`; the entry itself is left as written.
+
+What changes: the verdict on A1 no longer rests on the leg §6 had discarded on cost.
 It holds on the leg the lock names. `RESULTS_AHL.md` is updated accordingly: the
 closure's main sentence loses its reservation and the audited legs are 138.
 
