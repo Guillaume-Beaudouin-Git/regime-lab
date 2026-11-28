@@ -1,0 +1,34 @@
+==============================================================================
+AHL LEVEL A1 — THE HEADLINE FAST LEG, F = (126, 10)
+==============================================================================
+
+   sample      2007-08-23 to 2026-09-10, 4,969 usable sessions, 46 instruments
+   detector    BOCPD hazard 1/250, 244 changepoints, 12.81 a year; dwell 21 sessions
+   state       trending on 47.5% of sessions, consolidating on 52.5%
+   signals     F disagrees with S on 26.1% of instrument-sessions; F' on 36.3%
+               (§1 Q3 disclosed 25.6% and 35.9% on the whole active sample)
+
+==============================================================================
+1.  THE INSTRUMENT — MDE under the null, no statistic read
+
+    mean block         se    MDE raw   MDE corrected
+            21    0.00421       1.18            1.59
+            63    0.00390       1.09            1.47
+           126    0.00369       1.03            1.39
+
+   rotation null, 400 draws: sd 0.00417, MDE corrected 1.57, centred at +0.005 points
+
+   decision threshold, tree-corrected   1.59 points
+   the same on F', read on 2026-09-22   2.12 points
+   decidability criterion               4.5 points
+
+   => DECIDABLE.
+
+==============================================================================
+2.  A1 ON THE HEADLINE LEG — NOT READ
+
+   Printing the statistic is A1, and A1 is a trial against
+   data/trials.parquet. The reading is Guillaume's to order:
+   re-run with --read --order "<his written order>", once.
+
+==============================================================================

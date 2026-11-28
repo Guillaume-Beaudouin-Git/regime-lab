@@ -43,9 +43,15 @@ THE CRITERION, WRITTEN BEFORE THE MDE OF THIS LEG IS PRODUCED:
     the instrument; it is not a reading of A1, and "thinner, therefore also null" is the
     inference `RESULTS_AHL_LEVEL_A.md` refuses to publish.
 
-    Seen AFTER the criterion and the expectation were written: this paragraph is
-    filled in by the commit that follows the first run of the instrument, and by
-    nothing else.
+    Seen AFTER the criterion and the expectation were written (first run of the
+    instrument, 2026-11-28, output in `docs/artifacts/ahl/a1_headline_instrument.txt`;
+    criterion committed at `897f040`): 4,969 usable sessions, the same state as level
+    A, 244 changepoints. F disagrees with S on 26.1% of instrument-sessions of this
+    sample and F' on 36.3%. Tree-corrected readings 1.59 / 1.47 / 1.39 points at blocks
+    21 / 63 / 126, and 1.57 for the rotation null, centred at +0.005 points. **The
+    threshold is 1.59 points, so the headline A1 is DECIDABLE**, a hair under the 1.6
+    to 2.0 expected. Unlike F', the widest reading is the shortest block. No statistic
+    of A1 on this leg has been read.
 
 THE DECISION, KA1 as locked, if A1 is read:
 
