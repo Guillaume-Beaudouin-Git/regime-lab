@@ -1,4 +1,12 @@
-"""AHL level A1 on the HEADLINE fast leg, F = (126, 10) — the reading that is still owed.
+"""AHL level A1 on the HEADLINE fast leg, F = (126, 10).
+
+READ ON 2026-11-28, on the author's written order: delta = -0.191 points against a
+threshold of 1.59, killed by KA1 (`docs/artifacts/ahl/a1_headline_reading.txt`,
+`docs/RESULTS_AHL_LEVEL_A.md`). The script refuses a second reading. Everything below
+was written BEFORE that reading and is kept as it stood: where it says the reading is
+owed or has not been made, it speaks of the day it was committed. The section of
+`CLAUDE.md` it cites, "Deux points à ne pas trancher seul", was removed once the order
+was given.
 
 `docs/PRESPEC_AHL.md` §4, locked at `92e4e9e`, names F = (126, 10) as the headline fast
 leg and F' = (63, 5) as "a declared sensitivity, not a separate trial". On 2026-09-22

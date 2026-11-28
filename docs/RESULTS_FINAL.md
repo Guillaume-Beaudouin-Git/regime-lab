@@ -82,7 +82,7 @@ alike — adds nothing.
 > −1.98 at a HAC lag of a year), and beyond the book's own HAR and the VIX, nothing. The
 > placebo is a median split of the variable already in the regression, so it could not
 > add anything; the project's own drawdown rule, in the state's place, adds +7.48 points
-> beyond the rank and +2.39 beyond the level, more than any model here. "The study's
+> beyond the rank and +2.39 beyond the level, more than A′ on both (+3.93 and +0.91). "The study's
 > strongest positive result" is a result about the rank.
 
 ## Layer 3 — timing rule against sizing rule, all eleven rows

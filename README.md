@@ -14,7 +14,7 @@
 > predicts volatility, not returns; none of the trading uses tested beats a one-line
 > volatility filter. The negative result is the result.
 > **An audit of 28 November 2026 narrows the two positive findings as well**: other one-line
-> rules (a drawdown, a longer volatility window, a credit spread) reach 89 to 93 % against
+> rules (a drawdown, a longer volatility window, a credit spread) reach 88 to 93 % against
 > NBER, and beyond the *level* of volatility, where the published test used its rank, the
 > state adds 0.9 point of R², not 3.93
 > ([`docs/RESULTS_AUDIT_BASELINES.md`](docs/RESULTS_AUDIT_BASELINES.md)).
@@ -122,7 +122,8 @@ Les lectures des études n'ont été faites qu'une fois. Leurs sorties complète
 commitées dans [`docs/artifacts/`](docs/artifacts/) pour les études lues dans ce dépôt
 depuis le 23 septembre. N'y ont pas leur sortie : le rebond obligataire, le véhicule de
 tendance (dans `pilotage/mesures_brutes/a4/`), la barrière, et les trois études lues dans
-le dépôt privé (couplages, six des neuf bascules refuge, budget de risque).
+le dépôt privé (les couplages, les bascules refuge de six stratégies sur neuf, les trois autres étant dans
+`docs/artifacts/partie2/`, et le budget de risque).
 
 ## Organisation du dépôt
 
@@ -159,7 +160,7 @@ AVANCEMENT.md    l'état du projet, l'inventaire des données, ce qui reste
    publié est le *rang* de la volatilité, qui efface l'ampleur des crises : au-delà de son
    *niveau*, l'état n'ajoute que +0,91 point (t −2,28, et −1,98 avec un retard d'un an), et
    une règle de drawdown d'une ligne en ajoute davantage que lui (même audit).
-3. **Aucun usage de trading n'en tire un gain démontré** (décompte dans `docs/presentation/PISTES_AMELIORATION.md`, « F1, l'entonnoir »). Sur 62 usages et 13 stratégies,
+3. **Aucun usage de trading n'en tire un gain démontré** (décompte des usages dans `docs/presentation/PISTES_AMELIORATION.md` §B.2 : 62 couplages et un test de prédiction, les « 63 tests » de sa figure F1). Sur 62 usages et 13 stratégies,
    aucun n'est jugé utile, et une règle d'une ligne (« la volatilité récente est-elle sous sa
    médiane ? ») fait aussi bien. Le régime ne change que **13 fois en 24 ans**, entre en
    stress tard et reste en stress pendant une grande partie des reprises, en partie à
@@ -199,8 +200,8 @@ re-estimated over 1926-2026 recognises 6 recessions of 14, no better than a vola
 (`docs/RESULTS_LONGHIST.md`). No use of it as a trading filter beats a one-line volatility
 rule; the state changes only 13 times in 24 years. An audit of 28 November 2026
 (`docs/RESULTS_AUDIT_BASELINES.md`) shows that the two positive figures depend on their
-opponent: other one-line rules reach 89 to 93% against NBER, and beyond the level of
+opponent: other one-line rules reach 88 to 93% against NBER, and beyond the level of
 volatility, not its rank, the state adds 0.9 point of R².
-None of four derived hypotheses in `chantiers/` is supported: one is falsified, one is
+None of the four derived hypotheses in `chantiers/` is supported: one is falsified, one is
 underpowered in every cell and two are not shown. The English description of the
 main study is in `docs/OVERVIEW_EN.md`.

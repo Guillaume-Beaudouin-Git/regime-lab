@@ -19,7 +19,7 @@ costs, of a device the lock had already voided, and says nothing about the mecha
 
 | level | test | what happened | what it establishes |
 |---|---|---|---|
-| **A1** | panel: does the state shift the hit rate of the fast signal against the slow one? | **read on both legs.** Headline leg F = (126, 10), 2026-11-28: Δ = **−0.191 points** against a threshold of 1.59. Sensitivity leg F′ = (63, 5), 2026-09-22: Δ = −0.068 against 2.12. KA1 on both: negative, and far below the threshold | a resolved absence on the leg the lock names and on its sensitivity: the instrument sees 1.6 to 2.1 points and reads a tenth of that or less. The sign of so small a gap is not itself resolved |
+| **A1** | panel: does the state shift the hit rate of the fast signal against the slow one? | **read on both legs.** Headline leg F = (126, 10), 2026-11-28: Δ = **−0.191 points** against a threshold of 1.59. Sensitivity leg F′ = (63, 5), 2026-09-22: Δ = −0.068 against 2.12. KA1 on both: negative, and far below the threshold | a resolved absence on the leg the lock names and on its sensitivity: the instrument sees 1.6 to 2.1 points and reads an eighth of that or less. The sign of so small a gap is not itself resolved |
 | A2 | portfolio, speed switch | not built: A1 fell on the leg that was read, and §9 lists A2 as reported, never decisive | nothing |
 | **B1** | does a correlation break predict the book's volatility miss? | **undecidable, not read**: the threshold is 49.6% of the mean miss against a limit of 25% written beforehand | nothing about the effect. The book-level test cannot see it |
 | B2 | portfolio, reset covariance | not built | nothing |
@@ -59,7 +59,7 @@ Documents: `RESULTS_AHL_LEVEL_A.md`, `RESULTS_AHL_LEVEL_B.md`, `RESULTS_AHL_LEVE
 3. *"A pre-declared cost frontier at 13.5 bp for the whole switching family."* **Yes
    for the speed switch, and a measured one for the reversal switch.** §6 derived 13.5
    bp for F and 7.9 bp for F′ from flip rates. Level C measured its own: the reversal
-   switch dies at **1.58 bp** of blended round-trip cost (1.62 in Sharpe units; §6's
+   switch dies at **1.58 bp** of blended round-trip cost (about 1.6 in Sharpe units; §6's
    line has two) and pays 2.90 at the headline schedule. This device, which swaps a slow
    signal for a 5-session one on half the sessions, sits on the wrong side of the locked
    line before it earns anything. The line is the locked 0.331; measured against the
@@ -82,14 +82,15 @@ The project's question is the identification of regime and trend, not a strategy
 that way, the tree tested whether the state "trending / consolidating" identifies the
 sessions where a trend signal is right.
 
-- With power: on F′ it does not. The slow signal beats the fast one by the same margin
-  in both states (−0.47 and −0.41 points).
+- With power: it does not, on either leg. The slow signal beats the fast one in both
+  states, and the two margins differ by 0.19 point on F (0.25 against 0.06) and by 0.07
+  on F′ (0.47 against 0.41), for thresholds of 1.59 and 2.12.
 - Descriptively, without a test, the level-C reading goes the same way and further.
   Gross, the trend leg earns +0.633 of Sharpe on the sessions the state calls
   consolidating and +0.448 on those it calls trending; the reversal leg earns +0.074
   and +0.718. The label is, if anything, upside down. Four sub-sample Sharpes on a
-  state that changes 128 times are not evidence; they are the reason not to expect the
-  owed reading to rescue the thesis, and "not expect" is not a measurement.
+  state that changes 128 times are not evidence. The headline reading of A1, made since,
+  did not rescue the thesis either.
 
 So the state is a different object from the programme's classifier (it is orthogonal
 to volatility, and twelve times faster), and this tree gives no support for calling

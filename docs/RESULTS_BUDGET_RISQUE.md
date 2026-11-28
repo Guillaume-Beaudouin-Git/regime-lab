@@ -25,7 +25,7 @@ rapportée.
 ## Le livre
 
 Neuf stratégies, les mêmes que dans les couplages précédents. **Aucune n'a été ajoutée ni
-retirée selon son Sharpe** : la tendance énergie, négative seule, reste dans le livre.
+retirée selon son Sharpe** : une stratégie dont le Sharpe seul est négatif reste dans le livre.
 - Chaque stratégie est ramenée à 10 % de sa volatilité de long terme (fenêtre expansive).
 - Toutes reçoivent le même budget de risque : c'est la parité de risque diagonale,
   autrement dit l'inverse de la volatilité.

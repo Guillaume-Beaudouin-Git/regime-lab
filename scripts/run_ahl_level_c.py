@@ -22,7 +22,7 @@ t 0.22) by a script that was never committed and is not in the rescued scratchpa
 its printed output survives, and that file is dated 12:50, twelve minutes BEFORE the lock
 was committed at 13:02. The lock's sentence "no statistic of the tree has been read" is
 therefore not true of C0; its criterion, "gross and positive over 2016-2026", had been
-in the plan since the night before. `scripts/audit_ahl_c0_gate.py` runs the constructions
+in the plan since 00:39 that day. `scripts/audit_ahl_c0_gate.py` runs the constructions
 the frozen text admits, and their neighbours. None returns the three published figures
 together; the 2016-2026 one alone is returned on the sensitivity panel (wording corrected
 after the reading, 2026-11-28: the first version said no construction returned it).

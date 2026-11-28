@@ -132,7 +132,8 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
   donc la question est indécidable à l'échelle du livre. Le verdict ne dépend pas du
   type de rendement (52,2 % en rendements logarithmiques).
 - **Les trois dépôts ne font plus qu'un**, avec leur historique : les identifiants de
-  commit cités comme preuves de pré-enregistrement existent toujours. L'environnement
+  commit cités comme preuves de pré-enregistrement existent toujours *(vrai le 22/09 ;
+  faux depuis la réécriture du 29/10 : `docs/COMMIT_MAP.md`)*. L'environnement
   Python est unique, les 122 tests passent, et la mesure du niveau B se reproduit à
   l'identique après la fusion.
 - **120 fichiers de mesure ont été sauvés de `/private/tmp`**, que le redémarrage du Mac
@@ -233,7 +234,7 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
   dépôt privé voisin ; 27 essais `sjm_haven_switch`, coût nul). 9 stratégies (les 8 des
   couplages + le momentum UMD) × 3 jambes (or, TLT, options = volatilité achetée).
   **Aucune bascule n'est utile.** L'or est la jambe qui détruit le moins (+0,00 à
-  +0,04 sur cinq stratégies hors momentum, mais −0,10 et −0,20 sur deux autres) ; les options détruisent partout sauf sur le momentum (−0,15 à
+  +0,04 sur cinq stratégies hors momentum, mais −0,01, −0,10 et −0,20 sur trois autres) ; les options détruisent partout sauf sur le momentum (−0,15 à
   −0,43 : +29 à +38 % en 2008, puis −18 à −23 % au rebond de 2009). **Momentum + or :
   0,47 → 0,77**, t +2,68, placebo 100 %, mais sous le MDE (0,62), surtout dû à l'arrêt du
   momentum (0,70), et la règle médiane de volatilité fait autant (0,82). C'est le cas
@@ -252,8 +253,8 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
 
 - **`docs/presentation/presentation_partie2.pdf`** (16 pages), généré par
   `scripts/build_presentation_partie2.py`. Il montre le filtre appliqué à **trois
-  stratégies choisies par Guillaume pour leurs profils opposés** : le momentum actions (le
-  filtre aide), le rebond obligataire de fin de mois (il est neutre) et la tendance crypto
+  stratégies choisies par Guillaume pour leurs profils opposés** : le momentum actions (écart
+  positif, sous-puissant), le rebond obligataire de fin de mois (il est neutre) et la tendance crypto
   (il pénalise). Il compare **six façons d'utiliser le filtre** : couper, réduire,
   basculer vers la tendance, or, obligations, options. Il ajoute la vérification du
   momentum sur 90 ans, le mécanisme de l'échec et la diversification. Les chiffres viennent
@@ -353,7 +354,8 @@ comptait 84 le 22/09, avant les études des 23 et 24 septembre et leurs calibrat
   résolu. Recalculé le même jour par un agent indépendant, au dernier chiffre. Un essai, journalisé avec le
   texte de l'ordre (`docs/artifacts/ahl/a1_headline_reading.txt`). Plus rien de l'arbre
   pré-enregistré n'est dû.
-- **`pilotage/mesures_brutes/` est dans git** : 89 fichiers, chemins absolus et privés
+- **`pilotage/mesures_brutes/` est dans git** : 132 fichiers (les 89 scripts et sorties de
+  septembre, les 42 sorties de la relance du 28/11 et sa note), chemins absolus et privés
   retirés, données d'entrée déplacées dans `data/raw/plans/`. 42 scripts sur 42 se
   relancent sans erreur ; le détail de ce qui se reproduit à l'identique est dans
   `pilotage/mesures_brutes/RELANCE.md`.
@@ -382,7 +384,7 @@ constat a été vérifié contre le code, les sorties commitées ou le registre 
   documents sont ceux du registre.
 - **Ce qui est réduit.** Les deux résultats « positifs » de l'étude principale dépendent
   de leur adversaire (§0, encadré du 28/11) : au-delà du *niveau* de la volatilité l'état
-  ajoute +0,91 point de R² et non +3,93, et des règles d'une ligne atteignent 89 à 93 %
+  ajoute +0,91 point de R² et non +3,93, et des règles d'une ligne atteignent 88 à 93 %
   contre le NBER.
 - **Ce que les documents affirmaient à tort**, corrigé ou déclaré : 54 essais
   pré-enregistrés seulement dans le dépôt privé ; un registre d'essais incomplet (le
@@ -588,7 +590,7 @@ critère de fin.
 | ~~1~~ | **FAIT le 25/09 : oral, deck de 14 diapositives et dossier `docs/presentation/dossier_regimes.pdf`.** Ancien énoncé : **Construire la présentation de 10 minutes**, au format entreprise, en 8 à 10 diapositives. Le fil : la question → la méthode (données point-in-time, critère écrit avant le chiffre) → ce qui marche (classifieur à 93,2 %, qui prédit la variance et pas la direction) → ce que ça implique (un outil de dimensionnement, pas de timing ; 13 changements d'état en 25 ans) → ce qu'on a testé sans succès (7 dispositifs, 4 hypothèses) → la suite, vers des stratégies dépendantes du régime. Trois figures : **(a)** R² sur la volatilité contre R² sur les rendements, un point par famille ; **(b)** la frise des 13 transitions ; **(c)** les dispositifs face à la règle d'une ligne | 1-2 j | `data/cache/*` et `docs/RESULTS_*.md`, déjà calculés | les diapositives et un texte oral de 10 minutes, répétés une fois |
 | ~~2~~ | ~~**Plan Two Sigma**~~ **FAIT et FERMÉ le 23/09** : A FAIL, B sous-puissant, C non montré (`docs/RESULTS_TWOSIGMA.md`). Ce qui suit est l'ancien énoncé : ~~descendre l'arbre A → B → C** (le verrou est commité).~~ C'est la piste la plus proche de l'objectif de fond : le régime choisit entre dix signaux. Le verrou impose d'abord d'écrire et de commiter **les trois instruments** (A, B, C), leurs seuils et les empreintes des données (§13.1). Ensuite viennent les lectures dans l'ordre A, B, C, **quel que soit le résultat de chacune** ; chaque lecture compte comme un essai. Le verdict alimente la dernière diapositive | ~2 j pour les instruments, puis quelques heures par lecture | `industry_49`, `factors_5`, `features` (§3.1) | verdicts écrits dans `docs/RESULTS_TWOSIGMA*.md` |
 | ~~3~~ | ~~Fermer l'arbre AHL~~ **FAIT le 28/11** : porte C0 recalculée, C1 mort sur les coûts et nul par KX, lu une fois, fermeture écrite (`docs/RESULTS_AHL_LEVEL_C.md`, `docs/RESULTS_AHL.md`) | — | — | — |
-| ~~3 bis~~ | ~~Décider de la lecture d'A1 sur la jambe principale (126,10)~~ **FAIT le 28/11** : lue sur ordre écrit, réfutée sur le signe (Δ −0,191 point pour un seuil de 1,59) | — | — | — |
+| ~~3 bis~~ | ~~Décider de la lecture d'A1 sur la jambe principale (126,10)~~ **FAIT le 28/11** : lue sur ordre écrit, elle tombe sous KA1 : Δ −0,191 point pour un seuil de 1,59, l'instrument ne voit rien | — | — | — |
 | ~~4~~ | ~~Nettoyer et commiter `pilotage/mesures_brutes/`~~ **FAIT le 28/11** : scripts dans git, données dans `data/raw/plans/`, relance dans `pilotage/mesures_brutes/RELANCE.md` | — | — | — |
 | 5 | **Plan Bridgewater** : le régime dans la construction du portefeuille, l'autre axe jamais testé (8,5 j). Porte G0 de Rentec (1,5 j, Guillaume seul, données privées) | plusieurs jours | §3.4 | — |
 | 6 | Les notes écrites sur H3 et sur la dispersion **ne sont plus prioritaires** sans mémoire. Elles restent utiles comme diapositives de réserve | ½ j | aucune | — |
@@ -632,6 +634,6 @@ volatilité qui fait au moins aussi bien.
 - On ne modifie jamais un document verrouillé : toute déviation va dans
   `docs/PROTOCOL_FREEZE.md`.
 - On commite tout, avec des messages qui donnent la raison. Un chiffre publié sans son
-  code commité, c'est le piège n°1 de ce projet, et il s'est produit cinq fois.
+  code commité, c'est le piège n°1 de ce projet, et il s'est produit sept fois.
 
 > **2026-10-29 (soir) — historique réécrit.** Les trailers « Co-Authored-By: Claude » ont été retirés de tous les commits et `origin/main` a été force-poussé. Si ton clone local diverge : `git stash -u && git fetch && git reset --hard origin/main && git stash pop`.

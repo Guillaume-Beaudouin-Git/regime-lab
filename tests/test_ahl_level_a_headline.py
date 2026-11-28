@@ -1,8 +1,8 @@
 """The headline-leg instrument of A1 must be level A's instrument with one leg changed.
 
-Synthetic prices only. The point of the first test is that the reading owed on
-F = (126, 10) is comparable with the one made on F' = (63, 5): given (63, 5), this
-file's panel is level A's own panel, cell for cell.
+Synthetic prices only. The point of the first test is that the reading on
+F = (126, 10), made on 2026-11-28, is comparable with the one made on F' = (63, 5):
+given (63, 5), this file's panel is level A's own panel, cell for cell.
 """
 
 from __future__ import annotations

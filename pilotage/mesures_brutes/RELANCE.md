@@ -28,7 +28,7 @@ verdicts des contre-expertises.
 | `a4/verif_fuite/leak_controls.py`, `placebo_form.py`, `residual_checks.py` | les `.txt` et `.json` du même nom | **diffèrent, cause vérifiée**, voir ci-dessous |
 | `a4/verif_multiplicite/check_count.py`, `check_gate.py`, `check_power.py` | les `.json` du même nom | **diffèrent, cause non examinée ligne à ligne**, voir ci-dessous |
 
-Les 24 autres scripts n'avaient pas de sortie sauvée : la relance établit seulement
+Les 23 autres scripts n'avaient pas de sortie sauvée : la relance établit seulement
 qu'ils tournent, et leurs sorties d'aujourd'hui sont dans `sorties_2026-11-28/`. Les
 chiffres que les plans en tirent n'ont pas été recomparés un à un.
 
@@ -38,10 +38,12 @@ chiffres que les plans en tirent n'ont pas été recomparés un à un.
 septembre reproduisent un Sharpe net en excès de **+0,4029** pour le livre de tendance ;
 la relance donne **+0,3588**, le chiffre publié. Entre les deux, le correctif du 22/09
 (`docs/PROTOCOL_FREEZE.md`, « §7 financing corrected ») a séparé la liste des
-instruments à financer de celle des instruments sans future. La cause a été vérifiée et
-non supposée : recalculé avec l'ancienne liste (NOK, SEK, AGG, BWX, EMB, HYG, LQD, TIP),
-le livre rend exactement +0,4029 ; avec la liste actuelle (les neuf ETF obligataires),
-+0,3588. Les conclusions des contrôles de fuite ne portent pas sur ce niveau mais sur
+instruments à financer de celle des instruments sans future. La cause a été vérifiée le
+28/11 par un recalcul fait en séance : avec l'ancienne liste (NOK, SEK, AGG, BWX, EMB,
+HYG, LQD, TIP), le livre rend +0,4029 ; avec la liste actuelle (les neuf ETF
+obligataires), +0,3588. **Le code de ce recalcul n'est pas commité** : les deux chiffres
+sont dans des sorties commitées, l'attribution de l'écart à la liste ne se relance pas
+d'ici telle quelle. Les conclusions des contrôles de fuite ne portent pas sur ce niveau mais sur
 des écarts entre variantes ; elles n'ont pas été rejugées ici.
 
 **Le Sharpe déflaté dépend de la taille du registre, qui a grossi.** `a4/run_m3_evaluation.py`

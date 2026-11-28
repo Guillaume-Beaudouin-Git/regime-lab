@@ -23,7 +23,14 @@ as §9 requires: **−0.825 of net Sharpe**, which changes nothing, and level C 
 
 The instrument's figures and the reading were recomputed by an independent agent of
 another model, with its own implementation: every figure matches to the printed
-precision. Its remarks on this document are applied below.
+precision. Its remarks on this document are applied below. That second implementation
+is not committed: the match is reported, and cannot be re-run from here.
+
+The two saved outputs, `c1_instrument.txt` and `c1_reading.txt`, open with the sentence
+"not reproduced by any admissible construction". It was written before the audit's last
+correction and is too strong: two cells of the audit return +0.067 alone, on the
+sensitivity panel (below). The script now prints "not reproduced together"; the outputs
+are records and keep the sentence they were printed with.
 
 ## The gate C0: a published figure with no code
 
@@ -46,10 +53,11 @@ are wrong with that figure, and all three are declared in `docs/PROTOCOL_FREEZE.
    5-session sign. Their other two figures are +0.337 and +0.573, or +0.341 and +0.568.
    Whether that is the lost construction with something else changed, or a coincidence
    among 138 cells, cannot be settled.
-3. **It was read before the lock.** The saved output is dated 12:50; the lock was
+3. **It was read before the lock.** The saved output is dated 12:50 (the file's
+   timestamp on the author's disk, which git does not record); the lock was
    committed at 13:02 the same day. The lock's sentence "no statistic of the tree has
-   been read" is not true of C0. The gate's criterion had been in the plan since the
-   night before, so the criterion precedes the reading; the lock does not.
+   been read" is not true of C0. The gate's criterion had been in the plan since 00:39
+   that day, so the criterion precedes the reading; the lock does not.
 
 The gate is therefore recomputed from the frozen text, and this is the reading of
 record: leg R standing alone in the §5 construction (the demeaned sign times
@@ -136,12 +144,14 @@ of 0.7 to 0.9. Every part held.
 | **KX, β on the base** | 1 ± 0.05 | **0.572** | **void** |
 | §9, power | 0.331 | **0.865** | underpowered in advance |
 
-- **Cost.** The arm turns over 267 times a year against 58 for the base: the sign of a
-  5-session return flips on about a fifth of sessions. At the headline schedule the arm
+- **Cost.** The arm turns over 267 times a year against 58 for the base. The instrument
+  expected it: the sign of a 5-session return was expected to flip on about a fifth of
+  sessions (an expectation written in the script, not a measurement; the turnover is
+  the measurement). At the headline schedule the arm
   pays 7.65% a year against 1.58%. The death line is read in both of §6's units, per
   cent a year and Sharpe, because they agree only at a 10% volatility; it is crossed in
-  both. The arm dies at 1.58 bp of blended round-trip cost in the first unit and 1.62 bp
-  in the second, and pays 2.90.
+  both. The arm dies at 1.58 bp of blended round-trip cost in the first unit and at about
+  1.6 bp in the second (2.90 × 0.331 / 0.590, from the printed figures), and pays 2.90.
   **The line is the locked one, and that is an asymmetry to know.** §6 defines the death
   line as "the tree-corrected MDE of 0.331 Sharpe". For the threshold T this document
   sets 0.331 aside as a bar the pair cannot resolve, and uses the pair's own 0.865. Had

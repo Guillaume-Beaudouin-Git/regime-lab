@@ -284,7 +284,10 @@ automatiquement par toute session ouverte ici. Ce fichier-ci en est le détail.
 6. ~~B1 à B12 — l'hygiène~~ **FAITS**, `a503d8f` et `cdcd629`. Douze sur douze.
 7. ~~AHL jour 1 et niveau A~~ **FAITS**, `cc8b6e0` et `c68c1eb`. **A1 réfuté sur le
    signe**, et pas par manque de puissance, **mais sur la jambe de sensibilité (63,5)** :
-   la jambe principale (126,10) du verrou n'a pas été lue (voir l'item 12).
+   la jambe principale (126,10) du verrou n'avait pas été lue. **Lue le 28/11** : elle
+   tombe sous KA1 elle aussi (Δ −0,191 point pour un seuil de 1,59), voir « Fait le
+   28/11/2026 » plus bas. Le mot « réfuté sur le signe » est celui de septembre : l'écart
+   est à quelques pour cent de son seuil, son signe n'est pas résolu.
 
 8. ~~AHL niveau B~~ **FAIT le 22/09 au soir**, `6d15761`, `97eda9f`, `49bdba0`. **B1
    indécidable**, non lu, aucun essai dépensé : le MDE vaut 49,6 % de l'erreur moyenne

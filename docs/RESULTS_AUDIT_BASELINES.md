@@ -74,7 +74,8 @@ can.
 The drawdown rule is the project's own reference label, written before any model
 (`reliability.drawdown_reference`), not a rule found by this audit. Under the published
 control it adds nearly twice what the classifier adds, and under the level it adds more
-than twice. A longer volatility window does about as well as the classifier.
+than twice. A longer volatility window gets most of what the classifier adds (+3.28 against +3.93
+beyond the rank, +0.56 against +0.91 beyond the level).
 
 ## 3. "93.2% against 84.0% for the best one-line volatility rule": a weak opponent
 
@@ -114,7 +115,7 @@ stress, the 2022 bear market included. `docs/PROTOCOL_FREEZE.md` already declare
 at the last three calibrations no candidate penalty passes the 0.5-to-12 switches-a-year
 band, and the code falls back to λ = 20, outside the grid. What it does not say is that
 `models/calibrate.py` gives that band as the definition of a regime model, so by the
-module's own rule those nine refits are not one.
+module's own rule those nine refits do not qualify as one.
 
 All the incremental R² therefore comes from before 2022: +5.27 points against the rank
 (t −3.92) and +1.41 against the level (t −2.69).
@@ -167,7 +168,7 @@ Nothing in the numbers the study publishes; a good deal in what they mean.
 
 - **"The classifier works as a classifier"** stands as a description (93.2%, κ 0.53,
   13 changes) and falls as a comparison. One-line rules written on a drawdown, on a
-  longer volatility window or on a credit spread reach 89% to 93%. What the model has
+  longer volatility window or on a credit spread reach 88% to 93%. What the model has
   that they lack is parsimony of switching: 13 changes against 34 to 89.
 - **"It carries variance"** shrinks from +3.93 points to under one once the control is
   the level of volatility and not its rank, with a t near −2 that does not survive a
